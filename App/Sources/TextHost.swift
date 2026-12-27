@@ -109,7 +109,7 @@ final class TextHost: UIView, UITextInput {
     }
 
     func clear() {
-        if selected != nil { selectedTextRange = nil }
+        if selected != nil { select(nil) }
         if isFirstResponder { resignFirstResponder() }
         id = nil
         frame = .zero
@@ -136,7 +136,7 @@ final class TextHost: UIView, UITextInput {
         if let selectedTextRange { UIPasteboard.general.string = text(in: selectedTextRange) }
     }
 
-    override func selectAll(_ sender: Any?) { selectedTextRange = Span(NSRange(location: 0, length: text.string.length)) }
+    override func selectAll(_ sender: Any?) { select(NSRange(location: 0, length: text.string.length)) }
 
     // MARK: UITextInput
 
@@ -150,11 +150,13 @@ final class TextHost: UIView, UITextInput {
 
     var selectedTextRange: UITextRange? {
         get { selected.map(Span.init) }
-        set {
-            inputDelegate?.selectionWillChange(self)
-            selected = (newValue as? Span)?.range
-            inputDelegate?.selectionDidChange(self)
-        }
+        set { selected = (newValue as? Span)?.range }
+    }
+
+    private func select(_ range: NSRange?) {
+        inputDelegate?.selectionWillChange(self)
+        selected = range
+        inputDelegate?.selectionDidChange(self)
     }
 
     func insertText(_ text: String) {}
@@ -180,7 +182,10 @@ final class TextHost: UIView, UITextInput {
 
     func position(from position: UITextPosition, offset: Int) -> UITextPosition? {
         let target = index(position) + offset
-        return (0...text.string.length).contains(target) ? Position(target) : nil
+        guard (0...text.string.length).contains(target) else { return nil }
+        guard offset != 0, target < text.string.length else { return Position(target) }
+        let character = text.string.rangeOfComposedCharacterSequence(at: target)
+        return Position(offset < 0 || character.location == target ? character.location : NSMaxRange(character))
     }
 
     func position(from position: UITextPosition, in direction: UITextLayoutDirection, offset: Int) -> UITextPosition? {

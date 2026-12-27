@@ -171,7 +171,7 @@ public final class CompositorSharedResources {
             usedPrecompiled = true
         } else {
             let opts = MTLCompileOptions()
-            opts.fastMathEnabled = true
+            opts.mathMode = .safe
             do {
                 library = try device.makeLibrary(source: ZeroKitShaderSource.source, options: opts)
             } catch {

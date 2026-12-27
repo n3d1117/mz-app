@@ -33,13 +33,13 @@ open(hash_out, "w", encoding="utf-8").write(f"{h:#018x}\n")
 print(f"Extracted {len(msl)} bytes of MSL (FNV-1a={h:#018x})")
 PY
 
-xcrun -sdk iphoneos metal -std=metal3.1 -mios-version-min=18.0 -O2 -ffast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_ios.air"
+xcrun -sdk iphoneos metal -std=metal3.1 -mios-version-min=18.0 -O2 -fno-fast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_ios.air"
 xcrun -sdk iphoneos metallib "$TMP_DIR/ZeroKit_ios.air" -o "$TMP_DIR/ZeroKit_ios.metallib"
 
-xcrun -sdk iphonesimulator metal -std=metal3.1 -mios-simulator-version-min=18.0 -O2 -ffast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_sim.air"
+xcrun -sdk iphonesimulator metal -std=metal3.1 -mios-simulator-version-min=18.0 -O2 -fno-fast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_sim.air"
 xcrun -sdk iphonesimulator metallib "$TMP_DIR/ZeroKit_sim.air" -o "$TMP_DIR/ZeroKit_sim.metallib"
 
-xcrun -sdk macosx metal -std=metal3.1 -mmacosx-version-min=15.0 -O2 -ffast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_mac.air"
+xcrun -sdk macosx metal -std=metal3.1 -mmacosx-version-min=15.0 -O2 -fno-fast-math -c "$TMP_DIR/ZeroKit.metal" -o "$TMP_DIR/ZeroKit_mac.air"
 xcrun -sdk macosx metallib "$TMP_DIR/ZeroKit_mac.air" -o "$TMP_DIR/ZeroKit_mac.metallib"
 
 python3 - "$TMP_DIR/ZeroKit_ios.metallib" "$TMP_DIR/ZeroKit_sim.metallib" "$TMP_DIR/ZeroKit_mac.metallib" "$TMP_DIR/hash.txt" "$OUT_SWIFT" <<'PY'

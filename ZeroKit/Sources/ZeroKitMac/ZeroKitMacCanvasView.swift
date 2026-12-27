@@ -201,8 +201,9 @@ public final class ZeroKitMacCanvasView: NSView, CALayerDelegate {
         renderContext.beginFrame(viewportPt: bounds.size, scale: Float(scale), isLightMode: isLightMode, time: Float(time - start))
         controller?.buildScene(ctx: renderContext, viewportPt: bounds.size, safeArea: safeAreaInsets, scale: Float(scale), isLightMode: isLightMode, activeTouchPt: nil, pressedID: pressedID)
         var scene = renderContext.finishScene()
-        generation &+= 1
         lastMetrics = compositor.encode(scene: scene, drawable: drawable, presentsWithTransaction: true)
+        guard lastMetrics.wasSubmitted else { return requestRender() }
+        generation &+= 1
         scene.releaseGeometryStorage()
         lastScene = scene
         let done = afterDraw

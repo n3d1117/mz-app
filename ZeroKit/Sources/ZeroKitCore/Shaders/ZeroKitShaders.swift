@@ -337,7 +337,7 @@ fragment float4 scrollEdgePocketFragment(
     // Smooth ambient luminance adaptation (LuminanceAdjustment)
     float luma = dot(blur20, float3(0.2126, 0.7152, 0.0722));
     float adaptiveBoost = u.isLightMode > 0.5
-        ? smoothstep(0.68, 0.15, luma) * 0.22
+        ? (1.0 - smoothstep(0.15, 0.68, luma)) * 0.22
         : smoothstep(0.32, 0.85, luma) * 0.24;
     float scrimAlpha = clamp(u.tintColor.a + adaptiveBoost, 0.0, 0.88) * pocketMask * u.intensity;
 

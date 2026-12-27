@@ -291,8 +291,9 @@ public final class ZeroKitIOSCanvasView: UIView, UIGestureRecognizerDelegate {
             pressedID: pressedHitID
         )
         var scene = renderContext.finishScene()
-        sceneGeneration &+= 1
         lastMetrics = compositor.encode(scene: scene, drawable: drawable, presentsWithTransaction: true)
+        guard lastMetrics.wasSubmitted else { return requestRender() }
+        sceneGeneration &+= 1
         scene.releaseGeometryStorage()
         lastScene = scene
     }
