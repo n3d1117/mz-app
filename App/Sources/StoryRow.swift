@@ -84,9 +84,9 @@ nonisolated struct StoryRow {
         self.story = story
         self.zoom = zoom
         id = story.id
-        label = [story.isPinned && !lead ? "Pinned" : nil, story.title, story.domain, "by \(story.author.name)",
-                 story.author.isModerator ? "moderator" : nil, Self.age(from: story.time, to: now), story.community,
-                 "\(story.score) points", "\(story.commentCount) comments"].compactMap(\.self).joined(separator: ", ")
+        label = [story.isPinned && !lead ? t("Pinned") : nil, story.title, story.domain, t("by \(story.author.name)"),
+                 story.author.isModerator ? t("moderator") : nil, Self.age(from: story.time, to: now), story.community,
+                 t("\(story.score) points"), t("\(story.commentCount) comments")].compactMap(\.self).joined(separator: ", ")
         isPinned = story.isPinned && !lead
         score = String(story.score)
         comments = String(story.commentCount)
@@ -176,13 +176,13 @@ nonisolated struct StoryRow {
             add("·", .regular, 12, .muted)
             tag = add("/" + community, .mono, 11, .active)
         }
-        if story.isEdited { add("edited", .regular, 12, .muted) }
-        if story.canEdit { edit = add("Edit story", .regular, 12, .muted) }
-        if story.canAnonymize { anonymize = add("Remove my name", .regular, 12, .muted) }
-        if story.canDelete { delete = add("Delete", .regular, 12, .muted) }
+        if story.isEdited { add(t("edited"), .regular, 12, .muted) }
+        if story.canEdit { edit = add(t("Edit story"), .regular, 12, .muted) }
+        if story.canAnonymize { anonymize = add(t("Remove my name"), .regular, 12, .muted) }
+        if story.canDelete { delete = add(t("Delete"), .regular, 12, .muted) }
         switch story.report {
-        case .open: report = add("Report", .regular, 12, .muted)
-        case .sent: report = add("Reported", .regular, 12, .muted)
+        case .open: report = add(t("Report"), .regular, 12, .muted)
+        case .sent: report = add(t("Reported"), .regular, 12, .muted)
         case nil: break
         }
         return bottom
@@ -190,10 +190,10 @@ nonisolated struct StoryRow {
 
     static func age(from time: Int, to now: Int) -> String {
         switch now - time {
-        case ..<60: "just now"
-        case let s where s < 3600: "\(s / 60)m ago"
-        case let s where s < 86400: "\(s / 3600)h ago"
-        case let s where s < 604_800: "\(s / 86400)d ago"
+        case ..<60: t("just now")
+        case let s where s < 3600: t("\(s / 60)m ago")
+        case let s where s < 86400: t("\(s / 3600)h ago")
+        case let s where s < 604_800: t("\(s / 86400)d ago")
         default: day(time)
         }
     }
@@ -201,6 +201,6 @@ nonisolated struct StoryRow {
     static func day(_ time: Int) -> String {
         Date(timeIntervalSince1970: Double(time)).formatted(
             Date.VerbatimFormatStyle(format: "\(day: .defaultDigits) \(month: .abbreviated) \(year: .defaultDigits)",
-                                     locale: Locale(identifier: "en_US"), timeZone: .gmt, calendar: Calendar(identifier: .gregorian)))
+                                     locale: Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en"), timeZone: .gmt, calendar: Calendar(identifier: .gregorian)))
     }
 }

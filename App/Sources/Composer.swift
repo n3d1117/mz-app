@@ -234,7 +234,7 @@ struct Control {
     private func measure(_ zoom: Zoom) -> CGFloat {
         let size = zoom(14)
         return padding * 2 + Fonts.width(title, .monoMedium, size) + (price.map { 10 + Fonts.width((isExtension ? "+" : "") + String($0), .monoMedium, size) + coinGap + zoom.icon(16) } ?? 0)
-            + (isExtension ? Fonts.width(" for length", .monoMedium, size) : 0) + (isStacked ? 0 : note.map { 18 + Fonts.width($0, .monoMedium, zoom(12)) } ?? 0)
+            + (isExtension ? Fonts.width(t(" for length"), .monoMedium, size) : 0) + (isStacked ? 0 : note.map { 18 + Fonts.width($0, .monoMedium, zoom(12)) } ?? 0)
     }
 
     func draw(_ pen: Pen, _ rect: CGRect, _ zoom: Zoom, z: Int = 3) {
@@ -261,7 +261,7 @@ struct Control {
             write((isExtension ? "+" : "") + String(price), size)
             pen.image("coin", zoom.icon(16), at: CGPoint(x: x + coinGap + zoom.icon(8), y: middle))
             x += coinGap + zoom.icon(16)
-            if isExtension { write(" for length", size) }
+            if isExtension { write(t(" for length"), size) }
         }
         if let note, isStacked {
             pen.text(note, x: rect.midX - pen.ctx.atlas.measureWidth(text: note, role: .monoMedium, sizePt: zoom(12)) / 2, middle: rect.midY + zoom(10), .monoMedium, zoom(12), ink)
@@ -270,7 +270,7 @@ struct Control {
             x += 18
             write(note, zoom(12))
         }
-        let label = [title, price.map { "\($0) streetcred" }, note].compactMap(\.self).joined(separator: ", ")
+        let label = [title, price.map { t("\($0) streetcred") }, note].compactMap(\.self).joined(separator: ", ")
         pen.hit(id, rect, label: label, value: isEnabled ? nil : "dimmed", z: z, isInteractive: isEnabled, radius: 0, tint: isSecondary || isQuiet ? nil : theme.paper)
     }
 }
@@ -280,11 +280,11 @@ final class Composer {
     /// Unsent text by the post it answers. It outlives the form, so Cancel, a sibling tab or a lost connection never loses it.
     private static var drafts: [Int: String] = [:]
     private static let live = NSHashTable<Composer>.weakObjects()
-    static let hint = "Please use AI only for minor grammar corrections."
+    static let hint = t("Please use AI only for minor grammar corrections.")
     static let limit = 4000
 
-    static let deletion = [Markdown.Span(text: "You can delete a signed comment for 7 days, then remove your name for free. "),
-                           Markdown.Span(text: "The text stays after account deletion.", link: Site.privacy("comments"))]
+    static let deletion = [Markdown.Span(text: t("You can delete a signed comment for 7 days, then remove your name for free. ")),
+                           Markdown.Span(text: t("The text stays after account deletion."), link: Site.privacy("comments"))]
 
     let root, parent: Int
     let field = TextArea()
@@ -310,7 +310,7 @@ final class Composer {
         (self.root, self.parent) = (root, parent)
         field.placeholder = Self.hint
         field.limit = Self.limit
-        field.name(root == parent ? "Comment" : "Reply")
+        field.name(root == parent ? t("Comment") : t("Reply"))
         field.identify(root == parent ? "composer.field" : "reply.field")
         field.text = Self.drafts[parent]
         field.edited = { [weak self] in
@@ -367,14 +367,14 @@ final class Composer {
 
     var controls: [Control] {
         let balance = balance ?? 0, padding: CGFloat = isReply ? 8 : 15, id = isReply ? "reply" : "composer"
-        let named = Control(id: "\(id).named", title: "Comment", price: 1, isEnabled: balance >= 1 && canPost, padding: padding)
-        let anonymous = Control(id: "\(id).anonymous", title: "Comment anonymously", price: 12, isSecondary: true, isEnabled: balance >= 12 && canPost, padding: padding)
+        let named = Control(id: "\(id).named", title: t("composer.comment"), price: 1, isEnabled: balance >= 1 && canPost, padding: padding)
+        let anonymous = Control(id: "\(id).anonymous", title: t("Comment anonymously"), price: 12, isSecondary: true, isEnabled: balance >= 12 && canPost, padding: padding)
         return isAnonymousDraft ? [anonymous, named] : [named, anonymous]
     }
 
     private var note: String? {
-        if isLocked { return "You need 1 streetcred to comment. " + (Session.shared.isLimited ? "You can earn more after midnight UTC." : "Keep reading to earn it.") }
-        return isTooLong ? "Your entire text is here. Shorten it to 4,000 characters before posting a comment." : nil
+        if isLocked { return t("You need 1 streetcred to comment. ") + (Session.shared.isLimited ? t("You can earn more after midnight UTC.") : t("Keep reading to earn it.")) }
+        return isTooLong ? t("Your entire text is here. Shorten it to 4,000 characters before posting a comment.") : nil
     }
 
     // MARK: Layout
@@ -426,7 +426,7 @@ final class Composer {
             y += flow.y + 8
         }
         if !isLocked {
-            frames.summary = CGRect(x: 0, y: y, width: Fonts.width("Formatting help", .regular, zoom(13)), height: zoom(19.5) + 10)
+            frames.summary = CGRect(x: 0, y: y, width: Fonts.width(t("Formatting help"), .regular, zoom(13)), height: zoom(19.5) + 10)
             y += zoom(19.5) + 10
             if showsHelp {
                 if help?.width != width || help?.zoom != zoom {
@@ -470,7 +470,7 @@ final class Composer {
             return CGRect(x: x, y: y, width: min(wide, width - 2), height: tall)
         }
         frames.buttons = controls.map { place($0.width(zoom)) }
-        if isReply { frames.cancel = place(Fonts.width("Cancel", .regular, zoom(13)) + 8) }
+        if isReply { frames.cancel = place(Fonts.width(t("Cancel"), .regular, zoom(13)) + 8) }
         frames.height = y + tall + 6
         return frames
     }
@@ -493,7 +493,7 @@ final class Composer {
         let theme = pen.theme, id = isReply ? "reply" : "composer", frames = layout(width, zoom)
         guard y < pen.ctx.viewportPt.height + pen.margin, y + frames.height > -pen.margin else { return }
         pen.hit("\(id).area", CGRect(x: x, y: y - 6, width: width, height: frames.height + 6), z: 1, highlights: false)
-        if let title = frames.title { pen.text("Comment draft" + (isAnonymousDraft ? " · Anonymous" : ""), x: x, middle: y + title, .bold, zoom(isReply ? 13 : 14), theme.ink) }
+        if let title = frames.title { pen.text(t("Comment draft") + (isAnonymousDraft ? t(" · Anonymous") : ""), x: x, middle: y + title, .bold, zoom(isReply ? 13 : 14), theme.ink) }
         field.draw(pen, frames.field.offsetBy(dx: x, dy: y), isEnabled: !isLocked || isDraft)
         func ink(_ ink: Ink, _ dy: CGFloat) {
             var moved = ink
@@ -503,8 +503,8 @@ final class Composer {
         }
         if let note = frames.note { ink(note.ink, y + note.y) }
         if let summary = frames.summary?.offsetBy(dx: x, dy: y) {
-            pen.text("Formatting help", x: x, middle: summary.midY, .regular, zoom(13), theme.active)
-            pen.hit("\(id).help", summary.insetBy(dx: -6, dy: -4), label: "Formatting help", value: showsHelp ? "expanded" : "collapsed", z: 3, radius: 4)
+            pen.text(t("Formatting help"), x: x, middle: summary.midY, .regular, zoom(13), theme.active)
+            pen.hit("\(id).help", summary.insetBy(dx: -6, dy: -4), label: t("Formatting help"), value: showsHelp ? "expanded" : "collapsed", z: 3, radius: 4)
         }
         if let help = frames.help { ink(help.ink, y + help.y) }
         if let deletion = frames.deletion {
@@ -522,8 +522,8 @@ final class Composer {
         }
         for (control, rect) in zip(controls, frames.buttons) { control.draw(pen, rect.offsetBy(dx: x, dy: y), zoom) }
         if let cancel = frames.cancel?.offsetBy(dx: x, dy: y) {
-            pen.text("Cancel", x: cancel.minX + 4, middle: cancel.midY, .regular, zoom(13), theme.active)
-            pen.hit("\(id).cancel", cancel, label: "Cancel reply", z: 3, radius: 4)
+            pen.text(t("Cancel"), x: cancel.minX + 4, middle: cancel.midY, .regular, zoom(13), theme.active)
+            pen.hit("\(id).cancel", cancel, label: t("Cancel reply"), z: 3, radius: 4)
         }
     }
 
@@ -535,14 +535,14 @@ final class Composer {
     static let help: [Markdown.Span] = {
         func code(_ text: String) -> Markdown.Span { Markdown.Span(text: text, style: .code) }
         func plain(_ text: String) -> Markdown.Span { Markdown.Span(text: text) }
-        return inline + [plain(" · "), code("* item"), plain(", "), code("- item"), plain(" or "), code("+ item"), plain(" for bullets · "), code("[label](https://example.com)"),
-                         plain(" · "), code(">"), plain(" quote · "), code("```"), plain(" code block · "), code("```python"), plain(" highlighting")]
+        return inline + [plain(" · "), code(t("* item")), plain(", "), code(t("- item")), plain(t(" or ")), code(t("+ item")), plain(t(" for bullets · ")), code("[label](https://example.com)"),
+                         plain(" · "), code(">"), plain(t(" quote · ")), code("```"), plain(t(" code block · ")), code("```python"), plain(t(" highlighting"))]
     }()
 
     static let inline: [Markdown.Span] = [
-        Markdown.Span(text: "**bold**", style: .bold), Markdown.Span(text: " · "), Markdown.Span(text: "*italic*", style: .italic), Markdown.Span(text: " or "),
+        Markdown.Span(text: "**bold**", style: .bold), Markdown.Span(text: " · "), Markdown.Span(text: "*italic*", style: .italic), Markdown.Span(text: t(" or ")),
         Markdown.Span(text: "_italic_", style: .italic), Markdown.Span(text: " · "), Markdown.Span(text: "***both***", style: [.bold, .italic]), Markdown.Span(text: " · "),
-        Markdown.Span(text: "`code`", style: .code), Markdown.Span(text: " · "), Markdown.Span(text: "\\*", style: .code), Markdown.Span(text: " literal star"),
+        Markdown.Span(text: "`code`", style: .code), Markdown.Span(text: " · "), Markdown.Span(text: "\\*", style: .code), Markdown.Span(text: t(" literal star")),
     ]
 }
 
@@ -550,10 +550,10 @@ extension CanvasViewController {
     static var anonymousPrice: Int { 12 }
 
     func confirmAnonymous(_ post: @escaping () -> Void) {
-        Dialog.show(in: view.topmost, title: "Post anonymously?", paragraphs: [
-            [Markdown.Span(text: "This costs \(Self.anonymousPrice) streetcred in total. You’ll get a random name. Your public profile and spending total won’t change.")],
-            [Markdown.Span(text: "You can’t edit or delete the post, earn streetcred from it or receive reply notifications.")],
-        ], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Post", price: Self.anonymousPrice, run: post)])
+        Dialog.show(in: view.topmost, title: t("Post anonymously?"), paragraphs: [
+            [Markdown.Span(text: t("This costs \(Self.anonymousPrice) streetcred in total. You’ll get a random name. Your public profile and spending total won’t change."))],
+            [Markdown.Span(text: t("You can’t edit or delete the post, earn streetcred from it or receive reply notifications."))],
+        ], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Post"), price: Self.anonymousPrice, run: post)])
     }
 
     /// Posts what a composer holds. The draft goes only once the site has taken it.
@@ -588,7 +588,7 @@ extension CanvasViewController {
                     guard epoch == Session.shared.epoch else { return }
                     if let self { Haptics.fail(view) }
                     if case ClientError.wait(let seconds) = error { return composer.lock.start(seconds) }
-                    let notice = if case ClientError.refused(let notice) = error { notice } else { "Could not confirm publication. Check the discussion before trying again." }
+                    let notice = if case ClientError.refused(let notice) = error { notice } else { t("Could not confirm publication. Check the discussion before trying again.") }
                     composer.show(notice)
                     UIAccessibility.post(notification: .announcement, argument: notice)
                 }

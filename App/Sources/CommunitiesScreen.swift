@@ -52,23 +52,23 @@ nonisolated struct CommunitiesLayout {
         }
 
         flow.y = 17
-        heading("Communities", size: 22, top: 0, bottom: 22)
-        block([span("Each community is completely separate from "), span("Home", link: MZClient.site), span(". "),
-               span("Community stories never enter the Home ranking.", bold: true),
-               span(" Popular communities have at least one story in the past 7 days. Start a community only if you have a group of people ready to run it and keep the discussion going.")],
+        heading(t("Communities"), size: 22, top: 0, bottom: 22)
+        block([span(t("Each community is completely separate from ")), span(t("Home"), link: MZClient.site), span(". "),
+               span(t("Community stories never enter the Home ranking."), bold: true),
+               span(t(" Popular communities have at least one story in the past 7 days. Start a community only if you have a group of people ready to run it and keep the discussion going."))],
               top: 0)
-        block([span("Subscribe to add a community to the "), span("Communities", bold: true),
-               span(" menu and see recent stories below the Home list. Choose "), span("Following", link: MZClient.site.appending(path: "following")),
-               span(" to read all your subscriptions together, newest first.")], top: 0, bottom: 24)
+        block([span(t("Subscribe to add a community to the ")), span(t("Communities"), bold: true),
+               span(t(" menu and see recent stories below the Home list. Choose ")), span(t("Following"), link: MZClient.site.appending(path: "following")),
+               span(t(" to read all your subscriptions together, newest first."))], top: 0, bottom: 24)
 
         if page.communities.isEmpty {
-            block([span("No community has posted a story in the past 7 days.")], top: 0, bottom: 30)
+            block([span(t("No community has posted a story in the past 7 days."))], top: 0, bottom: 30)
         } else {
-            heading("Popular communities", size: 17, top: 0, bottom: 12)
+            heading(t("Popular communities"), size: 17, top: 0, bottom: 12)
             let size = zoom(15), small = zoom.bar(12), row = max(42, zoom(15) * 1.35 + 12)
             for community in page.communities {
                 let top = flow.y, middle = top + row / 2
-                let count = "\(community.postCount) \(community.postCount == 1 ? "post" : "posts")", countWidth = Fonts.width(count, .monoMedium, small)
+                let count = t("\(community.postCount) posts"), countWidth = Fonts.width(count, .monoMedium, small)
                 let pill = CGRect(x: x + room - 4 - countWidth - 12, y: middle - (small * 1.35 + 6) / 2, width: countWidth + 12, height: small * 1.35 + 6)
                 let name = Fonts.fit("/" + community.name, .semibold, size, in: pill.minX - 8 - (x + 36))
                 flow.ink.texts.append(StoryRow.Text(string: name, x: x + 36, baseline: middle + size * 0.35, role: .semibold, size: size, tone: .active))
@@ -82,38 +82,38 @@ nonisolated struct CommunitiesLayout {
             flow.y += 30
         }
 
-        heading("Proposals", size: 17, top: 0, bottom: 0)
+        heading(t("Proposals"), size: 17, top: 0, bottom: 0)
         if let total = page.votesRequired ?? page.proposals.first?.votesRequired {
             let backers = total - 1
-            block([span("Opening a community takes "), span("\(total) votes within 7 days", bold: true),
-                   span(". The proposer casts the first vote and needs \(backers) \(backers == 1 ? "backer" : "backers"). Each person sets aside 8 streetcred.")])
+            block([span(t("Opening a community takes ")), span(t("\(total) votes within 7 days"), bold: true),
+                   span(t(". The proposer casts the first vote and needs \(backers) backers. Each person sets aside 8 streetcred."))])
         }
-        block([span("You can have three proposals open at a time and start five per UTC day, including cancellations.")], top: 0)
-        block([span("Backers can withdraw for a refund. If the creator cancels or time runs out, everyone gets a refund. When the community opens, payments are final and all founders can moderate and vote on roles in that community.")], top: 0)
-        block([span("If you propose or back a community, you’ll automatically subscribe when it opens unless you already follow 32 communities. You can unsubscribe at any time.")], top: 0, bottom: 0)
+        block([span(t("You can have three proposals open at a time and start five per UTC day, including cancellations."))], top: 0)
+        block([span(t("Backers can withdraw for a refund. If the creator cancels or time runs out, everyone gets a refund. When the community opens, payments are final and all founders can moderate and vote on roles in that community."))], top: 0)
+        block([span(t("If you propose or back a community, you’ll automatically subscribe when it opens unless you already follow 32 communities. You can unsubscribe at any time."))], top: 0, bottom: 0)
         flow.y += 15
         for proposal in page.proposals {
             let top = flow.y
             flow.ink.boxes.append(Ink.Box(rect: CGRect(x: x, y: top, width: room, height: 1), fill: .line))
             flow.y += 11
-            let meta = "\(proposal.votes)/\(proposal.votesRequired) votes · \(Self.remaining(proposal.expires - now))"
-            flow.line([span("/" + proposal.name, bold: true, link: Site.community(proposal.name)), span(" by "), span(proposal.creator, link: Site.profile(proposal.creator))],
+            let meta = t("\(proposal.votes)/\(proposal.votesRequired) votes") + " · " + Self.remaining(proposal.expires - now)
+            flow.line([span("/" + proposal.name, bold: true, link: Site.community(proposal.name)), span(t(" by ")), span(proposal.creator, link: Site.profile(proposal.creator))],
                       x: x, width: room, size: 14, leading: 21)
             flow.line([span(meta)], x: x, width: room, tone: .muted, size: 13, leading: 19.5)
             flow.y += 10
-            proposals.append(Entry(name: proposal.name, label: "/\(proposal.name) by \(proposal.creator), \(meta)", rect: CGRect(x: x, y: top, width: room, height: flow.y - top), folder: .zero))
+            proposals.append(Entry(name: proposal.name, label: t("/\(proposal.name) by \(proposal.creator), \(meta)"), rect: CGRect(x: x, y: top, width: room, height: flow.y - top), folder: .zero))
         }
-        if guest { block([span("Log in to propose or back a community", link: Self.login)], top: page.proposals.isEmpty ? 0 : 15, bottom: 0) }
+        if guest { block([span(t("Log in to propose or back a community"), link: Self.login)], top: page.proposals.isEmpty ? 0 : 15, bottom: 0) }
         height = flow.y + 46
         ink = flow.ink
     }
 
     static func remaining(_ seconds: Int) -> String {
         let minutes = (max(0, seconds) + 59) / 60, hours = minutes / 60
-        if hours >= 24 { return hours % 24 == 0 ? "\(hours / 24)d left" : "\(hours / 24)d \(hours % 24)h left" }
-        if minutes % 60 == 0 { return "\(hours)h left" }
-        if minutes < 60 { return "\(minutes)m left" }
-        return String(format: "%dh %02dm left", hours, minutes % 60)
+        if hours >= 24 { return hours % 24 == 0 ? t("\(hours / 24)d left") : t("\(hours / 24)d \(hours % 24)h left") }
+        if minutes % 60 == 0 { return t("\(hours)h left") }
+        if minutes < 60 { return t("\(minutes)m left") }
+        return t("\(hours)h \(minutes % 60)m left")
     }
 }
 
@@ -174,7 +174,7 @@ final class CommunitiesScreen: CanvasPage {
 
     private var message: String? {
         guard failed else { return nil }
-        return isRetrying ? "Retrying…" : "Tap to retry"
+        return isRetrying ? t("Retrying…") : t("Tap to retry")
     }
 
     func step(dt: Float, viewportPt: CGSize, safeArea: UIEdgeInsets, now: CFTimeInterval) -> Bool {
@@ -204,7 +204,7 @@ final class CommunitiesScreen: CanvasPage {
             let retry = y + (layout?.height ?? 0)
             let w = atlas.measureWidth(text: message, role: .monoMedium, sizePt: zoom.bar(15))
             pen.text(message, x: max(14, (width - w) / 2), middle: retry + 80, .monoMedium, zoom.bar(15), pen.theme.muted)
-            pen.hit("retry", CGRect(x: 0, y: retry, width: width, height: 160), label: "Could not load communities. Retry")
+            pen.hit("retry", CGRect(x: 0, y: retry, width: width, height: 160), label: t("Could not load communities. Retry"))
         }
         guard let layout else { return }
         let low = -pen.margin, high = viewportPt.height + pen.margin
@@ -274,7 +274,7 @@ final class CommunitiesScreen: CanvasPage {
         guard let layout else { return nil }
         if let n = index(id, "entry"), n < layout.entries.count {
             let url = Site.community(layout.entries[n].name)
-            return Menu(items: [.tap(id, title: "Open Community", symbol: "folder"), .copyLink(url), .share(url)])
+            return Menu(items: [.tap(id, title: t("Open Community"), symbol: "folder"), .copyLink(url), .share(url)])
         }
         let url: URL
         if let n = index(id, "proposal"), n < layout.proposals.count {
@@ -285,7 +285,7 @@ final class CommunitiesScreen: CanvasPage {
             return nil
         }
         if layout.proposals.contains(where: { proposal($0.name) == url }) {
-            return Menu(items: [.tap(id, title: "Open Proposal", symbol: "safari"), .copyLink(url), .share(url)])
+            return Menu(items: [.tap(id, title: t("Open Proposal"), symbol: "safari"), .copyLink(url), .share(url)])
         }
         return Menu(items: [.opener(id, url), .copyLink(url), .share(url)])
     }
@@ -306,7 +306,7 @@ final class CommunitiesViewController: CanvasViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Communities"
+        title = t("Communities")
         page = screen
         screen.loadNext = { [weak self] path in self?.load(path) }
         screen.go = { [weak self] url in self?.open(url) }

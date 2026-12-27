@@ -220,7 +220,7 @@ nonisolated enum PixelArt {
 
     private static var sloganFont: UIFont { .monospacedSystemFont(ofSize: 10, weight: .regular) }
     private static var slogan: NSAttributedString {
-        NSAttributedString(string: "News & discussion from Italy", attributes: [.font: sloganFont, .foregroundColor: UIColor(cgColor: color(0xe3ddfa))])
+        NSAttributedString(string: t("News & discussion from Italy"), attributes: [.font: sloganFont, .foregroundColor: UIColor(cgColor: color(0xe3ddfa))])
     }
 
     private static func banner(_ rect: CGRect, _ scale: CGFloat, _ body: (CGContext) -> Void) -> (rect: CGRect, image: CGImage?) {

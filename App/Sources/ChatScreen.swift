@@ -67,7 +67,7 @@ final class ChatScreen: CanvasPage {
     // MARK: Place
 
     private var isVoteLinked: Bool { vote.map { vote in !vote.passed && !silenced.contains(vote.target) && vote.source.map { row($0).map { !$0.row.isRemoved } ?? hasOlder } == true } ?? false }
-    private var voteNote: String? { vote.flatMap { $0.target == me ? "You can’t vote on this" : $0.voted ? "You voted" : !isJoined ? "Read only" : $0.late ? "For members present at the start" : nil } }
+    private var voteNote: String? { vote.flatMap { $0.target == me ? t("You can’t vote on this") : $0.voted ? t("You voted") : !isJoined ? t("Read only") : $0.late ? t("For members present at the start") : nil } }
     /// The height of the question, and of what stands below it.
     private var voteLines: (CGFloat, CGFloat) { (isVoteLinked ? 30 : zoom.bar(19.5), vote?.passed == true ? 0 : voteNote == nil ? 36 : zoom.bar(16)) }
     private var voteHeight: CGFloat {
@@ -273,39 +273,39 @@ final class ChatScreen: CanvasPage {
         let width = viewport.width, middle = window + Self.title / 2, isNarrow = width <= 400, size: CGFloat = isNarrow ? 11 : 12, atlas = pen.ctx.atlas, light = Color(0xe2dfff)
         pen.fill(CGRect(x: 0, y: 0, width: width, height: window + Self.title), Theme.night)
         if let toast {
-            let size = min(zoom(14), 20), undo = toast.undo == nil ? 0 : max(44, Fonts.width("Undo", .bold, size)) + 18, text = cut(toast.text, .regular, size, in: width - 24 - undo), wide = Fonts.width(text, .regular, size)
+            let size = min(zoom(14), 20), undo = toast.undo == nil ? 0 : max(44, Fonts.width(t("Undo"), .bold, size)) + 18, text = cut(toast.text, .regular, size, in: width - 24 - undo), wide = Fonts.width(text, .regular, size)
             let x = (width - wide - undo) / 2
             pen.text(text, x: x, middle: middle, .regular, size, Color(0xffffff))
             pen.hit("toast", CGRect(x: 0, y: window, width: width - undo, height: Self.title), role: .staticText, label: toast.text, isInteractive: false)
             if undo > 0 {
                 let box = CGRect(x: x + wide + 18, y: window, width: undo - 18, height: Self.title)
-                pen.text("Undo", x: box.midX - Fonts.width("Undo", .bold, size) / 2, middle: middle, .bold, size, Theme.sun)
-                pen.hit("toast.undo", box.insetBy(dx: -6, dy: 0), label: "Undo", radius: 0, tint: Theme.nightText)
+                pen.text(t("Undo"), x: box.midX - Fonts.width(t("Undo"), .bold, size) / 2, middle: middle, .bold, size, Theme.sun)
+                pen.hit("toast.undo", box.insetBy(dx: -6, dy: 0), label: t("Undo"), radius: 0, tint: Theme.nightText)
             }
         } else {
             let edge: CGFloat = isNarrow ? 7 : 12
             pen.icon(.leave, 16, at: CGPoint(x: edge + 12, y: middle), Theme.nightText)
-            pen.hit("chat.back", CGRect(x: 0, y: window, width: edge + 24 + edge / 2, height: Self.title), label: "Back", radius: 0, tint: Theme.nightText)
+            pen.hit("chat.back", CGRect(x: 0, y: window, width: edge + 24 + edge / 2, height: Self.title), label: t("Back"), radius: 0, tint: Theme.nightText)
             let mark = edge + 24 + edge
             pen.image("chat.room", 76, at: CGPoint(x: mark + 38, y: middle))
-            pen.hit("chat.title", CGRect(x: mark, y: window, width: 76, height: Self.title), role: .heading, label: "Home chat", isInteractive: false)
-            let status = status ?? "Connecting…", x = mark + 76 + edge, wide = atlas.measureWidth(text: status, role: .monoMedium, sizePt: size)
+            pen.hit("chat.title", CGRect(x: mark, y: window, width: 76, height: Self.title), role: .heading, label: t("Home chat"), isInteractive: false)
+            let status = status ?? t("Connecting…"), x = mark + 76 + edge, wide = atlas.measureWidth(text: status, role: .monoMedium, sizePt: size)
             pen.ctx.addRect(CGRect(x: x, y: middle - 3.5, width: 7, height: 7), radiusPt: 3.5, fill: Color(0x6cf4b4))
             pen.text(status, x: x + 14, middle: middle, .monoMedium, size, light)
             pen.hit("chat.status", CGRect(x: x, y: window + 8, width: wide + 14, height: 28), role: .staticText, label: status, isInteractive: false)
-            let life = width <= 360 ? ["Last 1,000", "messages"] : ["Last 1,000 messages"], right = width - (isNarrow ? 8 : 12), long = life.map { atlas.measureWidth(text: $0, role: .mono, sizePt: size) }
+            let life = width <= 360 ? [t("Last 1,000"), t("messages")] : [t("Last 1,000 messages")], right = width - (isNarrow ? 8 : 12), long = life.map { atlas.measureWidth(text: $0, role: .mono, sizePt: size) }
             for (n, line) in life.enumerated() { pen.text(line, x: right - long[n], middle: middle + (CGFloat(n) - CGFloat(life.count - 1) / 2) * size * 1.35, .mono, size, light) }
-            pen.hit("chat.life", CGRect(x: right - (long.max() ?? 0), y: window + 8, width: long.max() ?? 0, height: 28), role: .staticText, label: "Last 1,000 messages", isInteractive: false)
+            pen.hit("chat.life", CGRect(x: right - (long.max() ?? 0), y: window + 8, width: long.max() ?? 0, height: 28), role: .staticText, label: t("Last 1,000 messages"), isInteractive: false)
         }
 
         let y = window + Self.title, line = y + (Self.settings - 1) / 2
         pen.fill(CGRect(x: 0, y: y, width: width, height: Self.settings), chat.slate)
         pen.fill(CGRect(x: 0, y: y + Self.settings - 1, width: width, height: 1), chat.rule)
-        let silencing = atlas.measureWidth(text: "Silenced Users", role: .monoMedium, sizePt: 12), count = silenced.isEmpty ? "" : String(silenced.count)
+        let silencing = atlas.measureWidth(text: t("Silenced Users"), role: .monoMedium, sizePt: 12), count = silenced.isEmpty ? "" : String(silenced.count)
         symbol("silenced", 20, at: CGPoint(x: 24, y: line), chat.hint, pen)
-        pen.text("Silenced Users", x: 39, middle: line, .monoMedium, 12, chat.hint)
+        pen.text(t("Silenced Users"), x: 39, middle: line, .monoMedium, 12, chat.hint)
         pen.text(count, x: 44 + silencing, middle: line, .monoBold, 12, chat.active)
-        pen.hit("chat.silenced", CGRect(x: 7, y: y, width: 44 + silencing + (count.isEmpty ? 0 : atlas.measureWidth(text: count, role: .monoBold, sizePt: 12)), height: Self.settings - 1), label: "Silenced Users", value: count.isEmpty ? nil : count, radius: 0)
+        pen.hit("chat.silenced", CGRect(x: 7, y: y, width: 44 + silencing + (count.isEmpty ? 0 : atlas.measureWidth(text: count, role: .monoBold, sizePt: 12)), height: Self.settings - 1), label: t("Silenced Users"), value: count.isEmpty ? nil : count, radius: 0)
         for (n, id) in ["chat.news", "chat.sound", "chat.save"].enumerated() {
             let box = CGRect(x: width - 8 - 44 - CGFloat(2 - n) * 48, y: y, width: 44, height: Self.settings - 1), center = CGPoint(x: box.midX, y: line)
             switch id {
@@ -313,7 +313,7 @@ final class ChatScreen: CanvasPage {
             case "chat.sound": symbol("speaker", 20, at: center, chat.hint, pen)
             default:
                 symbol("save", 20, at: center, canSave ? chat.active : chat.stamp, pen)
-                pen.hit(id, box, label: "Save chat as .txt", value: canSave ? nil : "dimmed", isInteractive: canSave, radius: 0)
+                pen.hit(id, box, label: t("Save chat as .txt"), value: canSave ? nil : "dimmed", isInteractive: canSave, radius: 0)
                 continue
             }
             let isOn = id == "chat.news" ? showsNews : hasSound
@@ -321,7 +321,7 @@ final class ChatScreen: CanvasPage {
                 symbol("halo", 29, at: center, chat.slate, pen)
                 symbol("strike", 29, at: center, chat.hint, pen)
             }
-            pen.hit(id, box, role: .toggle, label: id == "chat.news" ? "Home news" : "Mention sound", value: isOn ? "on" : "off", radius: 0)
+            pen.hit(id, box, role: .toggle, label: id == "chat.news" ? t("Home news") : t("Mention sound"), value: isOn ? "on" : "off", radius: 0)
         }
         if let vote { draw(vote, pen, chat, y: y + Self.settings) }
     }
@@ -331,23 +331,23 @@ final class ChatScreen: CanvasPage {
         pen.fill(box, chat.mix(chat.gold, 0.07))
         pen.fill(CGRect(x: 0, y: box.maxY - 1, width: width, height: 1), chat.rule)
         pen.fill(CGRect(x: 0, y: y, width: 4, height: box.height - 1), chat.gold)
-        let title = vote.passed ? "@\(vote.target) was banned from Home chat for 1 hour." : "Ban @\(vote.target) from chat for 1 hour?", line = y + 5 + first / 2
-        let isLinked = isVoteLinked, link = isLinked ? pen.ctx.atlas.measureWidth(text: "View message", role: .regular, sizePt: size) : 0
+        let title = vote.passed ? t("@\(vote.target) was banned from Home chat for 1 hour.") : t("Ban @\(vote.target) from chat for 1 hour?"), line = y + 5 + first / 2
+        let isLinked = isVoteLinked, link = isLinked ? pen.ctx.atlas.measureWidth(text: t("View message"), role: .regular, sizePt: size) : 0
         pen.text(cut(title, .bold, size, in: width - 24 - (isLinked ? link + 8 : 0)), x: 12, middle: line, .bold, size, chat.text)
         pen.hit("vote.title", CGRect(x: 0, y: y, width: width - link - 20, height: 36), role: .staticText, label: title, isInteractive: false)
         if isLinked {
-            pen.text("View message", x: width - 12 - link, middle: line, .regular, size, chat.accent)
+            pen.text(t("View message"), x: width - 12 - link, middle: line, .regular, size, chat.accent)
             pen.fill(CGRect(x: width - 12 - link, y: line + size * 0.35 + 3, width: link, height: 1), chat.accent)
-            pen.hit("vote.source", CGRect(x: width - 18 - link, y: line - 18, width: link + 12, height: 36), label: "View message", z: 1, radius: 4)
+            pen.hit("vote.source", CGRect(x: width - 18 - link, y: line - 18, width: link + 12, height: 36), label: t("View message"), z: 1, radius: 4)
         }
         guard !vote.passed else { return }
-        let row = y + 5 + first + 3 + second / 2, seconds = max(0, (vote.ends - now() + 999) / 1000), clock = "\(seconds / 60):" + (seconds % 60 < 10 ? "0" : "") + "\(seconds % 60)", count = "\(vote.yes) / \(vote.need) votes"
+        let row = y + 5 + first + 3 + second / 2, seconds = max(0, (vote.ends - now() + 999) / 1000), clock = "\(seconds / 60):" + (seconds % 60 < 10 ? "0" : "") + "\(seconds % 60)", count = t("\(vote.yes) / \(vote.need) votes")
         let note = voteNote
         let a = pen.ctx.atlas.measureWidth(text: count, role: .monoMedium, sizePt: small), b = pen.ctx.atlas.measureWidth(text: clock, role: .monoMedium, sizePt: small)
-        let button = pen.ctx.atlas.measureWidth(text: "Vote for 1", role: .monoBold, sizePt: size) + 5 + 16 + 22, last = note.map { min(width - a - b - 40, pen.ctx.atlas.measureWidth(text: $0, role: .semibold, sizePt: size)) } ?? button
+        let button = pen.ctx.atlas.measureWidth(text: t("Vote for 1"), role: .monoBold, sizePt: size) + 5 + 16 + 22, last = note.map { min(width - a - b - 40, pen.ctx.atlas.measureWidth(text: $0, role: .semibold, sizePt: size)) } ?? button
         pen.text(count, x: 12, middle: row, .monoMedium, small, chat.text)
         pen.text(clock, x: 12 + a + (width - 24 - a - b - last) / 2, middle: row, .monoMedium, small, chat.gold)
-        pen.hit("vote.count", CGRect(x: 0, y: row - 18, width: width - last - 20, height: 36), role: .staticText, label: "\(count), \(clock) left", isInteractive: false)
+        pen.hit("vote.count", CGRect(x: 0, y: row - 18, width: width - last - 20, height: 36), role: .staticText, label: t("\(count), \(clock) left"), isInteractive: false)
         if let note {
             pen.text(cut(note, .semibold, size, in: last), x: width - 12 - last, middle: row, .semibold, size, chat.hint)
             pen.hit("vote.note", CGRect(x: width - 12 - last, y: row - 18, width: last, height: 36), role: .staticText, label: note, isInteractive: false)
@@ -357,9 +357,9 @@ final class ChatScreen: CanvasPage {
             pen.alpha *= isVoting ? 0.65 : 1
             pen.fill(box.offsetBy(dx: 2, dy: 2), chat.ink)
             pen.fill(box, chat.active)
-            pen.text("Vote for 1", x: box.minX + 11, middle: box.midY, .monoBold, size, chat.paper)
+            pen.text(t("Vote for 1"), x: box.minX + 11, middle: box.midY, .monoBold, size, chat.paper)
             pen.image("coin", 16, at: CGPoint(x: box.maxX - 19, y: box.midY))
-            pen.hit("vote.yes", box, label: "Vote for 1 streetcred", value: isVoting ? "dimmed" : nil, z: 1, isInteractive: !isVoting, radius: 0, tint: chat.paper)
+            pen.hit("vote.yes", box, label: t("Vote for 1 streetcred"), value: isVoting ? "dimmed" : nil, z: 1, isInteractive: !isVoting, radius: 0, tint: chat.paper)
         }
     }
 
@@ -367,7 +367,7 @@ final class ChatScreen: CanvasPage {
     private func drawLog(_ pen: Pen, _ chat: ChatTheme, dy: CGFloat, from: CGFloat, to: CGFloat) -> [String: CGFloat] {
         let edge = origin + dy + 10 + 19
         if isPlaced || rows.isEmpty, status != nil, !isClosed, edge > from - 20, edge < to + 20 {
-            let title = hasOlder ? "Scroll up for earlier messages" : !hasMessages ? "No messages yet" : "Start of chat history"
+            let title = hasOlder ? t("Scroll up for earlier messages") : !hasMessages ? t("No messages yet") : t("Start of chat history")
             let size = zoom.bar(12), wide = pen.ctx.atlas.measureWidth(text: title, role: .mono, sizePt: size), x = (viewport.width - wide) / 2
             pen.text(title, x: x, middle: edge, .mono, size, chat.hint)
             for start in [24, viewport.width - x + 16] {
@@ -387,15 +387,15 @@ final class ChatScreen: CanvasPage {
 
     /// Belongs to the message below, and wears its colours.
     private func drawMark(_ pen: Pen, _ chat: ChatTheme, y: CGFloat, above row: ChatRow?) {
-        let size = zoom.bar(12), height = 21 + zoom.bar(14), middle = y + 9 + zoom.bar(7), wide = pen.ctx.atlas.measureWidth(text: "New messages", role: .monoBold, sizePt: size), x = (viewport.width - wide) / 2
+        let size = zoom.bar(12), height = 21 + zoom.bar(14), middle = y + 9 + zoom.bar(7), wide = pen.ctx.atlas.measureWidth(text: t("New messages"), role: .monoBold, sizePt: size), x = (viewport.width - wide) / 2
         if let row, row.isAddressed {
             let mine = chat.names[ChatText.color(me)]
             pen.fill(CGRect(x: 0, y: y, width: viewport.width, height: height), chat.mix(mine, picking == row.id ? 0.12 : 0.08))
             pen.fill(CGRect(x: 0, y: y, width: 3, height: height), mine)
         }
-        pen.text("New messages", x: x, middle: middle, .monoBold, size, chat.active)
+        pen.text(t("New messages"), x: x, middle: middle, .monoBold, size, chat.active)
         for start in [10, x + wide + 16] { pen.fill(CGRect(x: start, y: middle, width: x - 26, height: 1), chat.active) }
-        pen.hit("chat.mark", CGRect(x: 0, y: y, width: viewport.width, height: height), role: .staticText, label: "New messages", isInteractive: false)
+        pen.hit("chat.mark", CGRect(x: 0, y: y, width: viewport.width, height: height), role: .staticText, label: t("New messages"), isInteractive: false)
     }
 
     private func draw(_ row: ChatRow, _ pen: Pen, _ chat: ChatTheme, y: CGFloat) {
@@ -417,7 +417,7 @@ final class ChatScreen: CanvasPage {
             if row.isAddressed { pen.fill(CGRect(x: 0, y: y, width: 3, height: row.height), mine) }
             pen.hit("row." + id, rect, role: .staticText, label: row.label, highlights: false)
             if let avatar = Self.avatars[row.row.name] { pen.image(avatar, zoom.icon(20), at: CGPoint(x: row.avatarCenter.x, y: y + row.avatarCenter.y)) }
-            pen.hit("face." + id, CGRect(x: 0, y: y, width: row.left - 1, height: max(24, row.line + 4)), label: "View profile of \(row.row.name)", z: 1, radius: 4, tint: chat.names[row.tint])
+            pen.hit("face." + id, CGRect(x: 0, y: y, width: row.left - 1, height: max(24, row.line + 4)), label: t("View profile of \(row.row.name)"), z: 1, radius: 4, tint: chat.names[row.tint])
         }
 
         var text = pen
@@ -449,7 +449,7 @@ final class ChatScreen: CanvasPage {
         guard !row.row.name.isEmpty else { return }
         if isJoined { text.hit("nick." + id, row.nick.offsetBy(dx: 0, dy: y).insetBy(dx: -3, dy: -2), label: "Reply to \(row.row.name)", z: 1, radius: 4, tint: chat.names[row.tint]) }
         for (n, mention) in row.mentions.enumerated() where mention.isLinked {
-            text.hit("mention.\(id)|\(n)", mention.rect.offsetBy(dx: 0, dy: y).insetBy(dx: -2, dy: -2), label: "Go to the message by \(mention.name)", z: 2, radius: 4)
+            text.hit("mention.\(id)|\(n)", mention.rect.offsetBy(dx: 0, dy: y).insetBy(dx: -2, dy: -2), label: t("Go to the message by \(mention.name)"), z: 2, radius: 4)
         }
         for chip in row.chips {
             let rect = chip.rect.offsetBy(dx: 0, dy: y)
@@ -467,7 +467,7 @@ final class ChatScreen: CanvasPage {
     private func drawReturn(_ pen: Pen, _ chat: ChatTheme) {
         let isBack = reply != nil
         guard isBack || !isPinned && high - scrollView.contentOffset.y >= 24, log.height > 60 else { return }
-        let title = isBack ? "↓ Back to reply" : "↓ Back to live", size = zoom.bar(13), width = pen.ctx.atlas.measureWidth(text: title, role: .monoMedium, sizePt: size) + 26, height = size * 1.3 + 18
+        let title = isBack ? t("↓ Back to reply") : t("↓ Back to live"), size = zoom.bar(13), width = pen.ctx.atlas.measureWidth(text: title, role: .monoMedium, sizePt: size) + 26, height = size * 1.3 + 18
         let box = CGRect(x: viewport.width - 24 - width, y: barTop - 10 - height, width: width, height: height)
         pen.fill(box.offsetBy(dx: 2, dy: 2), chat.ink)
         pen.fill(box, chat.active)
@@ -539,11 +539,11 @@ final class ChatScreen: CanvasPage {
         let bottom = viewport.height - max(rise().height, base > 0 ? 8 : 0) - 4, above = center.y - 12 - height - 3
         let box = CGRect(x: max(4, min(viewport.width - 4, center.x + 14) - width), y: max(window + 4, above >= window + 4 ? above : min(center.y + 15, bottom - height)), width: width, height: height)
         panel(box, pen, chat, shadow: 0.31)
-        pen.hit("picker", box, role: .staticText, label: "Reactions", z: 9, highlights: false)
+        pen.hit("picker", box, role: .staticText, label: t("Reactions"), z: 9, highlights: false)
         for (k, kind) in ReactionKind.allCases.enumerated() {
             let cell = CGRect(x: box.minX + 5 + CGFloat(k) * side, y: box.minY + 5, width: side, height: 44), isMine = row.row.mine == kind
             pen.image(kind.rawValue, 24, at: CGPoint(x: cell.midX, y: cell.midY))
-            pen.hit("pick." + kind.rawValue, cell, label: isMine ? "Remove \(kind.title)" : kind.title, z: 10, radius: 0, isSelected: isMine)
+            pen.hit("pick." + kind.rawValue, cell, label: isMine ? t("Remove \(kind.title)") : kind.title, z: 10, radius: 0, isSelected: isMine)
         }
     }
 
@@ -562,16 +562,16 @@ final class ChatScreen: CanvasPage {
         let box = CGRect(x: max(6, min(viewport.width - width - 6, rect.minX - 8)), y: rect.minY > window + height + 12 ? rect.minY - height - 6 : rect.maxY + 6, width: width, height: height)
         panel(box, pen, chat, shadow: 0.22)
         pen.fill(CGRect(x: box.minX, y: box.minY, width: 3, height: height), color)
-        let go = "Go to line ↑", wide = pen.ctx.atlas.measureWidth(text: go, role: .monoMedium, sizePt: size)
+        let go = t("Go to line ↑"), wide = pen.ctx.atlas.measureWidth(text: go, role: .monoMedium, sizePt: size)
         var middle = box.midY
         if let source {
             middle = excerpt(source, pen, chat, box, isStacked: true)
         } else {
-            pen.text(cut("Earlier message by @\(name)", .regular, zoom(14), in: width - wide - 36), x: box.minX + 12, middle: middle, .regular, zoom(14), chat.text)
+            pen.text(cut(t("Earlier message by @\(name)"), .regular, zoom(14), in: width - wide - 36), x: box.minX + 12, middle: middle, .regular, zoom(14), chat.text)
         }
-        pen.hit("source", box, role: .staticText, label: source?.label ?? "Earlier message by \(name)", z: 9, highlights: false)
+        pen.hit("source", box, role: .staticText, label: source?.label ?? t("Earlier message by \(name)"), z: 9, highlights: false)
         pen.text(go, x: box.maxX - 13 - wide, middle: middle, .monoMedium, size, chat.accent)
-        pen.hit("source.go", CGRect(x: box.maxX - 22 - wide, y: middle - 20, width: wide + 20, height: 40), label: "Go to line", z: 10, radius: 4)
+        pen.hit("source.go", CGRect(x: box.maxX - 22 - wide, y: middle - 20, width: wide + 20, height: 40), label: t("Go to line"), z: 10, radius: 4)
     }
 
     // MARK: Touch

@@ -63,10 +63,10 @@ struct Menu {
 extension Menu {
     static func changes(_ id: String, _ canEdit: Bool, _ canAnonymize: Bool, _ canDelete: Bool, _ report: Report?) -> [Item] {
         var items: [Item] = []
-        if canEdit { items.append(.tap("edit." + id, title: "Edit", symbol: "pencil")) }
-        if canAnonymize { items.append(.tap("anonymize." + id, title: "Remove My Name", symbol: "person.crop.circle.badge.xmark")) }
-        if canDelete { items.append(.tap("delete." + id, title: "Delete", symbol: "trash")) }
-        if case .open = report { items.append(.tap("report." + id, title: "Report…", symbol: "flag")) }
+        if canEdit { items.append(.tap("edit." + id, title: t("Edit"), symbol: "pencil")) }
+        if canAnonymize { items.append(.tap("anonymize." + id, title: t("Remove My Name"), symbol: "person.crop.circle.badge.xmark")) }
+        if canDelete { items.append(.tap("delete." + id, title: t("Delete"), symbol: "trash")) }
+        if case .open = report { items.append(.tap("report." + id, title: t("Report…"), symbol: "flag")) }
         return items
     }
 }
@@ -74,10 +74,10 @@ extension Menu {
 extension Menu.Item {
     static func opener(_ id: String, _ url: URL) -> Self {
         switch CanvasViewController.Route(url) {
-        case .page(let path) where path.hasPrefix("/u/"): .tap(id, title: "Open Profile", symbol: "person.crop.circle")
-        case .page(let path) where path.hasPrefix("/s/"): .tap(id, title: "Open Community", symbol: "folder")
-        case .thread: .tap(id, title: "Open Discussion", symbol: "text.bubble")
-        default: .tap(id, title: "Open Link", symbol: "safari")
+        case .page(let path) where path.hasPrefix("/u/"): .tap(id, title: t("Open Profile"), symbol: "person.crop.circle")
+        case .page(let path) where path.hasPrefix("/s/"): .tap(id, title: t("Open Community"), symbol: "folder")
+        case .thread: .tap(id, title: t("Open Discussion"), symbol: "text.bubble")
+        default: .tap(id, title: t("Open Link"), symbol: "safari")
         }
     }
 }
@@ -767,7 +767,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
             } catch {
                 guard epoch == Session.shared.epoch else { return }
                 Session.shared.follow(name, !follow)
-                if case ClientError.refused(let notice) = error { toast?.show(notice) } else { toast?.show("Please try again.") }
+                if case ClientError.refused(let notice) = error { toast?.show(notice) } else { toast?.show(t("Please try again.")) }
             }
         }
     }
@@ -791,7 +791,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
     private func askRules() {
         guard let rules = unansweredRules, Self.rulesDialog == nil, view.window != nil, let navigationController, navigationController.topViewController === self else { return }
         let paragraphs = rules.paragraphs.map { $0.map { Markdown.Span(text: $0.text, style: $0.isBold ? .bold : [], link: $0.link.flatMap { URL(string: $0, relativeTo: MZClient.site)?.absoluteURL }) } }
-        Self.rulesDialog = Dialog.show(in: navigationController.stage, title: rules.title, paragraphs: paragraphs, actions: [Dialog.Action(title: "Not now") { [weak self] in self?.unansweredRules = nil }, Dialog.Action(title: rules.button) { [weak self] in
+        Self.rulesDialog = Dialog.show(in: navigationController.stage, title: rules.title, paragraphs: paragraphs, actions: [Dialog.Action(title: t("Not now")) { [weak self] in self?.unansweredRules = nil }, Dialog.Action(title: rules.button) { [weak self] in
             self?.unansweredRules = nil
             Task {
                 do {
@@ -806,7 +806,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
         })
     }
 
-    func fail(_ error: any Error, unsure: String = "Connection interrupted. Please try again.") {
+    func fail(_ error: any Error, unsure: String = t("Connection interrupted. Please try again.")) {
         Self.fail(error, unsure: unsure, on: toast, from: self)
     }
 
@@ -814,7 +814,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
         if let page { Haptics.fail(page.view) }
         switch error {
         case ClientError.refused(let notice): toast?.show(notice)
-        case ClientError.status, ClientError.wait: toast?.show("Please try again.")
+        case ClientError.status, ClientError.wait: toast?.show(t("Please try again."))
         default: toast?.show(unsure)
         }
     }
@@ -822,8 +822,8 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
     func logIn() { present(LoginViewController().framed, animated: true) }
 
     func confirmLogOut() {
-        Dialog.show(in: view.topmost, title: "Log out?", paragraphs: [[Markdown.Span(text: "You’ll need your access key to log in again.")]],
-                    actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Log out") { [weak self] in
+        Dialog.show(in: view.topmost, title: t("Log out?"), paragraphs: [[Markdown.Span(text: t("You’ll need your access key to log in again."))]],
+                    actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Log out")) { [weak self] in
                         self?.navigationController?.popToRootViewController(animated: true)
                         Session.shared.logOut()
                     }])
@@ -969,7 +969,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
 
     private func submit() {
         guard case .member = Session.shared.state else { return logIn() }
-        present(Sheet(WriterViewController(StoryForm(community: community), over: self), heading: ("Writing in", Site.scope(community))), animated: true)
+        present(Sheet(WriterViewController(StoryForm(community: community), over: self), heading: (t("Writing in"), Site.scope(community))), animated: true)
     }
 
     func revealCaret(animated: Bool = false) {
@@ -1108,11 +1108,11 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
 
     func title(_ item: Menu.Item) -> (title: String, symbol: String) {
         switch item {
-        case .open: ("Open", "text.bubble")
-        case .copyLink: ("Copy Link", "link")
-        case .share: ("Share…", "square.and.arrow.up")
-        case .copyText: ("Copy Text", "doc.on.doc")
-        case .browse: ("Open Link", "safari")
+        case .open: (t("Open"), "text.bubble")
+        case .copyLink: (t("Copy Link"), "link")
+        case .share: (t("Share…"), "square.and.arrow.up")
+        case .copyText: (t("Copy Text"), "doc.on.doc")
+        case .browse: (t("Open Link"), "safari")
         case .tap(_, let title, let symbol): (title, symbol)
         }
     }

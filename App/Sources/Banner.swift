@@ -110,15 +110,15 @@ extension Pen {
         fill(CGRect(x: 0, y: y, width: width, height: height - 1), Theme.banner)
         fill(CGRect(x: 0, y: y + height - 1, width: width, height: 1), Theme.bannerLine)
 
-        let title = subscription == .on ? "Unsubscribe" : "Subscribe", label = ctx.atlas.measureWidth(text: title, role: .monoMedium, sizePt: 12)
+        let title = subscription == .on ? t("community.unsubscribe") : t("community.subscribe"), label = ctx.atlas.measureWidth(text: title, role: .monoMedium, sizePt: 12)
         let button = CGRect(x: width - edge - label - 24, y: y + 8, width: label + 24, height: 31)
         fill(button.offsetBy(dx: 2, dy: 2), Dropdown.shadow)
         fill(button, pressed == "subscribe" ? Pen.subscribePressed : Pen.subscribe)
         var dim = self
         dim.alpha = busy ? 0.6 : 1
         dim.text(title, x: button.minX + 12, middle: button.midY, .monoMedium, 12, Color(0xffffff))
-        hit("subscribe", button.insetBy(dx: -6, dy: -4), label: subscription == .on ? "Unsubscribe from /\(community.name)" : "Subscribe to /\(community.name)",
-            value: subscription == .guest ? "Log in to subscribe" : nil, highlights: false)
+        hit("subscribe", button.insetBy(dx: -6, dy: -4), label: subscription == .on ? t("Unsubscribe from /\(community.name)") : t("Subscribe to /\(community.name)"),
+            value: subscription == .guest ? t("Log in to subscribe") : nil, highlights: false)
 
         let unit = min(3, (button.minX - edge - 14) / CGFloat(community.mark.width)), top = button.midY + 1 - unit * 4.5
         func run(_ r: CGRect, _ color: Color, dy: CGFloat = 0) {
@@ -149,12 +149,12 @@ extension Pen {
         let details = y + 41 + 24 + banner.summaryExtra * min(1, reveal)
         pen.fill(CGRect(x: edge, y: details + 6, width: width - 2 * edge, height: 1), Theme.bannerLine)
         let zoom = banner.zoom, line = banner.line, side = banner.side, small = zoom.icon(12), body = zoom.icon(13)
-        let head = details + 6 + 1 + 14 + line / 2, opened = "Opened " + banner.info.opened
-        pen.text("Founders", x: edge, middle: head, .semibold, zoom.icon(14), Color(0xffffff))
+        let head = details + 6 + 1 + 14 + line / 2, opened = t("Opened ") + banner.info.opened
+        pen.text(t("Founders"), x: edge, middle: head, .semibold, zoom.icon(14), Color(0xffffff))
         pen.text(opened, x: width - edge - ctx.atlas.measureWidth(text: opened, role: .regular, sizePt: small), middle: head, .regular, small, Color(0xdedaf8))
-        pen.hit("opened", CGRect(x: edge, y: head - line / 2, width: width - 2 * edge, height: line), role: .staticText, label: "Founders. " + opened, isInteractive: false)
+        pen.hit("opened", CGRect(x: edge, y: head - line / 2, width: width - 2 * edge, height: line), role: .staticText, label: t("Founders. ") + opened, isInteractive: false)
         let list = head + line / 2 + 10
-        if banner.founders.isEmpty { pen.text("No current founders", x: edge, middle: list + line / 2, .regular, body, Color(0xdedaf8)) }
+        if banner.founders.isEmpty { pen.text(t("No current founders"), x: edge, middle: list + line / 2, .regular, body, Color(0xdedaf8)) }
         for (n, placed) in banner.founders.enumerated() {
             let founder = placed.founder, center = list + placed.y + side / 2
             var x = placed.x
@@ -171,7 +171,7 @@ extension Pen {
                 pen.text("[creator]", x: x, middle: center, .monoMedium, small, Theme.sun)
             }
             let rect = CGRect(x: placed.x - 4, y: center - side / 2 - 3, width: placed.width + 8, height: side + 6)
-            pen.hit("founder.\(n)", rect, role: deleted ? .staticText : .link, label: founder.name + (founder.isCreator ? ", creator" : ""),
+            pen.hit("founder.\(n)", rect, role: deleted ? .staticText : .link, label: founder.name + (founder.isCreator ? t(", creator") : ""),
                     isInteractive: !deleted, radius: 4, tint: Theme.bannerText)
         }
         return height

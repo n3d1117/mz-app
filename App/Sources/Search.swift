@@ -76,8 +76,8 @@ final class SearchField: UITextField {
 final class Search: NSObject {
     private static let focus = Color(0xe27546)
     private static let limit = 259
-    private static let filters = [(tag: "site:", hint: "domain.com", title: "Stories from a website", missing: "Enter a domain such as example.com."),
-                                  (tag: "author:", hint: "username", title: "Stories by a user", missing: "Enter a username.")]
+    private static let filters = [(tag: "site:", hint: "domain.com", title: t("Stories from a website"), missing: t("Enter a domain such as example.com.")),
+                                  (tag: "author:", hint: t("username"), title: t("Stories by a user"), missing: t("Enter a username."))]
 
     let field = SearchField()
     /// The page search opened over. Nil when a link opened it.
@@ -109,7 +109,7 @@ final class Search: NSObject {
         super.init()
         if let base { zoom = base.fit }
         field.text = query
-        field.name("Search by title keyword, site or author")
+        field.name(t("Search by title keyword, site or author"))
         field.identify("search.field")
         #if os(iOS)
         field.delegate = self
@@ -167,7 +167,7 @@ final class Search: NSObject {
     private var measured: (title: String, zoom: Zoom, width: CGFloat)?
 
     private func frames(_ width: CGFloat) -> (box: CGRect, button: CGRect, title: String) {
-        let title = width > 500 ? "Search stories" : "Search", tall = (zoom.bar(14) * 1.35 + 20).rounded()
+        let title = width > 500 ? t("Search stories") : t("Search"), tall = (zoom.bar(14) * 1.35 + 20).rounded()
         if measured?.title != title || measured?.zoom != zoom { measured = (title, zoom, Fonts.width(title, .monoMedium, zoom.bar(14)).rounded(.up) + 30) }
         let w = measured?.width ?? 0, y = seam + 17 - bar * (1 - shown)
         let room = width - 2 * zoom.edge - 12 - w, box = CGRect(x: zoom.edge, y: y, width: width > 500 ? min(350, room) : room, height: side)
@@ -327,7 +327,7 @@ final class Search: NSObject {
         pen.fill(button, theme.active)
         let label = pen.ctx.atlas.measureWidth(text: frames.title, role: .monoMedium, sizePt: zoom.bar(14))
         pen.text(frames.title, x: button.midX - label / 2, middle: button.midY, .monoMedium, zoom.bar(14), theme.paper)
-        pen.hit("search.go", button, label: "Search stories", z: 1, radius: 0, tint: theme.paper)
+        pen.hit("search.go", button, label: t("Search stories"), z: 1, radius: 0, tint: theme.paper)
         pen.alpha = 1
 
         pen.clip = box.insetBy(dx: 1, dy: 1).intersection(floor)
@@ -337,7 +337,7 @@ final class Search: NSObject {
 
     private func drawText(_ pen: Pen, _ box: CGRect) {
         let theme = pen.theme, atlas = pen.ctx.atlas, text = text
-        guard !text.isEmpty else { return pen.text("Search by keyword", x: box.minX + 12, middle: box.midY, .regular, size, theme.muted) }
+        guard !text.isEmpty else { return pen.text(t("Search by keyword"), x: box.minX + 12, middle: box.midY, .regular, size, theme.muted) }
         #if os(macOS)
         // The field writes its own text here, over the badge.
         guard let filter else { return }
@@ -392,7 +392,7 @@ final class Search: NSObject {
     private var words: [(text: String, role: FontRole)] {
         if let answer { return answer.split(separator: " ").map { (String($0), .regular) } }
         guard query == nil else { return [] }
-        return "Enter a word from a story title, or try".split(separator: " ").map { (String($0), .regular) } + [("site:example.com", .mono), ("or", .regular), ("author:marta.", .mono)]
+        return t("Enter a word from a story title, or try").split(separator: " ").map { (String($0), .regular) } + [("site:example.com", .mono), (t("or"), .regular), ("author:marta.", .mono)]
     }
 
     private var wrapped: (key: String, width: CGFloat, zoom: Zoom, lines: [[(text: String, role: FontRole, x: CGFloat)]])?

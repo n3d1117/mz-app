@@ -118,15 +118,15 @@ final class ChatPanel: NSObject, ZeroKitIOSPageController, UIScrollViewDelegate 
             top.y = x + max(zoom.icon(24), zoom(19) * 1.35)
             if names.isEmpty {
                 top.y += 36
-                top.line([Markdown.Span(text: "You haven’t silenced anyone.")], x: x + 18, width: room - 36, role: .bold, size: 15, leading: 22.5)
+                top.line([Markdown.Span(text: t("You haven’t silenced anyone."))], x: x + 18, width: room - 36, role: .bold, size: 15, leading: 22.5)
                 top.y += 6
-                let help: [Markdown.Span] = [Markdown.Span(text: "Touch and hold a message and choose "), Markdown.Span(text: "Silence for Yourself", style: .bold), Markdown.Span(text: ".")]
+                let help: [Markdown.Span] = [Markdown.Span(text: t("Touch and hold a message and choose ")), Markdown.Span(text: t("Silence for Yourself"), style: .bold), Markdown.Span(text: ".")]
                 top.line(help, x: x + 18, width: room - 36, tone: .muted, size: 14, leading: 21)
                 Self.center(&top.ink, in: width)
                 top.y += 18
             } else {
                 top.y += zoom(15)
-                top.line([Markdown.Span(text: "Only you see this list. Silencing hides messages and mention alerts on all your devices.")], x: x, width: room, tone: .muted, size: 14, leading: 21)
+                top.line([Markdown.Span(text: t("Only you see this list. Silencing hides messages and mention alerts on all your devices."))], x: x, width: room, tone: .muted, size: 14, leading: 21)
                 top.y += zoom(15)
             }
             row = max(42, zoom(13) * 1.5 + 18) + 16
@@ -158,10 +158,10 @@ final class ChatPanel: NSObject, ZeroKitIOSPageController, UIScrollViewDelegate 
         let y = top.y + shown + end
         switch content {
         case .silenced:
-            let size = CGSize(width: Fonts.width("Done", .monoMedium, zoom(14)) + 30, height: max(42, zoom(14) * 1.5 + 20))
+            let size = CGSize(width: Fonts.width(t("Done"), .monoMedium, zoom(14)) + 30, height: max(42, zoom(14) * 1.5 + 20))
             button = CGRect(x: width - x - size.width, y: y - x - size.height, width: size.width, height: size.height)
         case .profile:
-            button = CGRect(x: x, y: y - x - 1 - zoom(14) * 1.5, width: Fonts.width("View full profile ↗\u{FE0E}", .semibold, zoom(14)), height: zoom(14) * 1.5)
+            button = CGRect(x: x, y: y - x - 1 - zoom(14) * 1.5, width: Fonts.width(t("View full profile ↗\u{FE0E}"), .semibold, zoom(14)), height: zoom(14) * 1.5)
         }
         canvas.resize(CGSize(width: width + 4, height: y.rounded(.up) + 4))
         canvas.center = CGPoint(x: area.midX + 2, y: area.midY + 2)
@@ -213,15 +213,15 @@ final class ChatPanel: NSObject, ZeroKitIOSPageController, UIScrollViewDelegate 
             pen.ink(ink, dy: 0)
             pen.hit("name", CGRect(x: x, y: x, width: panel.width - x * 2 - 36, height: zoom.icon(48)), role: .staticText, label: "@\(name). \(since)", isInteractive: false)
             pen.text("×", x: panel.width - x + 8 - 18 - Fonts.width("×", .regular, 24) / 2, middle: x + 10, .regular, 24, chat.hint)
-            pen.hit("close", CGRect(x: panel.width - x - 32, y: x - 12, width: 44, height: 44), label: "Close profile", z: 1, radius: 0)
+            pen.hit("close", CGRect(x: panel.width - x - 32, y: x - 12, width: 44, height: 44), label: t("Close profile"), z: 1, radius: 0)
             if !bio.isEmpty {
                 pen.clip = box
                 pen.ink(inner, dy: box.minY - list.contentOffset.y)
                 pen.hit("bio", box, role: .staticText, label: bio, isInteractive: false)
                 pen.clip = nil
             }
-            pen.text("View full profile ↗\u{FE0E}", x: button.minX, middle: button.midY, .semibold, zoom(14), theme.active)
-            pen.hit("open", button.insetBy(dx: -6, dy: -8), role: .link, label: "View full profile", z: 1, radius: 4)
+            pen.text(t("View full profile ↗\u{FE0E}"), x: button.minX, middle: button.midY, .semibold, zoom(14), theme.active)
+            pen.hit("open", button.insetBy(dx: -6, dy: -8), role: .link, label: t("View full profile"), z: 1, radius: 4)
         }
     }
 
@@ -229,20 +229,20 @@ final class ChatPanel: NSObject, ZeroKitIOSPageController, UIScrollViewDelegate 
         var pen = base
         let theme = pen.theme, side = zoom.icon(24), line = max(side, zoom(19) * 1.35), middle = x + line / 2, size = zoom(19)
         pen.ctx.drawSymbol("chat.silenced", centerXPt: Float(x + side / 2), centerYPt: Float(middle), pointSize: side, color: theme.active)
-        pen.text("Silenced Users", x: x + side + 10, middle: middle, .bold, size, chat.text)
-        let after = x + side + 10 + Fonts.width("Silenced Users", .bold, size) + 10
+        pen.text(t("Silenced Users"), x: x + side + 10, middle: middle, .bold, size, chat.text)
+        let after = x + side + 10 + Fonts.width(t("Silenced Users"), .bold, size) + 10
         if !names.isEmpty {
             let count = String(names.count), wide = Fonts.width(count, .monoBold, zoom(13)) + 14, badge = CGRect(x: after, y: middle - zoom(9.75) - 3, width: wide, height: zoom(19.5) + 6)
             pen.fill(badge, chat.react)
             pen.text(count, x: badge.minX + 7, middle: middle, .monoBold, zoom(13), theme.active)
         }
-        pen.hit("title", CGRect(x: x, y: x, width: box.width, height: line), role: .heading, label: "Silenced Users" + (names.isEmpty ? "" : ", \(names.count)"), isInteractive: false)
+        pen.hit("title", CGRect(x: x, y: x, width: box.width, height: line), role: .heading, label: t("Silenced Users") + (names.isEmpty ? "" : ", \(names.count)"), isInteractive: false)
         if names.isEmpty { pen.fill(CGRect(x: x, y: x + line + 18, width: box.width, height: box.minY - x - line - 18), chat.slate) }
         pen.ink(ink, dy: 0)
         pen.hit("about", CGRect(x: x, y: x + line, width: box.width, height: box.minY - x - line), role: .staticText, label: ink.plain, isInteractive: false)
         if !names.isEmpty {
             pen.clip = box
-            let action = zoom(13), wide = Fonts.width("Unsilence", .monoMedium, action) + 18, offset = list.contentOffset.y
+            let action = zoom(13), wide = Fonts.width(t("Unsilence"), .monoMedium, action) + 18, offset = list.contentOffset.y
             for (n, name) in names.enumerated() {
                 let top = box.minY + 1 + CGFloat(n) * (row + 1) - offset
                 guard top + row > box.minY - pen.margin, top < box.maxY + pen.margin else { continue }
@@ -253,13 +253,13 @@ final class ChatPanel: NSObject, ZeroKitIOSPageController, UIScrollViewDelegate 
                 pen.text("@" + name, x: start, middle: middle, .monoBold, size, chat.text)
                 pen.fill(button, theme.border)
                 pen.fill(button.insetBy(dx: 1, dy: 1), theme.paper)
-                pen.text("Unsilence", x: button.minX + 9, middle: middle, .monoMedium, action, theme.active)
-                pen.hit("name." + name, button, label: "Unsilence @\(name)", z: 1, radius: 0)
+                pen.text(t("Unsilence"), x: button.minX + 9, middle: middle, .monoMedium, action, theme.active)
+                pen.hit("name." + name, button, label: t("Unsilence @\(name)"), z: 1, radius: 0)
             }
             for y in [box.minY, box.maxY - 1] { pen.fill(CGRect(x: x, y: y, width: box.width, height: 1), chat.rule) }
             pen.clip = nil
         }
-        Control(id: "close", title: "Done").draw(pen, button, zoom)
+        Control(id: "close", title: t("Done")).draw(pen, button, zoom)
     }
 
     func handleTap(id: String, pointPt: CGPoint) {

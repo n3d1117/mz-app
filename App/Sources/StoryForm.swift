@@ -125,39 +125,39 @@ final class StoryForm {
         quote.canPost = !quote.isOver && !quote.isShort
         quote.canPostAnonymously = !quote.isOver && balance >= 12 && (titled || !looksUp)
         quote.isWarning = quote.isOver || (quote.isShort && quote.showsPost)
-        func format(_ n: Int) -> String { n.formatted(.number.locale(Locale(identifier: "en_US"))) }
+        func format(_ n: Int) -> String { n.formatted() }
         if quote.isOver {
             let over = length - quote.limit
-            quote.hint = "Remove \(format(over)) character\(over == 1 ? "" : "s")" + (link && paid == 0 && length <= tiers[tiers.count - 1].limit ? " or clear the URL." : ".")
+            quote.hint = link && paid == 0 && length <= tiers[tiers.count - 1].limit ? t("Remove \(over) characters or clear the URL.") : t("Remove \(over) characters.")
         } else if quote.findsLink, !quote.isShort, !titled {
-            quote.hint = "Add a title to publish a new story."
+            quote.hint = t("Add a title to publish a new story.")
         } else if quote.findsLink, quote.isShort {
-            quote.hint = "Find an existing discussion for free."
+            quote.hint = t("Find an existing discussion for free.")
         } else if quote.isShort {
-            quote.hint = "You need \(quote.charge - balance) more streetcred for this length."
+            quote.hint = t("You need \(quote.charge - balance) more streetcred for this length.")
         } else if link {
-            quote.hint = "Stories with a URL can include up to 5,000 characters."
+            quote.hint = t("Stories with a URL can include up to 5,000 characters.")
         } else if let n = tiers.firstIndex(where: { $0.price > max(paid, tier.price) }) {
-            quote.hint = "Price increases by \(tiers[n].price - tiers[n - 1].price) at \(format(tiers[n - 1].limit + 1)) characters."
+            quote.hint = t("Price increases by \(tiers[n].price - tiers[n - 1].price) at \(format(tiers[n - 1].limit + 1)) characters.")
         } else if paid > 0 {
-            quote.hint = quote.charge > 0 ? "You only pay the difference for the longer story." : "You’ve already paid for this length."
+            quote.hint = quote.charge > 0 ? t("You only pay the difference for the longer story.") : t("You’ve already paid for this length.")
         } else {
-            quote.hint = "The price stays the same up to 100,000 characters."
+            quote.hint = t("The price stays the same up to 100,000 characters.")
         }
         return quote
     }
 
-    var count: String { [length, quote.limit].map { $0.formatted(.number.locale(Locale(identifier: "en_US"))) }.joined(separator: " / ") }
+    var count: String { [length, quote.limit].map { $0.formatted() }.joined(separator: " / ") }
 
     /// What stops the story from being sent, and the field to fix.
     enum Problem { case title(String), url(String), text(String) }
 
     func problem(finding: Bool = false) -> Problem? {
         let link = url.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !finding, title.allSatisfy(\.isWhitespace) { return .title("Add a title.") }
-        if editing == nil, !link.isEmpty, !(link.lowercased().hasPrefix("https://") || link.lowercased().hasPrefix("http://")) || URL(string: link)?.host() == nil && !link.isEmpty { return .url("Enter a URL that starts with https://") }
+        if !finding, title.allSatisfy(\.isWhitespace) { return .title(t("Add a title.")) }
+        if editing == nil, !link.isEmpty, !(link.lowercased().hasPrefix("https://") || link.lowercased().hasPrefix("http://")) || URL(string: link)?.host() == nil && !link.isEmpty { return .url(t("Enter a URL that starts with https://")) }
         if quote.isOver { return .text(quote.hint) }
-        if link.isEmpty, length == 0 { return .text("Add a URL or write some text.") }
+        if link.isEmpty, length == 0 { return .text(t("Add a URL or write some text.")) }
         return nil
     }
 
@@ -219,7 +219,7 @@ final class StoryForm {
         guard isActive else { return }
         isDirty = true
         guard autosaves else { return }
-        say("Saving on this device…")
+        say(t("Saving on this device…"))
         saving?.cancel()
         saving = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1))
@@ -236,7 +236,7 @@ final class StoryForm {
         guard !isUntouched else {
             if isOwned { DraftStore.remove(key) }
             isOwned = false
-            return say("Autosave on this device")
+            return say(t("Autosave on this device"))
         }
         isOwned = true
         let draft = DraftStore.Draft(title: title, url: url, text: text, version: editing?.version, time: .now), key = key
@@ -244,8 +244,8 @@ final class StoryForm {
             do {
                 try await DraftStore.save(draft, key)
                 guard let self, isActive, !isDirty, autosaves else { return }
-                say("Saved on this device · " + draft.time.formatted(date: .omitted, time: .shortened), saved: true)
-            } catch { self?.pause("Not saved. Download a copy.") }
+                say(t("Saved on this device · ") + draft.time.formatted(date: .omitted, time: .shortened), saved: true)
+            } catch { self?.pause(t("Not saved. Download a copy.")) }
         }
     }
 
@@ -267,11 +267,11 @@ final class StoryForm {
         isActive = true
         if let draft {
             isOwned = true
-            say("Saved on this device · " + draft.time.formatted(date: .omitted, time: .shortened), saved: true)
+            say(t("Saved on this device · ") + draft.time.formatted(date: .omitted, time: .shortened), saved: true)
         } else if other {
-            pause("Another draft is saved. Autosave off.")
+            pause(t("Another draft is saved. Autosave off."))
         } else {
-            say("Autosave on this device")
+            say(t("Autosave on this device"))
             if !isUntouched { edited() }
         }
     }
@@ -281,7 +281,7 @@ final class StoryForm {
         if isOwned { DraftStore.remove(key) }
         isOwned = false
         isDirty = !isUntouched
-        pause("Autosave off")
+        pause(t("Autosave off"))
     }
 
     var replacesAnother: Bool { !isOwned && DraftStore.load(key) != nil }

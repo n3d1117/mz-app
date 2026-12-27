@@ -29,19 +29,19 @@ nonisolated struct LedgerTable {
             (age: entry.isDayOnly ? StoryRow.day(entry.time) : StoryRow.age(from: entry.time, to: now), change: entry.amount > 0 ? "+\(entry.amount)" : entry.amount < 0 ? "−\(-entry.amount)" : "0", after: String(entry.balance))
         }
         func column(_ title: CGFloat, _ widths: [CGFloat]) -> CGFloat { max(title, widths.max() ?? 0) + 6 }
-        let change = column(Fonts.width("Change", .monoBold, small), Set(lines.map(\.change)).map { Fonts.width($0, .monoBold, size) })
-        let after = column(Fonts.width("After", .monoBold, small), Set(lines.map(\.after)).map { Fonts.width($0, .mono, size) })
-        let ages = column(Fonts.width("When", .bold, small), Set(lines.map(\.age)).map { Fonts.width($0, .regular, small) })
+        let change = column(Fonts.width(t("Change"), .monoBold, small), Set(lines.map(\.change)).map { Fonts.width($0, .monoBold, size) })
+        let after = column(Fonts.width(t("After"), .monoBold, small), Set(lines.map(\.after)).map { Fonts.width($0, .mono, size) })
+        let ages = column(Fonts.width(t("When"), .bold, small), Set(lines.map(\.age)).map { Fonts.width($0, .regular, small) })
         // Large text puts the time under the activity instead of beside it.
         let isStacked = width - ages - change - after < zoom.bar(96), when = isStacked ? 0 : ages
         func right(_ string: String, _ edge: CGFloat, _ middle: CGFloat, _ role: FontRole, _ size: CGFloat, _ tone: StoryRow.Tone, _ ink: inout Ink) {
             write(string, edge - 3 - Fonts.width(string, role, size), middle, role, size, tone, &ink)
         }
         let top = zoom.bar(18) + 14
-        if !isStacked { write("When", x + 3, top / 2, .bold, small, .muted, &head) }
-        write("Activity", x + when + 3, top / 2, .bold, small, .muted, &head)
-        right("Change", end - after, top / 2, .monoBold, small, .muted, &head)
-        right("After", end, top / 2, .monoBold, small, .muted, &head)
+        if !isStacked { write(t("When"), x + 3, top / 2, .bold, small, .muted, &head) }
+        write(t("Activity"), x + when + 3, top / 2, .bold, small, .muted, &head)
+        right(t("Change"), end - after, top / 2, .monoBold, small, .muted, &head)
+        right(t("After"), end, top / 2, .monoBold, small, .muted, &head)
         head.boxes.append(Ink.Box(rect: CGRect(x: x, y: top, width: width, height: 1), fill: .line))
         var y = top + 1
         for (entry, text) in zip(entries, lines) {
@@ -59,7 +59,7 @@ nonisolated struct LedgerTable {
             right(text.after, end, middle, .mono, size, .ink, &ink)
             ink.boxes.append(Ink.Box(rect: CGRect(x: x, y: bottom, width: width, height: 1), fill: .line))
             let bounds = ink.links.map(\.rect).reduce(CGRect.null) { $0.union($1) }
-            rows.append(Row(rect: CGRect(x: x, y: y, width: width, height: bottom - y), label: "\(text.age), \(entry.reason) \(entry.link?.title ?? ""), \(text.change), \(entry.balance) after",
+            rows.append(Row(rect: CGRect(x: x, y: y, width: width, height: bottom - y), label: "\(text.age), \(entry.reason) \(entry.link?.title ?? ""), \(text.change), " + t("\(entry.balance) after"),
                             ink: ink, link: url.map { (bounds, $0, entry.link?.title ?? "") }))
             y = bottom + 1
         }
@@ -88,7 +88,7 @@ nonisolated extension Flow {
     mutating func earned(_ ledger: Ledger, x: CGFloat, width: CGFloat) -> CGPoint {
         let size = zoom(14), coin = zoom.icon(16)
         var at = x, middle = y + zoom(21) / 2
-        for (string, role) in [("Earned today ", FontRole.regular), ("\(ledger.earned) / \(ledger.limit)", .bold)] {
+        for (string, role) in [(t("Earned today "), FontRole.regular), ("\(ledger.earned) / \(ledger.limit)", .bold)] {
             if at > x, at + Fonts.width(string, role, size) + zoom(4) + coin > x + width {
                 at = x
                 y += zoom(21)
@@ -97,7 +97,7 @@ nonisolated extension Flow {
             ink.texts.append(StoryRow.Text(string: string, x: at, baseline: middle + size * 0.35, role: role, size: size, tone: .ink))
             at += Fonts.width(string, role, size)
         }
-        let center = CGPoint(x: at + zoom(4) + coin / 2, y: middle), rest = (ledger.isLimited ? "Daily limit reached. " : "") + "Resets at midnight UTC."
+        let center = CGPoint(x: at + zoom(4) + coin / 2, y: middle), rest = (ledger.isLimited ? t("Daily limit reached. ") : "") + t("Resets at midnight UTC.")
         at += zoom(4) + coin
         if at + Fonts.width(" · " + rest, .regular, size) <= x + width {
             ink.texts.append(StoryRow.Text(string: " · " + rest, x: at, baseline: middle + size * 0.35, role: .regular, size: size, tone: .ink))
@@ -131,11 +131,11 @@ nonisolated struct LedgerLayout {
         var flow = Flow(zoom)
         func label(_ top: CGFloat, _ text: String, _ role: AXRole = .staticText) { labels.append((text, CGRect(x: x, y: top, width: room, height: flow.y - top), role)) }
         flow.y = 17
-        flow.line([Markdown.Span(text: "Streetcred history")], x: x, width: room, role: .bold, size: 22, leading: 28.6)
-        label(17, "Streetcred history", .heading)
+        flow.line([Markdown.Span(text: t("Streetcred history"))], x: x, width: room, role: .bold, size: 22, leading: 28.6)
+        label(17, t("Streetcred history"), .heading)
         flow.y += 22
         var top = flow.y
-        flow.line([Markdown.Span(text: "Account", link: MZClient.site.appending(path: "account")), Markdown.Span(text: " · Available "), Markdown.Span(text: "\(page.balance)", style: .bold)], x: x, width: room, size: 16, leading: 24)
+        flow.line([Markdown.Span(text: t("Account"), link: MZClient.site.appending(path: "account")), Markdown.Span(text: t(" · Available ")), Markdown.Span(text: "\(page.balance)", style: .bold)], x: x, width: room, size: 16, leading: 24)
         var at = (flow.ink.lines.last?.maxX ?? x) + zoom(5)
         func wrap(_ wide: CGFloat) -> Bool {
             guard at + wide > x + room else { return false }
@@ -147,27 +147,27 @@ nonisolated struct LedgerLayout {
         coins.append(CGPoint(x: at + zoom.icon(8), y: flow.y - middle))
         at += zoom.icon(16)
         if page.held > 0 {
-            let held = "\(page.held) held", isWrapped = wrap(Fonts.width(" · " + held, .regular, size))
+            let held = t("\(page.held) held"), isWrapped = wrap(Fonts.width(" · " + held, .regular, size))
             flow.ink.texts.append(StoryRow.Text(string: isWrapped ? held : " · " + held, x: at, baseline: flow.y - middle + size * 0.35, role: .regular, size: size, tone: .ink))
         }
-        label(top, "Available \(page.balance) streetcred" + (page.held > 0 ? ", \(page.held) held" : ""))
+        label(top, t("Available \(page.balance) streetcred") + (page.held > 0 ? t(", \(page.held) held") : ""))
         flow.y += 15
         top = flow.y
-        let note = "Only you can see your last 1,000 transactions. A hold reduces your available balance immediately. Opening the community spends that hold without charging you again."
+        let note = t("Only you can see your last 1,000 transactions. A hold reduces your available balance immediately. Opening the community spends that hold without charging you again.")
         flow.line([Markdown.Span(text: note)], x: x, width: room, size: 16, leading: 24)
         label(top, note)
         flow.y += 15
         top = flow.y
         coins.append(flow.earned(page.ledger, x: x, width: room))
-        label(top, "Earned today \(page.ledger.earned) of \(page.ledger.limit) streetcred. " + (page.ledger.isLimited ? "Daily limit reached. " : "") + "Resets at midnight UTC.")
+        label(top, t("Earned today \(page.ledger.earned) of \(page.ledger.limit) streetcred. ") + (page.ledger.isLimited ? t("Daily limit reached. ") : "") + t("Resets at midnight UTC."))
         flow.y += 15
         tableTop = flow.y
         if entries.isEmpty {
-            flow.line([Markdown.Span(text: "No transactions recorded yet.")], x: x, width: room, size: 16, leading: 24)
-            label(tableTop, "No transactions recorded yet.")
+            flow.line([Markdown.Span(text: t("No transactions recorded yet."))], x: x, width: room, size: 16, leading: 24)
+            label(tableTop, t("No transactions recorded yet."))
         }
         flow.y += table.height + 15
-        flow.line([Markdown.Span(text: "How streetcred works", link: URL(string: "about#streetcred", relativeTo: MZClient.site)?.absoluteURL)], x: x, width: room, size: 16, leading: 24)
+        flow.line([Markdown.Span(text: t("How streetcred works"), link: URL(string: "about#streetcred", relativeTo: MZClient.site)?.absoluteURL)], x: x, width: room, size: 16, leading: 24)
         ink = flow.ink
         height = flow.y + 46
     }
@@ -230,9 +230,9 @@ final class LedgerScreen: CanvasPage {
 
 extension Pen {
     func retry(width: CGFloat, y: CGFloat, zoom: Zoom) {
-        let message = "Tap to retry", w = ctx.atlas.measureWidth(text: message, role: .monoMedium, sizePt: zoom.bar(15))
+        let message = t("Tap to retry"), w = ctx.atlas.measureWidth(text: message, role: .monoMedium, sizePt: zoom.bar(15))
         text(message, x: (width - w) / 2, middle: y + 80, .monoMedium, zoom.bar(15), theme.muted)
-        hit("retry", CGRect(x: 0, y: y, width: width, height: 160), label: "Could not load. Retry")
+        hit("retry", CGRect(x: 0, y: y, width: width, height: 160), label: t("Could not load. Retry"))
     }
 }
 
@@ -248,7 +248,7 @@ final class LedgerViewController: CanvasViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Streetcred history"
+        title = t("Streetcred history")
         page = screen
         screen.go = { [weak self] in self?.open($0) }
         screen.loadNext = { [weak self] in self?.load($0) }

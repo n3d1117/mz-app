@@ -1,3 +1,4 @@
+import MZCore
 #if os(macOS)
 import AppKit
 import Quartz
@@ -154,10 +155,10 @@ final class TextHost: PlainView, NSServicesMenuRequestor {
         let menu = NSMenu(), words = string.trimmingCharacters(in: .whitespacesAndNewlines)
         if !words.isEmpty {
             let short = words.count > 28 ? words.prefix(27) + "…" : words[...]
-            menu.addItem(ActionItem("Look Up “\(short)”") { [weak self] in self?.lookUp() })
+            menu.addItem(ActionItem(t("Look Up “\(short)”")) { [weak self] in self?.lookUp() })
             menu.addItem(.separator())
-            menu.addItem(ActionItem("Copy") { [weak self] in self?.copy(nil) })
-            menu.addItem(ActionItem("Share…") { [weak self] in
+            menu.addItem(ActionItem(t("Copy")) { [weak self] in self?.copy(nil) })
+            menu.addItem(ActionItem(t("Share…")) { [weak self] in
                 guard let self, let rect = rects(selected).first else { return }
                 NSSharingServicePicker(items: [string]).show(relativeTo: rect, of: self, preferredEdge: .minY)
             })

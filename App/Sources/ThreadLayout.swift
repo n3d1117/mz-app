@@ -230,12 +230,12 @@ nonisolated struct Flow {
 nonisolated extension ReactionKind {
     var title: String {
         switch self {
-        case .love: "Love"
-        case .fun: "Fun"
-        case .insightful: "Insightful"
-        case .thanks: "Thank you"
+        case .love: t("Love")
+        case .fun: t("Fun")
+        case .insightful: t("Insightful")
+        case .thanks: t("Thank you")
         case .wtf: "WTF"
-        case .sad: "Sad"
+        case .sad: t("Sad")
         }
     }
 }
@@ -273,7 +273,7 @@ nonisolated struct CommentLayout {
     var react: CGRect?
 
     var reactionsLabel: String {
-        "Reactions: " + comment.reactions.map { "\($0.kind.title), \($0.count)\($0.kind == comment.mine ? ", including yours" : "")" }.joined(separator: ", ")
+        t("Reactions: ") + comment.reactions.map { "\($0.kind.title), \($0.count)\($0.kind == comment.mine ? ", " + t("including yours") : "")" }.joined(separator: ", ")
     }
 
     var avatarCenter: CGPoint { CGPoint(x: contentX + zoom.icon(15), y: max(zoom.icon(30), zoom(16.2)) / 2) }
@@ -332,9 +332,9 @@ nonisolated struct ThreadLayout {
                 flow.blocks(Markdown.parse(c.markdown, story: false), x: row.contentX, width: row.measure)
             } else {
                 let text = switch c.status {
-                case .moderated: "this comment was hidden by a moderator"
-                case .deleted: "this comment was deleted"
-                default: "this comment is unavailable"
+                case .moderated: t("this comment was hidden by a moderator")
+                case .deleted: t("this comment was deleted")
+                default: t("this comment is unavailable")
                 }
                 flow.line([Markdown.Span(text: text)], x: row.contentX, width: row.measure, tone: .muted, role: .italic)
             }
@@ -362,7 +362,7 @@ nonisolated struct ThreadLayout {
             x += width + 10
         }
         if c.canReact {
-            let width = c.reactions.isEmpty ? zoom.icon(21) + Fonts.width("React", .regular, zoom.icon(13)) : zoom.icon(28)
+            let width = c.reactions.isEmpty ? zoom.icon(21) + Fonts.width(t("React"), .regular, zoom.icon(13)) : zoom.icon(28)
             place(width)
             row.react = CGRect(x: x, y: top, width: width, height: line)
         }
@@ -370,10 +370,10 @@ nonisolated struct ThreadLayout {
     }
 
     private func label(_ c: Comment) -> String {
-        guard c.status == .live, let author = c.author else { return "Unavailable comment" }
-        return [author.name, author.isModerator ? "moderator" : nil, c.isOriginalPoster ? "original poster" : nil,
-                c.parentID.flatMap { names[$0] }.map { "reply to \($0)" }, c.time.map { StoryRow.age(from: $0, to: now) },
-                c.isEdited ? "edited" : nil, "\(c.score) points"].compactMap(\.self).joined(separator: ", ")
+        guard c.status == .live, let author = c.author else { return t("Unavailable comment") }
+        return [author.name, author.isModerator ? t("moderator") : nil, c.isOriginalPoster ? t("original poster") : nil,
+                c.parentID.flatMap { names[$0] }.map { t("reply to \($0)") }, c.time.map { StoryRow.age(from: $0, to: now) },
+                c.isEdited ? t("edited") : nil, t("\(c.score) points")].compactMap(\.self).joined(separator: ", ")
     }
 
     static func text(_ markdown: String, story: Bool, x: CGFloat, width: CGFloat, zoom: Zoom) -> BodyText {
@@ -404,9 +404,9 @@ nonisolated struct ThreadLayout {
             if c.isOriginalPoster { groups.append(([text("OP", .mono, .active)], 0, 0)) }
         } else {
             let label = switch c.status {
-            case .moderated: "moderated comment"
-            case .deleted: "deleted comment"
-            default: "unavailable comment"
+            case .moderated: t("moderated comment")
+            case .deleted: t("deleted comment")
+            default: t("unavailable comment")
             }
             groups.append(([Piece(kind: .avatar, width: side), text(label, .bold, .muted, beside: side + 6)], 6, 0))
         }
@@ -414,14 +414,14 @@ nonisolated struct ThreadLayout {
             groups.append(([text("↩\u{FE0E}", .medium, .active), text(name, .medium, .active, beside: zoom(16) + 3)], 3, 1))
         }
         if c.isUnread { groups.append(([text("NEW", .monoMedium, .voted, size: zoom(11))], 0, 0)) }
-        if c.isOwn, c.id == target { groups.append(([Piece(kind: .own, width: Fonts.width("YOUR COMMENT", .monoBold, zoom(11)) + 10)], 0, 0)) }
+        if c.isOwn, c.id == target { groups.append(([Piece(kind: .own, width: Fonts.width(t("YOUR COMMENT"), .monoBold, zoom(11)) + 10)], 0, 0)) }
         let links = groups.count
         if let time = c.time { groups.append(([text(StoryRow.age(from: time, to: now), .regular, .muted)], 0, 2)) }
-        if c.isEdited, c.status == .live { groups.append(([text("edited", .regular, .muted)], 0, 2)) }
-        if c.source != nil || inbox { groups.append(([text("context", .regular, .muted)], 0, 4)) }
-        if c.canEdit { groups.append(([text("Edit", .regular, .muted)], 0, 5)) }
-        if c.canAnonymize { groups.append(([text("Remove my name", .regular, .muted)], 0, 7)) }
-        if c.canDelete { groups.append(([text("Delete", .regular, .muted)], 0, 6)) }
+        if c.isEdited, c.status == .live { groups.append(([text(t("edited"), .regular, .muted)], 0, 2)) }
+        if c.source != nil || inbox { groups.append(([text(t("context"), .regular, .muted)], 0, 4)) }
+        if c.canEdit { groups.append(([text(t("Edit"), .regular, .muted)], 0, 5)) }
+        if c.canAnonymize { groups.append(([text(t("Remove my name"), .regular, .muted)], 0, 7)) }
+        if c.canDelete { groups.append(([text(t("Delete"), .regular, .muted)], 0, 6)) }
         func width(_ group: (pieces: [Piece], gap: CGFloat, tag: Int)) -> CGFloat { group.pieces.reduce(0) { $0 + $1.width } + group.gap * CGFloat(group.pieces.count - 1) }
 
         var lines: [[Int]] = [[]], x: CGFloat = 0
@@ -457,7 +457,7 @@ nonisolated struct ThreadLayout {
                         ink.texts.append(StoryRow.Text(string: "MOD", x: x + zoom(4.4), baseline: middle + zoom(3.6), role: .monoBold, size: zoom(10), tone: .paper))
                     case .own:
                         ink.boxes.append(Ink.Box(rect: CGRect(x: x, y: middle - zoom(8.5), width: piece.width, height: zoom(17)), fill: .sun))
-                        ink.texts.append(StoryRow.Text(string: "YOUR COMMENT", x: x + 5, baseline: middle + zoom(4), role: .monoBold, size: zoom(11), tone: .night))
+                        ink.texts.append(StoryRow.Text(string: t("YOUR COMMENT"), x: x + 5, baseline: middle + zoom(4), role: .monoBold, size: zoom(11), tone: .night))
                     case .avatar:
                         break
                     }

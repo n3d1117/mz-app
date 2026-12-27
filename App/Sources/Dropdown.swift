@@ -41,7 +41,13 @@ enum Appearance: String, CaseIterable {
     }
     #endif
 
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .system: t("System")
+        case .light: t("theme.light")
+        case .dark: t("Dark")
+        }
+    }
     var icon: Icon {
         switch self {
         case .system: .system
@@ -150,7 +156,7 @@ extension Pen {
         var end: CGFloat { (x.last ?? 0) + (width.last ?? 0) }
     }
 
-    static let tabTitles = ["Top", "New", "Comments", "Communities"]
+    static let tabTitles = [t("Top"), t("New"), t("Comments"), t("Communities")]
 
     /// The site's tab row: Communities gains a chevron when it opens a menu, and the theme picker sits at the far end.
     static func tabRow(width: CGFloat, zoom: Zoom, atlas: GlyphAtlas, menu: Bool) -> TabRow {
@@ -159,7 +165,7 @@ extension Pen {
         let gap = isWide ? width > 850 ? 26 : 17 : min(26, (width - 26 - extra - 25 * advance) / 3)
         var x: CGFloat = isWide ? 25 : 13, xs: [CGFloat] = [], widths: [CGFloat] = []
         for (i, title) in tabTitles.enumerated() {
-            let w = CGFloat(title.utf8.count) * advance + (menu && i == 3 ? 8 + 10 * size / 13 : 0)
+            let w = CGFloat(title.count) * advance + (menu && i == 3 ? 8 + 10 * size / 13 : 0)
             xs.append(x)
             widths.append(w)
             x += w + gap
@@ -211,10 +217,10 @@ extension Pen {
 
         var y = rect.minY + 1
         let inner = rect.width - 2
-        destination(zoom, "dropdown.go:/", CGRect(x: rect.minX + 1, y: y, width: inner, height: row), image: "computer", title: "Macchina Zero", note: "Main feed",
+        destination(zoom, "dropdown.go:/", CGRect(x: rect.minX + 1, y: y, width: inner, height: row), image: "computer", title: "Macchina Zero", note: t("Main feed"),
                     role: .monoMedium, isCurrent: sub == nil && ["/", "/new", "/comments"].contains(path))
         y += row
-        destination(zoom, "dropdown.go:/following", CGRect(x: rect.minX + 1, y: y, width: inner, height: row), image: "following", title: "Following", note: "All subscriptions",
+        destination(zoom, "dropdown.go:/following", CGRect(x: rect.minX + 1, y: y, width: inner, height: row), image: "following", title: t("Following"), note: t("All subscriptions"),
                     role: .monoMedium, isCurrent: path == "/following")
         y += row
         fill(CGRect(x: rect.minX + 1, y: y, width: inner, height: list + 2), Dropdown.rule)
@@ -238,8 +244,8 @@ extension Pen {
         }
         y += list + 2
         let line = CGRect(x: rect.minX + 1, y: y, width: inner, height: row)
-        let color = item(zoom, "dropdown.go:/communities", line, label: "Browse all communities", isCurrent: path == "/communities")
-        text("Browse all communities →", x: line.minX + 14, middle: line.midY, .monoMedium, zoom.icon(13), color == Theme.sun ? color : Dropdown.chevron)
+        let color = item(zoom, "dropdown.go:/communities", line, label: t("Browse all communities"), isCurrent: path == "/communities")
+        text(t("Browse all communities →"), x: line.minX + 14, middle: line.midY, .monoMedium, zoom.icon(13), color == Theme.sun ? color : Dropdown.chevron)
     }
 
     private func item(_ zoom: Zoom, _ id: String, _ rect: CGRect, label: String, isCurrent: Bool, fill shade: Color? = nil) -> Color {

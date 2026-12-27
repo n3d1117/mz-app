@@ -252,7 +252,7 @@ public struct MZClient: Sendable {
         let (data, response) = try await send("/chat/sync", form, timeout: 10)
         guard response.statusCode == 200 else {
             let notice = data.count < 1000 ? String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) : ""
-            throw ChatError(status: response.statusCode, notice: notice.isEmpty || notice.count >= 240 ? "Chat unavailable. Reload to reconnect." : notice,
+            throw ChatError(status: response.statusCode, notice: notice.isEmpty || notice.count >= 240 ? t("Chat unavailable. Reload to reconnect.") : notice,
                             wait: response.value(forHTTPHeaderField: "Retry-After").flatMap { Int($0) })
         }
         return data

@@ -122,8 +122,8 @@ final class Navigation: UINavigationController {
         guard presentedViewController == nil, topViewController is CanvasViewController,
               !(stage.subviews + (view.window?.subviews ?? [])).contains(where: \.accessibilityViewIsModal) else { return nil }
         func command(_ title: String, _ key: String, _ action: Selector) -> UIKeyCommand { UIKeyCommand(title: title, action: action, input: key, modifierFlags: .command) }
-        return [command("Search", "f", #selector(pressedSearch)), command("New Story", "n", #selector(pressedSubmit)), command("Reload", "r", #selector(pressedReload)),
-                command("Back", "[", #selector(pressedBack))]
+        return [command(t("Search"), "f", #selector(pressedSearch)), command(t("New Story"), "n", #selector(pressedSubmit)), command(t("Reload"), "r", #selector(pressedReload)),
+                command(t("Back"), "[", #selector(pressedBack))]
             + Pen.tabTitles.enumerated().map { command($1, String($0 + 1), #selector(pressedTab)) }
     }
 

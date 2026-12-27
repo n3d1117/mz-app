@@ -35,14 +35,14 @@ final class HomeViewController: CanvasViewController {
 
     private var name: String {
         switch path {
-        case "/": "Top"
-        case "/new": "New"
-        case "/comments": "Comments"
-        case "/following": "Following"
-        case "/saved": "Saved"
-        case "/activity": "Your posts"
-        case _ where path.hasPrefix("/replies"): "Replies"
-        case _ where search != nil: search?.query.map { "Search: " + $0 } ?? "Search"
+        case "/": t("Top")
+        case "/new": t("New")
+        case "/comments": t("Comments")
+        case "/following": t("Following")
+        case "/saved": t("Saved")
+        case "/activity": t("Your posts")
+        case _ where path.hasPrefix("/replies"): t("Replies")
+        case _ where search != nil: search?.query.map { t("Search: ") + $0 } ?? t("Search")
         default: path.split(separator: "?").first.map { $0.hasPrefix("/s/") ? "/" + $0.dropFirst(3) : String($0.dropFirst(3)) } ?? path
         }
     }
@@ -160,7 +160,7 @@ final class HomeViewController: CanvasViewController {
                 guard !Task.isCancelled else { return }
                 screen.reload(fresh.rows, profile: nil, band: nil, next: fresh.next)
                 refit()
-                UIAccessibility.post(notification: .announcement, argument: search?.answer ?? "\(fresh.rows.count)\(fresh.next == nil ? "" : "+") stories")
+                UIAccessibility.post(notification: .announcement, argument: search?.answer ?? fresh.next == nil ? t("\(fresh.rows.count) stories") : t("\(fresh.rows.count)+ stories"))
             } catch {
                 guard !Task.isCancelled else { return }
                 screen.fail(clearing: true)

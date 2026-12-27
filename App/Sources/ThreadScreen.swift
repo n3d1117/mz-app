@@ -235,9 +235,9 @@ final class ThreadScreen: CanvasPage {
 
     private var message: String? {
         switch state {
-        case .failed: "Could not load the comments. Tap to try again."
-        case .loading where isRetrying && rows.isEmpty && incoming.isEmpty: "Retrying…"
-        case .done where rows.isEmpty && incoming.isEmpty: "No comments yet."
+        case .failed: t("Could not load the comments. Tap to try again.")
+        case .loading where isRetrying && rows.isEmpty && incoming.isEmpty: t("Retrying…")
+        case .done where rows.isEmpty && incoming.isEmpty: t("No comments yet.")
         default: nil
         }
     }
@@ -276,21 +276,21 @@ final class ThreadScreen: CanvasPage {
         if let noticed, noticed.zoom == zoom, noticed.isClosed == isClosed { return (noticed.layout, noticed.height) }
         var page = FormLayout(zoom, x: 18, width: width - 32)
         page.flow.y = 14
-        page.text([Markdown.Span(text: "This link was already posted here.", style: .bold), Markdown.Span(text: " No vote or charge." + (duplicate.suggestsUpvote ? " Consider upvoting the original (2 streetcred)." : ""))], size: 14, leading: 21)
+        page.text([Markdown.Span(text: t("This link was already posted here."), style: .bold), Markdown.Span(text: t(" No vote or charge.") + (duplicate.suggestsUpvote ? t(" Consider upvoting the original (2 streetcred).") : ""))], size: 14, leading: 21)
         if !duplicate.text.isEmpty {
             page.flow.y += 6
             if isClosed {
-                page.text([Markdown.Span(text: "Your unpublished text", style: .bold)], size: 14, leading: 21)
+                page.text([Markdown.Span(text: t("Your unpublished text"), style: .bold)], size: 14, leading: 21)
                 page.text(duplicate.text, size: 14, leading: 21, tone: .muted)
             } else {
-                page.text("Review your comment draft below. Nothing has been published.", size: 14, leading: 21)
-                page.link("notice.draft", "Go to comment draft", x: 18, middle: page.flow.y + 6 + zoom(10.5), size: zoom(14))
+                page.text(t("Review your comment draft below. Nothing has been published."), size: 14, leading: 21)
+                page.link("notice.draft", t("Go to comment draft"), x: 18, middle: page.flow.y + 6 + zoom(10.5), size: zoom(14))
                 page.flow.y += 6 + zoom(21)
             }
         }
         if duplicate.confirmation != nil {
             page.flow.y += 6
-            page.link("notice.separate", "Publish separately", x: 18, middle: page.flow.y + zoom(10.5), size: zoom(14), font: .semibold)
+            page.link("notice.separate", t("Publish separately"), x: 18, middle: page.flow.y + zoom(10.5), size: zoom(14), font: .semibold)
             page.flow.y += zoom(21)
         }
         page.flow.y += 14
@@ -690,10 +690,10 @@ final class ThreadScreen: CanvasPage {
         pen.hit("post", CGRect(x: 0, y: y, width: width, height: bar - y), z: -1, isInteractive: false)
         pen.fill(CGRect(x: 0, y: bar, width: width, height: zoom.bar(87)), theme.tint)
         pen.fill(CGRect(x: 0, y: bar + zoom.bar(87), width: width, height: 1), theme.line)
-        let heading = "\(count) \(count == 1 ? "comment" : "comments")"
+        let heading = t("\(count) comments")
         var x = formX, labels: [(title: String, x: CGFloat, middle: CGFloat)] = [], lines: [CGRect] = []
         let size = zoom.bar(13)
-        for (n, title) in ["Thread", "Newest"].enumerated() {
+        for (n, title) in [t("Thread"), t("Newest")].enumerated() {
             let bold = atlas.measureWidth(text: title, role: .bold, sizePt: size), w = max(bold, atlas.measureWidth(text: title, role: .regular, sizePt: size))
             labels.append((title, x, bar + zoom.bar(61)))
             lines.append(CGRect(x: x, y: bar + zoom.bar(69), width: bold, height: 1.5))
@@ -703,7 +703,7 @@ final class ThreadScreen: CanvasPage {
         }
         pen.tabs(labels, .bold, size, current: newest ? 1 : 0, selected: tab)
         if let line = Pen.slide(lines, to: tab) { pen.fill(line, theme.ink) }
-        let follow = isGuest ? nil : isSubscribed.map { $0 ? "Unsubscribe" : "Subscribe" }, w = follow.map { atlas.measureWidth(text: $0, role: .semibold, sizePt: size) }
+        let follow = isGuest ? nil : isSubscribed.map { $0 ? t("Unsubscribe") : t("Subscribe") }, w = follow.map { atlas.measureWidth(text: $0, role: .semibold, sizePt: size) }
         let feed = zoom.icon(16) + 5 + atlas.measureWidth(text: "RSS", role: .monoMedium, sizePt: size), edge = width - zoom.edge
         let wide = atlas.measureWidth(text: heading, role: .bold, sizePt: zoom.bar(22)), room = edge - formX - 14 - (w.map { $0 + 14 } ?? 0)
         // Large text leaves no room for the feed beside the count.
@@ -713,7 +713,7 @@ final class ThreadScreen: CanvasPage {
             let x = edge - w - (fits ? feed + 14 : 0)
             pen.text(label, x: x, middle: bar + zoom.bar(28), .semibold, size, theme.active, opacity: isFollowing ? 0.65 : 1)
             pen.hit("follow", CGRect(x: x - 7, y: bar + zoom.bar(8), width: w + 14, height: zoom.bar(38)), label: label,
-                    value: isSubscribed == true ? "Stop receiving replies to this post" : "Receive new top-level comments in your inbox", z: 1, radius: 4)
+                    value: isSubscribed == true ? t("Stop receiving replies to this post") : t("Receive new top-level comments in your inbox"), z: 1, radius: 4)
         }
         let start = edge - feed
         pen.image("rss", zoom.icon(16), at: CGPoint(x: start + zoom.icon(8), y: middle))
@@ -727,15 +727,15 @@ final class ThreadScreen: CanvasPage {
         let theme = pen.theme, height = composeHeight
         pen.fill(CGRect(x: 0, y: y + height - 1, width: width, height: 1), theme.line)
         if isClosed {
-            pen.text("This discussion is closed.", x: formX, middle: y + 14 + zoom(10.5), .regular, zoom(14), theme.ink)
-            pen.hit("closed", CGRect(x: 0, y: y, width: width, height: height), role: .staticText, label: "This discussion is closed.", isInteractive: false)
+            pen.text(t("This discussion is closed."), x: formX, middle: y + 14 + zoom(10.5), .regular, zoom(14), theme.ink)
+            pen.hit("closed", CGRect(x: 0, y: y, width: width, height: height), role: .staticText, label: t("This discussion is closed."), isInteractive: false)
         } else if isGuest {
             let box = CGRect(x: formX, y: y + 14, width: formWidth, height: zoom(16) * 1.45 * 3 + 20)
             pen.fill(box, theme.border)
             pen.fill(box.insetBy(dx: 1, dy: 1), theme.tint)
-            pen.text("Log in to comment", x: formX + 12, middle: box.minY + 10 + zoom(16) * 0.725, .regular, zoom(16), theme.muted)
-            pen.text("Log in to comment", x: formX, middle: box.maxY + 8 + zoom(10.5), .regular, zoom(14), theme.active)
-            pen.hit("login", CGRect(x: 0, y: y, width: width, height: height), label: "Log in to comment")
+            pen.text(t("Log in to comment"), x: formX + 12, middle: box.minY + 10 + zoom(16) * 0.725, .regular, zoom(16), theme.muted)
+            pen.text(t("Log in to comment"), x: formX, middle: box.maxY + 8 + zoom(10.5), .regular, zoom(14), theme.active)
+            pen.hit("login", CGRect(x: 0, y: y, width: width, height: height), label: t("Log in to comment"))
         } else {
             composer?.draw(pen, x: formX, y: y + 14, width: formWidth, zoom: zoom)
         }
@@ -783,9 +783,9 @@ final class ThreadScreen: CanvasPage {
             pen.text(label, x: edge - w, middle: top + row.avatarCenter.y, .mono, zoom.icon(14), theme.active)
 
             pen.hit("fold.\(i)", CGRect(x: row.rowX, y: top - 4, width: width - row.rowX, height: row.headingHeight + 8), label: row.label,
-                    value: (row.id == current ? "linked comment, " : "") + (collapsed[i] ? "collapsed, \(end(i) - i) comments" : "expanded"), highlights: false)
+                    value: (row.id == current ? t("linked comment") + ", " : "") + (collapsed[i] ? t("collapsed") + ", " + t("\(end(i) - i) comments") : t("expanded")), highlights: false)
             if let parent = row.parent {
-                pen.hit("parent.\(i)", parent.rect.offsetBy(dx: 0, dy: top), role: .link, label: "Go to parent comment", z: 1)
+                pen.hit("parent.\(i)", parent.rect.offsetBy(dx: 0, dy: top), role: .link, label: t("Go to parent comment"), z: 1)
             }
             pen.changes(String(i), edit: row.edit, anonymize: row.anonymize, delete: row.delete, isStory: false, dy: top)
             if let author = row.author, let name = row.comment.author?.name {
@@ -811,12 +811,12 @@ final class ThreadScreen: CanvasPage {
         }
     }
 
-    private func save(_ id: String, _ isSaved: Bool) -> Menu.Item { .tap("save." + id, title: isSaved ? "Remove Bookmark" : "Save", symbol: isSaved ? "bookmark.slash" : "bookmark") }
+    private func save(_ id: String, _ isSaved: Bool) -> Menu.Item { .tap("save." + id, title: isSaved ? t("Remove Bookmark") : t("Save"), symbol: isSaved ? "bookmark.slash" : "bookmark") }
 
     func menu(for id: String) -> Menu? {
         if ["post", "story", "body.lead"].contains(id) {
             let link = CanvasViewController.item(lead.story.id)
-            var items: [Menu.Item] = links["story"] == nil ? [] : [.tap("story", title: "Open Link", symbol: "safari")]
+            var items: [Menu.Item] = links["story"] == nil ? [] : [.tap("story", title: t("Open Link"), symbol: "safari")]
             if let body, body.height > 0 { items.append(.copyText(body.ink.plain.trimmingCharacters(in: .newlines))) }
             items.append(save("lead", lead.story.isSaved))
             items += Menu.changes("lead", lead.story.canEdit, lead.story.canAnonymize, lead.story.canDelete, lead.story.report)
@@ -826,10 +826,10 @@ final class ThreadScreen: CanvasPage {
         let parts = id.split(separator: ".")
         guard let i = parts.last.flatMap({ Int($0) }), i < rows.count, ["fold", "parent", "comment", "body", "reactions"].contains(parts[0]) else { return nil }
         var items: [Menu.Item] = rows[i].live ? [.copyText(rows[i].body.plain.trimmingCharacters(in: .newlines))] : []
-        items.append(.tap("fold.\(i)", title: collapsed[i] ? "Expand" : "Collapse", symbol: collapsed[i] ? "chevron.down" : "chevron.up"))
-        if rows[i].parent != nil { items.append(.tap("parent.\(i)", title: "Go to Parent", symbol: "arrow.turn.left.up")) }
+        items.append(.tap("fold.\(i)", title: collapsed[i] ? t("Expand") : t("Collapse"), symbol: collapsed[i] ? "chevron.down" : "chevron.up"))
+        if rows[i].parent != nil { items.append(.tap("parent.\(i)", title: t("Go to Parent"), symbol: "arrow.turn.left.up")) }
         if rows[i].live {
-            if rows[i].comment.canReply { items.append(.tap("reply.\(i)", title: "Reply", symbol: "arrowshape.turn.up.left")) }
+            if rows[i].comment.canReply { items.append(.tap("reply.\(i)", title: t("Reply"), symbol: "arrowshape.turn.up.left")) }
             items.append(save(String(i), rows[i].comment.isSaved))
             items += Menu.changes(String(i), rows[i].comment.canEdit, rows[i].comment.canAnonymize, rows[i].comment.canDelete, rows[i].comment.report)
         }

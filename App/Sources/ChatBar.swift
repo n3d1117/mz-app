@@ -75,7 +75,7 @@ final class ChatBar {
                 flow.line([Markdown.Span(text: text)], x: 11, width: width ?? key.width - 22, size: size, leading: size * leading)
                 return (flow.ink, flow.y)
             }
-            return Notes(key: key, error: write(key.error ?? "", 14), note: write(key.note, 12, 1.4, width: key.room), hint: write("Long message · 3 streetcred. Up to \(key.included) characters and 3 nonempty lines are included.", 13))
+            return Notes(key: key, error: write(key.error ?? "", 14), note: write(key.note, 12, 1.4, width: key.room), hint: write(t("Long message · 3 streetcred. Up to \(key.included) characters and 3 nonempty lines are included."), 13))
         }
     }
     private var notes: Notes?
@@ -102,7 +102,7 @@ final class ChatBar {
         field.returnKeyType = .send
         field.enablesReturnKeyAutomatically = true
         #endif
-        field.name("Message Home")
+        field.name(t("Message Home"))
         field.identify("chat.field")
         field.edited = { [weak self] in
             guard let self else { return }
@@ -176,8 +176,8 @@ final class ChatBar {
         if let measured, measured.width == width, measured.zoom == zoom, measured.room == room { return measured.frames }
         field.style(zoom)
         var frames = Frames(), y: CGFloat = 11
-        let button = CGSize(width: 24 + Fonts.width("Join for \(terms.cost)", .monoBold, zoom(14)) + 10 + zoom.icon(17), height: max(36, zoom(20) + 12)), isStacked = zoom.isStacked, beside = width - (isStacked ? 22 : 31 + button.width)
-        let about = hasExpired ? "Pass expired. Your draft is still here." : "Join for 8 hours to write, react and vote."
+        let button = CGSize(width: 24 + Fonts.width(t("Join for \(terms.cost)"), .monoBold, zoom(14)) + 10 + zoom.icon(17), height: max(36, zoom(20) + 12)), isStacked = zoom.isStacked, beside = width - (isStacked ? 22 : 31 + button.width)
+        let about = hasExpired ? t("Pass expired. Your draft is still here.") : t("Join for 8 hours to write, react and vote.")
         note(Notes.Key(error: error, note: about, included: terms.included, width: width, room: beside, zoom: zoom))
         if error != nil, let notes, notes.key.error == error {
             let notice = notes.error
@@ -252,7 +252,7 @@ final class ChatBar {
         pen.hit("chat.entry", entry, z: 1, highlights: false)
         if let avatar { pen.image(avatar, zoom.icon(25), at: CGPoint(x: frames.avatar.x, y: top + frames.avatar.y)) }
         if field.content.isEmpty {
-            pen.text(Fonts.fit("Message #home…", .regular, zoom(16), in: frames.field.width), x: frames.field.minX, middle: top + frames.field.midY, .regular, zoom(16), chat.stamp)
+            pen.text(Fonts.fit(t("Message #home…"), .regular, zoom(16), in: frames.field.width), x: frames.field.minX, middle: top + frames.field.midY, .regular, zoom(16), chat.stamp)
         }
         guard access == .joined else { return }
         let send = frames.send.offsetBy(dx: 0, dy: top), canSend = !isSending
@@ -266,12 +266,12 @@ final class ChatBar {
         } else {
             button.icon(.send, zoom.icon(14), at: CGPoint(x: send.midX, y: send.midY), Theme.night)
         }
-        pen.hit("chat.send", send.insetBy(dx: -4, dy: -5), label: isPaid ? "Send for 3 streetcred" : "Send", value: canSend ? nil : "dimmed", z: 2, isInteractive: canSend, radius: 0)
+        pen.hit("chat.send", send.insetBy(dx: -4, dy: -5), label: isPaid ? t("Send for 3 streetcred") : t("Send"), value: canSend ? nil : "dimmed", z: 2, isInteractive: canSend, radius: 0)
         if let hint = frames.hint {
             ink(hint.ink, top + hint.y, chat.gold)
             pen.hit("chat.price", CGRect(x: 11, y: top + hint.y, width: width - 22, height: frames.foot - hint.y - 14), role: .staticText, label: hint.ink.plain, isInteractive: false)
         }
-        let size = zoom.bar(11), help = "Formatting help"
+        let size = zoom.bar(11), help = t("Formatting help")
         pen.text(help, x: 11, middle: top + frames.foot, .semibold, size, chat.active)
         pen.hit("chat.help", CGRect(x: 5, y: top + frames.foot - 15, width: Fonts.width(help, .semibold, size) + 12, height: 30), label: help, value: showsHelp ? "expanded" : "collapsed", z: 2, radius: 4)
         let left = Fonts.width(pass.left, .monoMedium, size)
@@ -281,24 +281,24 @@ final class ChatBar {
 
     private func drawAccess(_ pen: Pen, _ chat: ChatTheme, _ frames: Frames, top: CGFloat, zoom: Zoom) {
         let area = frames.note.offsetBy(dx: 0, dy: top), size = zoom(13)
-        pen.text("Read only", x: area.minX, middle: area.minY + size * 0.7, .monoBold, size, chat.text)
+        pen.text(t("Read only"), x: area.minX, middle: area.minY + size * 0.7, .monoBold, size, chat.text)
         if let note = notes?.note.ink {
             for text in note.texts { pen.text(text.string, x: text.x, baseline: area.minY + size * 1.4 + 2 + text.baseline, text.role, text.size, chat.hint) }
-            pen.hit("chat.access", area, role: .staticText, label: "Read only. " + note.plain.trimmingCharacters(in: .newlines), isInteractive: false)
+            pen.hit("chat.access", area, role: .staticText, label: t("Read only. ") + note.plain.trimmingCharacters(in: .newlines), isInteractive: false)
         }
         let join = frames.join.offsetBy(dx: 0, dy: top)
         var button = pen
         button.alpha *= isJoining ? 0.65 : 1
         button.fill(join.offsetBy(dx: 2, dy: 2), Color(0xad7231))
         button.fill(join, Theme.sun)
-        button.text("Join for \(terms.cost)", x: join.minX + 12, middle: join.midY, .monoBold, zoom(14), Theme.night)
+        button.text(t("Join for \(terms.cost)"), x: join.minX + 12, middle: join.midY, .monoBold, zoom(14), Theme.night)
         button.image("coin", zoom.icon(17), at: CGPoint(x: join.maxX - 12 - zoom.icon(8.5), y: join.midY))
-        pen.hit("chat.join", join.insetBy(dx: -4, dy: -5), label: "Join for \(terms.cost) streetcred", value: isJoining ? "dimmed" : nil, z: 2, isInteractive: !isJoining, radius: 0)
+        pen.hit("chat.join", join.insetBy(dx: -4, dy: -5), label: t("Join for \(terms.cost) streetcred"), value: isJoining ? "dimmed" : nil, z: 2, isInteractive: !isJoining, radius: 0)
     }
 
     private static let help: [Markdown.Span] = [
         Markdown.Span(text: "**bold**", style: .bold), Markdown.Span(text: " · "), Markdown.Span(text: "_italic_", style: .italic),
-        Markdown.Span(text: " · `code` · [label](https://example.com) · > quote · * list · ``` code block"),
+        Markdown.Span(text: t(" · `code` · [label](https://example.com) · > quote · * list · ``` code block")),
     ]
 
     func drawHelp(_ pen: Pen, _ chat: ChatTheme, bottom: CGFloat, zoom: Zoom) {

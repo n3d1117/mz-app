@@ -15,9 +15,9 @@ final class AvatarEditor {
     enum Tool: String, CaseIterable {
         case pencil, fill, pick
 
-        var title: String { self == .pencil ? "Pen" : self == .fill ? "Fill" : "Pick" }
+        var title: String { self == .pencil ? t("Pen") : self == .fill ? t("Fill") : t("Pick") }
         var icon: Icon { self == .pencil ? .pencil : self == .fill ? .fill : .pick }
-        var label: String { self == .pencil ? "Pencil" : self == .fill ? "Flood fill" : "Pick color" }
+        var label: String { self == .pencil ? t("Pencil") : self == .fill ? t("Flood fill") : t("Pick color") }
     }
 
     /// A photo being framed. Its center and size are in the image's pixels.
@@ -84,7 +84,7 @@ final class AvatarEditor {
             reframe()
         }
         easel.ended = { [weak self] in self?.finishStroke() }
-        for (slider, range, value, label) in [(zoomer, Self.zooms, 1, "Zoom"), (light, -40...40, Float(tone.light), "Light"), (contrast, 50...200, Float(tone.contrast), "Contrast")] {
+        for (slider, range, value, label) in [(zoomer, Self.zooms, 1, t("Zoom")), (light, -40...40, Float(tone.light), t("Light")), (contrast, 50...200, Float(tone.contrast), t("Contrast"))] {
             slider.minimumValue = range.lowerBound
             slider.maximumValue = range.upperBound
             slider.value = value
@@ -233,9 +233,9 @@ final class AvatarEditor {
 
         /// Turns down what the site would, in its words.
         @concurrent static func read(_ data: Data) async throws(Problem) -> Photo {
-            guard data.count <= 12 * 1024 * 1024 else { throw Problem(message: "Choose a file smaller than 12 MB.") }
-            guard let (width, height) = Pixelizer.dimensions(data) else { throw Problem(message: "Choose a valid PNG or JPEG.") }
-            guard max(width, height) <= 16384, width * height <= 25_000_000 else { throw Problem(message: "Choose a smaller photo, up to 25 megapixels.") }
+            guard data.count <= 12 * 1024 * 1024 else { throw Problem(message: t("Choose a file smaller than 12 MB.")) }
+            guard let (width, height) = Pixelizer.dimensions(data) else { throw Problem(message: t("Choose a valid PNG or JPEG.")) }
+            guard max(width, height) <= 16384, width * height <= 25_000_000 else { throw Problem(message: t("Choose a smaller photo, up to 25 megapixels.")) }
             let long = max(width, height), short = min(width, height)
             let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
                                             kCGImageSourceThumbnailMaxPixelSize: min(long, (long * 1536 + short - 1) / short)]
@@ -282,7 +282,7 @@ final class AvatarEditor {
 
     func reading() -> Int {
         ticket += 1
-        message = "Reading photo…"
+        message = t("Reading photo…")
         return ticket
     }
 
@@ -414,8 +414,8 @@ final class AvatarEditor {
     /// VoiceOver paints one square at a time, as the site's arrow keys do.
     func menu(for id: String) -> Menu? {
         guard id == "art.canvas", crop == nil, UIAccessibility.isVoiceOverRunning else { return nil }
-        return Menu(items: [.tap("art.paint", title: tool == .pick ? "Pick This Color" : tool == .fill ? "Fill" : "Paint", symbol: "paintbrush"), .tap("art.move.0", title: "Move Right", symbol: "arrow.right"),
-                            .tap("art.move.1", title: "Move Left", symbol: "arrow.left"), .tap("art.move.2", title: "Move Up", symbol: "arrow.up"), .tap("art.move.3", title: "Move Down", symbol: "arrow.down")])
+        return Menu(items: [.tap("art.paint", title: tool == .pick ? t("Pick This Color") : tool == .fill ? t("Fill") : t("Paint"), symbol: "paintbrush"), .tap("art.move.0", title: t("Move Right"), symbol: "arrow.right"),
+                            .tap("art.move.1", title: t("Move Left"), symbol: "arrow.left"), .tap("art.move.2", title: t("Move Up"), symbol: "arrow.up"), .tap("art.move.3", title: t("Move Down"), symbol: "arrow.down")])
     }
 
     // MARK: Layout
@@ -449,7 +449,7 @@ final class AvatarEditor {
         var y: CGFloat = 13
 
         if crop == nil {
-            let titles = Tool.allCases.map { ("art.tool." + $0.rawValue, $0.title) } + [("art.mirror", "Mirror")], widths = titles.map { 12 + 15 * k + wide($0.1) }
+            let titles = Tool.allCases.map { ("art.tool." + $0.rawValue, $0.title) } + [("art.mirror", t("Mirror"))], widths = titles.map { 12 + 15 * k + wide($0.1) }
             let gap = (side - widths.reduce(0, +)) / 3
             var at = start
             for (n, (id, title)) in titles.enumerated() {
@@ -461,18 +461,18 @@ final class AvatarEditor {
             y += 11
         } else {
             y += 6
-            f.text.texts.append(StoryRow.Text(string: "Drag to frame your photo", x: start, baseline: y + 15.5 * k, role: .bold, size: 14 * k, tone: .ink))
+            f.text.texts.append(StoryRow.Text(string: t("Drag to frame your photo"), x: start, baseline: y + 15.5 * k, role: .bold, size: 14 * k, tone: .ink))
             y += 21 * k + 10
         }
         f.canvas = CGRect(x: start, y: y.rounded(), width: side, height: side)
         y = f.canvas.maxY + 4
         if crop == nil {
-            let undo = 8 + wide("↶ Undo"), redo = 8 + wide("↷ Redo"), clear = 8 + wide("Clear")
-            f.history = [.init(id: "art.undo", title: "↶ Undo", rect: CGRect(x: start, y: y, width: undo, height: line)), .init(id: "art.redo", title: "↷ Redo", rect: CGRect(x: start + undo + 6, y: y, width: redo, height: line)),
-                         .init(id: "art.clear", title: "Clear", rect: CGRect(x: start + side - clear, y: y, width: clear, height: line))]
+            let undo = 8 + wide(t("↶ Undo")), redo = 8 + wide(t("↷ Redo")), clear = 8 + wide(t("Clear"))
+            f.history = [.init(id: "art.undo", title: t("↶ Undo"), rect: CGRect(x: start, y: y, width: undo, height: line)), .init(id: "art.redo", title: t("↷ Redo"), rect: CGRect(x: start + undo + 6, y: y, width: redo, height: line)),
+                         .init(id: "art.clear", title: t("Clear"), rect: CGRect(x: start + side - clear, y: y, width: clear, height: line))]
             y += line
         } else {
-            slider(zoomer, "Zoom", &f, x: start, y: &y, width: side)
+            slider(zoomer, t("Zoom"), &f, x: start, y: &y, width: side)
         }
         y += 6
         let preview = (crop == nil ? 36 : 80) * k, small = 30 * k, row = max(38 * k, preview)
@@ -495,7 +495,7 @@ final class AvatarEditor {
         if crop == nil {
             y += 16
             f.generate = y + 10.5 * k
-            f.hint = start + 10 + Fonts.width("Generate", .bold, 14 * k)
+            f.hint = start + 10 + Fonts.width(t("Generate"), .bold, 14 * k)
             y += 21 * k + 6
             let cell = (side - 16) / 5
             for (n, creature) in Portrait.allCases.enumerated() {
@@ -506,14 +506,14 @@ final class AvatarEditor {
             y = f.importer.maxY + 6
             var flow = Flow(Zoom(text: k))
             flow.y = y
-            flow.line([Markdown.Span(text: "PNG or JPG · 12 MB max. Photos stay on this device.")], x: start, width: side, tone: .muted, size: 12, leading: 18)
+            flow.line([Markdown.Span(text: t("PNG or JPG · 12 MB max. Photos stay on this device."))], x: start, width: side, tone: .muted, size: 12, leading: 18)
             f.text.texts += flow.ink.texts
             y = flow.y
         } else {
             y += 6
-            slider(light, "Light", &f, x: start, y: &y, width: side)
-            slider(contrast, "Contrast", &f, x: start, y: &y, width: side)
-            f.dither = CGRect(x: start, y: y, width: 28 + 10 + Fonts.width("Dither", .medium, 13 * k), height: 36 * k)
+            slider(light, t("Light"), &f, x: start, y: &y, width: side)
+            slider(contrast, t("Contrast"), &f, x: start, y: &y, width: side)
+            f.dither = CGRect(x: start, y: y, width: 28 + 10 + Fonts.width(t("Dither"), .medium, 13 * k), height: 36 * k)
             y += 36 * k
         }
         y += 12
@@ -526,11 +526,11 @@ final class AvatarEditor {
             y = flow.y + 12
         }
         let submit = 14.4 * k + 20, top = y
-        let (first, second) = crop == nil ? (("art.default", "Restore default"), ("art.cancel", "Cancel")) : (("art.discard", "Cancel crop"), ("art.use", "Edit pixels"))
-        let last = 16 + wide("Save avatar"), middle = 8 + wide(second.1), right = left + outer - 11, center = y + 11 + submit / 2
+        let (first, second) = crop == nil ? (("art.default", t("Restore default")), ("art.cancel", t("Cancel"))) : (("art.discard", t("Cancel crop")), ("art.use", t("Edit pixels")))
+        let last = 16 + wide(t("Save avatar")), middle = 8 + wide(second.1), right = left + outer - 11, center = y + 11 + submit / 2
         f.controls = [.init(id: first.0, title: first.1, rect: CGRect(x: left + 11, y: center - line / 2, width: 4 + wide(first.1), height: line)),
                       .init(id: second.0, title: second.1, rect: CGRect(x: right - last - 5 - middle, y: center - line / 2, width: middle, height: line)),
-                      .init(id: "art.save", title: "Save avatar", rect: CGRect(x: right - last, y: center - submit / 2, width: last, height: submit))]
+                      .init(id: "art.save", title: t("Save avatar"), rect: CGRect(x: right - last, y: center - submit / 2, width: last, height: submit))]
         y += submit + 21
         f.box = CGRect(x: left, y: 0, width: outer, height: y + 1)
         f.actions = CGRect(x: left + 1, y: top, width: outer - 2, height: y - top)
@@ -607,15 +607,15 @@ final class AvatarEditor {
         if let message { pen.hit("art.message", CGRect(x: box.minX, y: y + f.actions.minY - 40, width: box.width, height: 40), role: .staticText, label: message, isInteractive: false) }
 
         for (n, tool) in Tool.allCases.enumerated() where n < f.tools.count { button(f.tools[n], pen, dy: y, label: tool.label, icon: tool.icon, isPressed: tool == self.tool) }
-        if let mirror = f.tools.last { button(mirror, pen, dy: y, label: "Mirror strokes", icon: .mirror, isPressed: isMirrored) }
-        for (n, item) in f.history.enumerated() { button(item, pen, dy: y, label: ["Undo", "Redo", "Clear"][n], isEnabled: [canUndo, canRedo, true][n]) }
-        for (n, item) in f.palettes.enumerated() { button(item, pen, dy: y, label: item.title + " palette", inset: 12, isPressed: Artwork.Palette.allCases[n] == art.palette) }
+        if let mirror = f.tools.last { button(mirror, pen, dy: y, label: t("Mirror strokes"), icon: .mirror, isPressed: isMirrored) }
+        for (n, item) in f.history.enumerated() { button(item, pen, dy: y, label: [t("Undo"), t("Redo"), t("Clear")][n], isEnabled: [canUndo, canRedo, true][n]) }
+        for (n, item) in f.palettes.enumerated() { button(item, pen, dy: y, label: item.title + t(" palette"), inset: 12, isPressed: Artwork.Palette.allCases[n] == art.palette) }
 
         drawCanvas(pen, move(f.canvas), names)
         round("preview", art, move(f.preview), pen)
         round("preview", art, move(f.small), pen)
         pen.text(f.name, x: f.preview.maxX + 12, middle: y + f.preview.midY, .semibold, 14 * k, theme.ink)
-        pen.hit("art.preview", move(f.preview.union(f.small)), role: .image, label: "Avatar preview", isInteractive: false)
+        pen.hit("art.preview", move(f.preview.union(f.small)), role: .image, label: t("Avatar preview"), isInteractive: false)
 
         for (n, rect) in f.inks.enumerated() where n < colors.count {
             let rect = move(rect), isSelected = n == ink && crop == nil
@@ -635,8 +635,8 @@ final class AvatarEditor {
             let row = move(f.dither), box = CGRect(x: row.minX, y: row.midY - 9, width: 18, height: 18)
             pen.fill(box, tone.dithers ? theme.active : theme.border)
             if tone.dithers { pen.icon(.check, 14, at: CGPoint(x: box.midX, y: box.midY), theme.paper) } else { pen.fill(box.insetBy(dx: 1, dy: 1), theme.paper) }
-            pen.text("Dither", x: box.maxX + 10, middle: row.midY, .medium, 13 * k, theme.ink)
-            pen.hit("art.dither", row.insetBy(dx: -6, dy: 0), role: .toggle, label: "Dither", value: tone.dithers ? "on" : "off", z: 2, radius: 4)
+            pen.text(t("Dither"), x: box.maxX + 10, middle: row.midY, .medium, 13 * k, theme.ink)
+            pen.hit("art.dither", row.insetBy(dx: -6, dy: 0), role: .toggle, label: t("Dither"), value: tone.dithers ? "on" : "off", z: 2, radius: 4)
         }
 
         for item in f.controls.dropLast() { button(item, pen, dy: y, label: item.title, inset: item.id == "art.default" || item.id == "art.discard" ? 0 : 4, isEnabled: !isSaving) }
@@ -669,27 +669,27 @@ final class AvatarEditor {
             }
         }
         ring(rect, radius: rect.width / 2, Color(0x141032), 0.62, pen, .cardOverlays)
-        if crop != nil { return pen.hit("art.canvas", rect, role: .image, label: "Drag to frame your photo", highlights: false) }
+        if crop != nil { return pen.hit("art.canvas", rect, role: .image, label: t("Drag to frame your photo"), highlights: false) }
         if UIAccessibility.isVoiceOverRunning {
             let step = rect.width / 16, cell = CGRect(x: rect.minX + CGFloat(cursor % 16) * step, y: rect.minY + CGFloat(cursor / 16) * step, width: step, height: step)
             for (inset, color) in [(CGFloat(0), Color(0x000000)), (1.5, Color(0xffffff))] {
                 ctx.addRect(cell.insetBy(dx: inset, dy: inset), fill: .zero, border: color, borderWidthPt: 1.5, layer: .cardOverlays)
             }
         }
-        pen.hit("art.canvas", rect, role: .image, label: "16 by 16 drawing", value: "Row \(cursor / 16 + 1), column \(cursor % 16 + 1), \(names[Int(art.cells[cursor])])", highlights: false)
+        pen.hit("art.canvas", rect, role: .image, label: t("16 by 16 drawing"), value: t("Row \(cursor / 16 + 1), column \(cursor % 16 + 1), \(names[Int(art.cells[cursor])])"), highlights: false)
     }
 
     private func drawSources(_ pen: Pen, _ y: CGFloat) {
         let theme = pen.theme, f = frames, x = f.canvas.minX
-        pen.text("Generate", x: x, middle: y + f.generate, .bold, 14 * k, theme.ink)
-        pen.text("Tap again to reroll", x: f.hint, middle: y + f.generate, .regular, 12 * k, theme.muted)
+        pen.text(t("Generate"), x: x, middle: y + f.generate, .bold, 14 * k, theme.ink)
+        pen.text(t("Tap again to reroll"), x: f.hint, middle: y + f.generate, .regular, 12 * k, theme.muted)
         for (n, item) in f.creatures.enumerated() {
             let rect = item.rect.offsetBy(dx: 0, dy: y), side = 38 * k, w = pen.ctx.atlas.measureWidth(text: item.title, role: .medium, sizePt: 12 * k)
             round("thumb.\(n)", thumbs[n], CGRect(x: rect.midX - side / 2, y: rect.minY + 5, width: side, height: side), pen)
             pen.text(item.title, x: rect.midX - w / 2, middle: rect.minY + 10 + side + 7.25 * k, .medium, 12 * k, theme.active)
-            pen.hit(item.id, rect, label: "Generate " + item.title.lowercased(), z: 2, radius: 0)
+            pen.hit(item.id, rect, label: t("Generate ") + item.title.lowercased(), z: 2, radius: 0)
         }
-        let rect = f.importer.offsetBy(dx: 0, dy: y), title = "Import a photo", dash: CGFloat = 3
+        let rect = f.importer.offsetBy(dx: 0, dy: y), title = t("Import a photo"), dash: CGFloat = 3
         var at: CGFloat = 0
         while at < rect.width {
             for edge in [rect.minY, rect.maxY - 1] { pen.fill(CGRect(x: rect.minX + at, y: edge, width: min(dash, rect.width - at), height: 1), theme.active) }

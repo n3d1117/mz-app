@@ -118,13 +118,13 @@ struct PageParser {
             var row = s.slice(s.pos, end)
             try row.require("name=\"id\" value=\"")
             let id = try row.integer()
-            var subscription = Subscription(id: id, title: "Unavailable story #\(id)")
+            var subscription = Subscription(id: id, title: t("Unavailable story #\(String(id))"))
             if row.skip("<a href=\"/item/") {
                 let target = try row.integer()
                 try row.require(">")
                 let title = s.text(try row.take(until: "</a>"))
                 subscription.target = target
-                subscription.title = target == id ? title : "Story #\(id) was merged. Open the new discussion"
+                subscription.title = target == id ? title : t("Story #\(String(id)) was merged. Open the new discussion")
             }
             page.items.append(.subscription(subscription))
             s.pos = end

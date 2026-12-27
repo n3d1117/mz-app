@@ -1,3 +1,4 @@
+import MZCore
 #if os(macOS)
 import AppKit
 #else
@@ -86,7 +87,7 @@ final class Refresher {
             #if os(iOS)
             notice.notificationOccurred(ok ? .success : .error)
             #endif
-            if UIAccessibility.isVoiceOverRunning { UIAccessibility.post(notification: .announcement, argument: ok ? "Refreshed" : "Couldn't refresh") }
+            if UIAccessibility.isVoiceOverRunning { UIAccessibility.post(notification: .announcement, argument: ok ? t("Refreshed") : t("Couldn't refresh")) }
         case .finished(let at, _):
             guard now - at > 0.7, !scrollView.isTracking, !scrollView.isDecelerating else { break }
             let y = scrollView.contentOffset.y

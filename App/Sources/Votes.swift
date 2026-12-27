@@ -78,11 +78,11 @@ extension CanvasViewController {
     }
 
     private func confirmDownvote(cost: Int, then down: @escaping (Int) -> Void) {
-        Dialog.show(in: view.topmost, title: "Are you sure?", paragraphs: [
-            [Markdown.Span(text: "Downvote spam, misleading claims or off-topic contributions. If you simply disagree, consider replying instead.")],
-            [Markdown.Span(text: "This costs "), Markdown.Span(text: "\(cost) streetcred", style: .bold),
-             Markdown.Span(text: " and lowers the score by 1 after 60 seconds. Undo before then for a full refund.")],
-        ], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Downvote · \(cost)") { down(cost) }])
+        Dialog.show(in: view.topmost, title: t("Are you sure?"), paragraphs: [
+            [Markdown.Span(text: t("Downvote spam, misleading claims or off-topic contributions. If you simply disagree, consider replying instead."))],
+            [Markdown.Span(text: t("This costs ")), Markdown.Span(text: t("\(cost) streetcred"), style: .bold),
+             Markdown.Span(text: t(" and lowers the score by 1 after 60 seconds. Undo before then for a full refund."))],
+        ], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Downvote · \(cost)")) { down(cost) }])
     }
 }
 
@@ -90,12 +90,12 @@ extension CanvasViewController {
     func report(_ post: Post, version: Int) {
         guard case .member = Session.shared.state, let navigation = navigationController as? Navigation else { return }
         let reasons = ReportReason.allCases
-        Dialog.show(in: navigation.stage, title: post.title == nil ? "Report comment" : "Report story", paragraphs: (post.title.map { [[Markdown.Span(text: $0)]] } ?? []) + [
-            [Markdown.Span(text: "Sharing private information", style: .bold),
-             Markdown.Span(text: " is free to report and goes straight to the moderators. Other reports cost 1 streetcred and trigger an alert after 3 distinct reports.")],
-            [Markdown.Span(text: "Contact the operator privately", link: Site.privacy("contact")), Markdown.Span(text: " to request removal of your personal data.")],
-        ], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Send report")],
-        choice: Dialog.Choice(label: "Reason", placeholder: "Choose a reason…", options: reasons.map(\.title), title: { "Send report · " + (reasons[$0].isFree ? "Free" : "1 streetcred") }) { [weak navigation] in
+        Dialog.show(in: navigation.stage, title: post.title == nil ? t("Report comment") : t("Report story"), paragraphs: (post.title.map { [[Markdown.Span(text: $0)]] } ?? []) + [
+            [Markdown.Span(text: t("Sharing private information"), style: .bold),
+             Markdown.Span(text: t(" is free to report and goes straight to the moderators. Other reports cost 1 streetcred and trigger an alert after 3 distinct reports."))],
+            [Markdown.Span(text: t("Contact the operator privately"), link: Site.privacy("contact")), Markdown.Span(text: t(" to request removal of your personal data."))],
+        ], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Send report"))],
+        choice: Dialog.Choice(label: t("Reason"), placeholder: t("Choose a reason…"), options: reasons.map(\.title), title: { t("Send report · ") + (reasons[$0].isFree ? t("Free") : t("1 streetcred")) }) { [weak navigation] in
             if let navigation { Votes.send(post.id, .report(reasons[$0], version: version), from: navigation) }
         }, open: { [weak self] in
             self?.browse($0)
@@ -134,20 +134,20 @@ extension Votes {
             do {
                 let result = try await send(id, action, csrf: account.csrf)
                 guard epoch == Session.shared.epoch else { return }
-                guard let result else { return toast.show("There is no vote to undo.") }
+                guard let result else { return toast.show(t("There is no vote to undo.")) }
                 Session.shared.update(balance: result.balance)
                 publish(id, result)
                 switch action {
                 case .up, .down:
                     expire(id, result)
-                    toast.show("Vote counts in 60s · −\(result.paid) streetcred") { [weak navigation] in
+                    toast.show(t("Vote counts in 60s · −\(result.paid) streetcred")) { [weak navigation] in
                         if let navigation { send(id, .undo, from: navigation) }
                     }
                 case .undo:
                     windows[id] = nil
-                    toast.show("Vote undone")
-                case .save: toast.show(result.isSaved == true ? "Saved" : "Bookmark removed")
-                case .report(let reason, _): toast.show(reason.isFree ? "Privacy report sent for review." : "Report sent. The score is unchanged.")
+                    toast.show(t("Vote undone"))
+                case .save: toast.show(result.isSaved == true ? t("status.saved") : t("Bookmark removed"))
+                case .report(let reason, _): toast.show(reason.isFree ? t("Privacy report sent for review.") : t("Report sent. The score is unchanged."))
                 case .react: break
                 }
             } catch {
@@ -155,8 +155,8 @@ extension Votes {
                 Haptics.fail(view)
                 switch error {
                 case ClientError.refused(let notice): toast.show(notice)
-                case ClientError.status: toast.show("Please try again.")
-                default: toast.show("Connection interrupted. Reload to check your vote.")
+                case ClientError.status: toast.show(t("Please try again."))
+                default: toast.show(t("Connection interrupted. Reload to check your vote."))
                 }
             }
         }
@@ -237,7 +237,7 @@ final class Toast: NSObject, ZeroKitIOSPageController {
         undo = nil
     }
 
-    private var undoWidth: CGFloat { undo == nil ? 0 : Self.undoGap + canvas.renderContext.atlas.measureWidth(text: "Undo", role: .regular, sizePt: size) }
+    private var undoWidth: CGFloat { undo == nil ? 0 : Self.undoGap + canvas.renderContext.atlas.measureWidth(text: t("Undo"), role: .regular, sizePt: size) }
 
     private func place() {
         let atlas = canvas.renderContext.atlas
@@ -261,9 +261,9 @@ final class Toast: NSObject, ZeroKitIOSPageController {
         }
         pen.hit("toast", box, role: .staticText, label: lines.joined(separator: " "), isInteractive: false)
         guard undo != nil else { return }
-        let width = canvas.renderContext.atlas.measureWidth(text: "Undo", role: .regular, sizePt: size), x = box.maxX - 20 - width
-        pen.text("Undo", x: x, middle: box.midY, .regular, size, Theme.sun)
-        pen.hit("undo", CGRect(x: x - 10, y: 0, width: width + 30, height: box.height), label: "Undo", radius: 0, tint: Theme.nightText)
+        let width = canvas.renderContext.atlas.measureWidth(text: t("Undo"), role: .regular, sizePt: size), x = box.maxX - 20 - width
+        pen.text(t("Undo"), x: x, middle: box.midY, .regular, size, Theme.sun)
+        pen.hit("undo", CGRect(x: x - 10, y: 0, width: width + 30, height: box.height), label: t("Undo"), radius: 0, tint: Theme.nightText)
     }
 
     func handleTap(id: String, pointPt: CGPoint) {

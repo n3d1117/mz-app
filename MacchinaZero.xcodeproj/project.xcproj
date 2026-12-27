@@ -8,6 +8,8 @@
     "development": "en",
     "supported": [
       "Base",
+      "en",
+      "it",
     ],
   },
   "packages": [
@@ -81,6 +83,7 @@
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_VERSION": "6.0",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SUPPORTS_MACCATALYST": "NO",
         "TARGETED_DEVICE_FAMILY": "1,2,6",
       },

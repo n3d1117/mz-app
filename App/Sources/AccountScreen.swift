@@ -36,8 +36,8 @@ final class AccountScreen: CanvasPage {
     private(set) var opened: Set<String> = [] { didSet { needsLayout = true } }
     /// How often each section was closed.
     private(set) var closings: [String: Int] = [:]
-    let keys = ["telegram", "rotate", "export", "everywhere"].reduce(into: [String: KeyField]()) { $0[$1] = KeyField(label: $1 == "export" ? "Access key" : "Current access key") }
-    let code = KeyField(label: "Telegram code", isCode: true)
+    let keys = ["telegram", "rotate", "export", "everywhere"].reduce(into: [String: KeyField]()) { $0[$1] = KeyField(label: $1 == "export" ? t("Access key") : t("Current access key")) }
+    let code = KeyField(label: t("Telegram code"), isCode: true)
     var offer: KeyOffer? { didSet { needsLayout = true } }
     var hasSavedKey = false { didSet { needsLayout = true } }
     var telegram: TelegramLink? { didSet { needsLayout = true } }
@@ -60,14 +60,14 @@ final class AccountScreen: CanvasPage {
     init(zoom: Zoom, scrollView: UIScrollView) {
         self.zoom = zoom
         self.scrollView = scrollView
-        bio.placeholder = "A little about you"
+        bio.placeholder = t("A little about you")
         bio.limit = 320
         bio.isSingleLine = true
         #if os(iOS)
         bio.returnKeyType = .next
         #endif
         bio.submitted = { [weak self] in _ = self?.website.focus() }
-        bio.name("Bio")
+        bio.name(t("Bio"))
         bio.identify("account.bio")
         website.placeholder = "https://example.org"
         website.limit = 2048
@@ -78,7 +78,7 @@ final class AccountScreen: CanvasPage {
         website.autocorrectionType = .no
         website.autocapitalizationType = .none
         #endif
-        website.name("Website")
+        website.name(t("Website"))
         website.identify("account.website")
         #if os(iOS)
         website.returnKeyType = .done
@@ -163,7 +163,7 @@ final class AccountScreen: CanvasPage {
             form.flow.y += editor.height + 21
         }
         if !page.moderation.isEmpty {
-            title("Moderation", &form)
+            title(t("Moderation"), &form)
             form.flow.y += 8
             links(page.moderation.enumerated().map { ("moderation.\($0)", nil, $1.title) }, &form)
             form.flow.y += 18
@@ -216,11 +216,11 @@ final class AccountScreen: CanvasPage {
     }
 
     private func heading(_ form: inout FormLayout) {
-        let items: [(id: String, icon: Icon?, title: String)] = [("saved", .save, "Saved"), ("replies", .mail, "Replies"), ("posts", .bubble, "Your posts")]
+        let items: [(id: String, icon: Icon?, title: String)] = [("saved", .save, t("Saved")), ("replies", .mail, t("Replies")), ("posts", .bubble, t("Your posts"))]
         let top = form.flow.y, line = zoom(28.6), size = zoom.bar(14)
         let wide = items.map { zoom.icon(16) + 6 + Fonts.width($0.title, .medium, size) }.reduce(0, +) + 30
-        form.text("Account", size: 22, leading: 28.6, font: .bold, role: .heading)
-        if Fonts.width("Account", .bold, zoom(22)) + 20 + wide <= form.width {
+        form.text(t("Account"), size: 22, leading: 28.6, font: .bold, role: .heading)
+        if Fonts.width(t("Account"), .bold, zoom(22)) + 20 + wide <= form.width {
             var row = FormLayout(zoom, x: form.x + form.width - wide, width: wide + 1)
             row.flow.y = top + (line - zoom.bar(21)) / 2
             links(items, &row)
@@ -247,13 +247,13 @@ final class AccountScreen: CanvasPage {
         if page.drawing == nil {
             var flow = Flow(zoom)
             flow.y = form.flow.y + 4
-            let note = "A moderator disabled avatar editing."
+            let note = t("A moderator disabled avatar editing.")
             flow.line([Markdown.Span(text: note)], x: x, width: end - x, tone: .muted, size: 13, leading: 19.5)
             form.flow.ink.texts += flow.ink.texts
             taps.append(Tap(id: "note", label: note, rect: CGRect(x: x, y: form.flow.y, width: end - x, height: flow.y - form.flow.y), role: .staticText))
             form.flow.y = flow.y
         } else {
-            let title = isEditing ? "Hide editor" : "Edit avatar", height = zoom(28.5), w = Fonts.width(title, .monoMedium, zoom(14))
+            let title = isEditing ? t("Hide editor") : t("Edit avatar"), height = zoom(28.5), w = Fonts.width(title, .monoMedium, zoom(14))
             form.piece(title, x: x, middle: form.flow.y + height / 2, .monoMedium, zoom(14), .active)
             taps.append(Tap(id: "edit", label: title, rect: CGRect(x: x - 8, y: form.flow.y - 2, width: w + 16, height: height + 12), role: .button, value: isEditing ? "expanded" : "collapsed"))
             form.flow.y += height
@@ -273,20 +273,20 @@ final class AccountScreen: CanvasPage {
     }
 
     private func profile(_ page: AccountPage, _ form: inout FormLayout) {
-        title("Public profile", &form)
+        title(t("Public profile"), &form)
         form.flow.y += 16
-        guard page.profile != nil else { return words("Profile editing has been disabled by a moderator.", &form) }
+        guard page.profile != nil else { return words(t("Profile editing has been disabled by a moderator."), &form) }
         let text = bioText, count = "\(text.unicodeScalars.count) / 160", size = zoom(13)
         form.piece(count, x: form.x + form.width - Fonts.width(count, .regular, size), middle: form.flow.y + zoom(21) / 2, .regular, size, text.unicodeScalars.count > 160 ? .voted : .muted)
-        label("Bio", &form)
+        label(t("Bio"), &form)
         bio.style(zoom)
         form.field(bio, height: max(70, zoom(16) * 1.45 * 2 + 20, bio.fitted(form.width)))
         form.flow.y += 14
-        label("Website", &form)
+        label(t("Website"), &form)
         website.style(zoom)
         form.field(website, height: max(zoom(16) * 1.45 + 20, website.fitted(form.width)))
         form.flow.y += 14
-        small("Both fields are public and optional. Clear either field and save to remove it.", &form)
+        small(t("Both fields are public and optional. Clear either field and save to remove it."), &form)
         form.flow.y += 14
         let site = websiteLabel, above = form.flow.y
         if !text.isEmpty || site != nil {
@@ -305,14 +305,14 @@ final class AccountScreen: CanvasPage {
             let rect = CGRect(x: form.x, y: top, width: form.width, height: form.flow.y - top)
             form.flow.ink.boxes[box].rect = rect
             form.box(CGRect(x: form.x, y: top, width: 3, height: rect.height), .active)
-            taps.append(Tap(id: "preview", label: "Preview: " + [page.name, text, site ?? ""].filter { !$0.isEmpty }.joined(separator: ", "), rect: rect, role: .staticText))
+            taps.append(Tap(id: "preview", label: t("Preview: ") + [page.name, text, site ?? ""].filter { !$0.isEmpty }.joined(separator: ", "), rect: rect, role: .staticText))
             form.flow.y += 14
         }
         // The preview's room is kept, so the page stays still as it appears.
         let spare = max(0, zoom(21) * 3 + 40 - (form.flow.y - above))
-        let save = Control(id: "profile.save", title: "Save profile", isEnabled: busy == nil), wide = min(save.width(zoom), form.width - 2)
+        let save = Control(id: "profile.save", title: t("Save profile"), isEnabled: busy == nil), wide = min(save.width(zoom), form.width - 2)
         form.control(save, x: form.x, width: wide, height: button)
-        let view = "View profile", w = Fonts.width(view, .regular, zoom(14))
+        let view = t("View profile"), w = Fonts.width(view, .regular, zoom(14))
         if form.x + wide + 16 + w <= form.x + form.width {
             form.link("profile.view", view, x: form.x + wide + 16, middle: form.flow.y + button / 2, size: zoom(14))
             form.flow.y += button
@@ -331,32 +331,32 @@ final class AccountScreen: CanvasPage {
             form.flow.y += 15
             form.text(spans, size: 14, leading: 21)
         }
-        title("Recent streetcred", &form)
+        title(t("Recent streetcred"), &form)
         form.flow.y += 15
         let top = form.flow.y, ledger = page.ledger
         coins.append(form.flow.earned(ledger, x: form.x, width: form.width))
-        taps.append(Tap(id: "earned", label: "Earned today \(ledger.earned) of \(ledger.limit) streetcred. " + (ledger.isLimited ? "Daily limit reached. " : "") + "Resets at midnight UTC.",
+        taps.append(Tap(id: "earned", label: t("Earned today \(ledger.earned) of \(ledger.limit) streetcred. ") + (ledger.isLimited ? t("Daily limit reached. ") : "") + t("Resets at midnight UTC."),
                         rect: CGRect(x: form.x, y: top, width: form.width, height: form.flow.y - top), role: .staticText))
         form.flow.y += 15
         if ledger.entries.isEmpty {
-            words("No transactions recorded yet.", &form)
+            words(t("No transactions recorded yet."), &form)
         } else {
             let table = LedgerTable(ledger.entries, x: form.x, width: form.width, zoom: zoom, now: Int(Date().timeIntervalSince1970))
             self.table = (table, form.flow.y)
             form.flow.y += table.height
         }
-        text([Markdown.Span(text: "View full history →", link: site("account/streetcred")), Markdown.Span(text: "     "), Markdown.Span(text: "How streetcred works", link: site("about#streetcred"))])
+        text([Markdown.Span(text: t("View full history →"), link: site("account/streetcred")), Markdown.Span(text: "     "), Markdown.Span(text: t("How streetcred works"), link: site("about#streetcred"))])
         if page.balance == 0, !ledger.isLimited {
-            text([Markdown.Span(text: "Read a feed or discussion to "), Markdown.Span(text: "mine streetcred", link: site("about#mining")),
-                  Markdown.Span(text: ". After ten minutes of active reading, you can earn up to 5 streetcred.")])
+            text([Markdown.Span(text: t("Read a feed or discussion to ")), Markdown.Span(text: t("mine streetcred"), link: site("about#mining")),
+                  Markdown.Span(text: t(". After ten minutes of active reading, you can earn up to 5 streetcred."))])
         }
         if page.held > 0 {
-            text([Markdown.Span(text: "Another \(page.held) streetcred is held for "), Markdown.Span(text: "community proposals", link: site("communities")), Markdown.Span(text: ". It counts toward your balance limits.")])
+            text([Markdown.Span(text: t("Another \(page.held) streetcred is held for ")), Markdown.Span(text: t("community proposals"), link: site("communities")), Markdown.Span(text: t(". It counts toward your balance limits."))])
         }
-        if page.hasWelcomeGift { text([Markdown.Span(text: "You received a one-time welcome gift of 42 streetcred from our first users.")]) }
+        if page.hasWelcomeGift { text([Markdown.Span(text: t("You received a one-time welcome gift of 42 streetcred from our first users."))]) }
         if page.isFounder {
             form.flow.y += 15
-            links([("send", nil, "Send streetcred")], &form)
+            links([("send", nil, t("Send streetcred"))], &form)
         }
         form.flow.y += 15
     }
@@ -364,49 +364,49 @@ final class AccountScreen: CanvasPage {
     // MARK: Security
 
     private func security(_ page: AccountPage, _ form: inout FormLayout) {
-        title("Security and data", &form)
+        title(t("Security and data"), &form)
         form.flow.y += 5
         switch page.telegram {
         case .unavailable: break
         case .linked:
-            disclosure("telegram", "Telegram recovery · linked", &form) { form in
-                words("If you lose your key, send /recover in your linked private chat. Disconnecting removes that option.", &form)
+            disclosure("telegram", t("Telegram recovery · linked"), &form) { form in
+                words(t("If you lose your key, send /recover in your linked private chat. Disconnecting removes that option."), &form)
                 key("telegram", &form)
-                control("telegram.unlink", "Disconnect Telegram", &form)
+                control("telegram.unlink", t("Disconnect Telegram"), &form)
             }
         case .available:
-            disclosure("telegram", "Set up Telegram recovery", &form) { form in
+            disclosure("telegram", t("Set up Telegram recovery"), &form) { form in
                 guard let telegram else {
-                    words("Optional. Anyone with access to the linked private chat could replace your key. We keep a keyed hash of the chat ID. We never need a phone number or Telegram username.", &form)
-                    return control("telegram.link", "Link Telegram", &form)
+                    words(t("Optional. Anyone with access to the linked private chat could replace your key. We keep a keyed hash of the chat ID. We never need a phone number or Telegram username."), &form)
+                    return control("telegram.link", t("Link Telegram"), &form)
                 }
-                form.text([Markdown.Span(text: "Open "), Markdown.Span(text: "@\(telegram.bot) in Telegram", link: URL(string: "https://t.me/\(telegram.bot)?start=\(telegram.secret)")),
-                           Markdown.Span(text: " and press "), Markdown.Span(text: "Start", style: .bold), Markdown.Span(text: ". Keep this page open.")], size: 14, leading: 21)
+                form.text([Markdown.Span(text: t("Open ")), Markdown.Span(text: t("@\(telegram.bot) in Telegram"), link: URL(string: "https://t.me/\(telegram.bot)?start=\(telegram.secret)")),
+                           Markdown.Span(text: t(" and press ")), Markdown.Span(text: t("Start"), style: .bold), Markdown.Span(text: t(". Keep this page open."))], size: 14, leading: 21)
                 form.flow.y += 14
-                words("No code? Send this entire command in your private chat with @\(telegram.bot).", &form)
-                secret("/start " + telegram.secret, id: "telegram.copy", copy: "Copy command", &form)
-                small("The link and command work once, for ten minutes. Don’t share them. Never send your access key to the bot.", &form)
+                words(t("No code? Send this entire command in your private chat with @\(telegram.bot)."), &form)
+                secret("/start " + telegram.secret, id: "telegram.copy", copy: t("Copy command"), &form)
+                small(t("The link and command work once, for ten minutes. Don’t share them. Never send your access key to the bot."), &form)
                 form.flow.y += 14
-                words("Return here with the eight-digit code. Enter your access key only on this page.", &form)
+                words(t("Return here with the eight-digit code. Enter your access key only on this page."), &form)
                 form.flow.y += 14
-                label("Telegram code", &form)
+                label(t("Telegram code"), &form)
                 form.field(code, height: zoom(16) * 1.45 + 20)
                 form.flow.y += 6
-                small("Eight digits. The code expires in five minutes.", &form)
+                small(t("Eight digits. The code expires in five minutes."), &form)
                 key("telegram", &form)
-                control("telegram.confirm", "Confirm Telegram link", &form)
+                control("telegram.confirm", t("Confirm Telegram link"), &form)
             }
         }
-        disclosure("rotate", "Replace access key", &form) { form in
+        disclosure("rotate", t("Replace access key"), &form) { form in
             guard let offer else {
-                words("Save the new key on the next screen. Confirming it signs out every other session."
-                    + (page.telegram == .linked ? " Telegram recovery stays linked. Disconnect it first if you don’t recognize it." : ""), &form)
+                words(t("Save the new key on the next screen. Confirming it signs out every other session.")
+                    + (page.telegram == .linked ? t(" Telegram recovery stays linked. Disconnect it first if you don’t recognize it.") : ""), &form)
                 key("rotate", &form)
-                return control("rotate.new", "Get a new key", &form)
+                return control("rotate.new", t("Get a new key"), &form)
             }
-            form.text([Markdown.Span(text: "You’ll need this key to log in as "), Markdown.Span(text: page.name, style: .bold), Markdown.Span(text: ". Save it in your password manager. We can’t show it again.")], size: 14, leading: 21)
-            secret(offer.key, id: "rotate.copy", copy: "Copy key", &form)
-            let side = zoom.icon(18), line = zoom(21), top = form.flow.y, title = "I’ve saved my access key"
+            form.text([Markdown.Span(text: t("You’ll need this key to log in as ")), Markdown.Span(text: page.name, style: .bold), Markdown.Span(text: t(". Save it in your password manager. We can’t show it again."))], size: 14, leading: 21)
+            secret(offer.key, id: "rotate.copy", copy: t("Copy key"), &form)
+            let side = zoom.icon(18), line = zoom(21), top = form.flow.y, title = t("I’ve saved my access key")
             let box = CGRect(x: form.x, y: top + (line - side) / 2, width: side, height: side)
             form.box(box, hasSavedKey ? .active : .border)
             if hasSavedKey { icons.append((.check, side - 4, CGPoint(x: box.midX, y: box.midY), .paper)) } else { form.box(box.insetBy(dx: 1, dy: 1), .paper) }
@@ -416,22 +416,22 @@ final class AccountScreen: CanvasPage {
             form.flow.ink.texts += flow.ink.texts
             taps.append(Tap(id: "rotate.saved", label: title, rect: CGRect(x: form.x - 4, y: top - 8, width: min(side + 16 + Fonts.width(title, .semibold, zoom(14)), form.width + 8), height: flow.y - top + 16), role: .button, value: hasSavedKey ? "checked" : "unchecked"))
             form.flow.y = flow.y
-            control("rotate.confirm", "Save key and stay signed in", isEnabled: hasSavedKey, &form)
+            control("rotate.confirm", t("Save key and stay signed in"), isEnabled: hasSavedKey, &form)
             form.flow.y += 14
-            small("Continue to replace your current key and sign out other sessions. Confirm within 15 minutes.", &form)
+            small(t("Continue to replace your current key and sign out other sessions. Confirm within 15 minutes."), &form)
         }
-        disclosure("export", "Download your data", &form) { form in
-            words("Get a private JSON file with your profile, settings, published posts and comments, subscriptions, bookmarks, unread reply IDs and recent streetcred history. Timestamps are Unix seconds.", &form)
+        disclosure("export", t("Download your data"), &form) { form in
+            words(t("Get a private JSON file with your profile, settings, published posts and comments, subscriptions, bookmarks, unread reply IDs and recent streetcred history. Timestamps are Unix seconds."), &form)
             key("export", &form)
-            control("export.get", "Download my data", &form)
+            control("export.get", t("Download my data"), &form)
         }
-        disclosure("everywhere", "Log out everywhere", &form) { form in
-            small("End every session, including this one. Your access key will still work.", &form)
+        disclosure("everywhere", t("Log out everywhere"), &form) { form in
+            small(t("End every session, including this one. Your access key will still work."), &form)
             key("everywhere", &form)
-            control("everywhere.end", "Log out everywhere", isSecondary: true, &form)
+            control("everywhere.end", t("Log out everywhere"), isSecondary: true, &form)
         }
         form.flow.y += 18
-        let logOut = Control(id: "logout", title: "Log out", isSecondary: true), size = zoom(14), delete = "Delete account…", w = Fonts.width(delete, .regular, size), wide = logOut.width(zoom)
+        let logOut = Control(id: "logout", title: t("Log out"), isSecondary: true), size = zoom(14), delete = t("Delete account…"), w = Fonts.width(delete, .regular, size), wide = logOut.width(zoom)
         form.control(logOut, x: form.x, width: wide, height: button)
         var x = form.x + form.width - w, middle = form.flow.y + button / 2
         form.flow.y += button + 2

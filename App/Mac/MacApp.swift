@@ -1,3 +1,4 @@
+import MZCore
 #if os(macOS)
 import AppKit
 
@@ -81,32 +82,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             bar.addItem(holder)
             return menu
         }
-        let services = item("Services", nil)
-        services.submenu = NSMenu(title: "Services")
+        let services = item(t("Services"), nil)
+        services.submenu = NSMenu(title: t("Services"))
         NSApp.servicesMenu = services.submenu
         add(name, [
-            item("About " + name, #selector(NSApplication.orderFrontStandardAboutPanel(_:))), .separator(), services, .separator(),
-            item("Hide " + name, #selector(NSApplication.hide(_:)), "h"), item("Hide Others", #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]),
-            item("Show All", #selector(NSApplication.unhideAllApplications(_:))), .separator(), item("Quit " + name, #selector(NSApplication.terminate(_:)), "q"),
+            item(t("About ") + name, #selector(NSApplication.orderFrontStandardAboutPanel(_:))), .separator(), services, .separator(),
+            item(t("Hide ") + name, #selector(NSApplication.hide(_:)), "h"), item(t("Hide Others"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]),
+            item(t("Show All"), #selector(NSApplication.unhideAllApplications(_:))), .separator(), item(t("Quit ") + name, #selector(NSApplication.terminate(_:)), "q"),
         ])
-        add("File", [item("New Story", #selector(submit), "n", target: self), .separator(), item("Close", #selector(NSWindow.performClose(_:)), "w")])
-        add("Edit", [
-            item("Undo", Selector(("undo:")), "z"), item("Redo", Selector(("redo:")), "z", [.command, .shift]), .separator(),
-            item("Cut", #selector(NSText.cut(_:)), "x"), item("Copy", #selector(NSText.copy(_:)), "c"), item("Paste", #selector(NSText.paste(_:)), "v"),
-            item("Select All", #selector(NSText.selectAll(_:)), "a"), .separator(), item("Search", #selector(search), "f", target: self),
+        add(t("File"), [item(t("New Story"), #selector(submit), "n", target: self), .separator(), item(t("Close"), #selector(NSWindow.performClose(_:)), "w")])
+        add(t("Edit"), [
+            item(t("Undo"), Selector(("undo:")), "z"), item(t("Redo"), Selector(("redo:")), "z", [.command, .shift]), .separator(),
+            item(t("Cut"), #selector(NSText.cut(_:)), "x"), item(t("Copy"), #selector(NSText.copy(_:)), "c"), item(t("Paste"), #selector(NSText.paste(_:)), "v"),
+            item(t("Select All"), #selector(NSText.selectAll(_:)), "a"), .separator(), item(t("Search"), #selector(search), "f", target: self),
         ])
-        let looks = item("Appearance", nil)
-        looks.submenu = NSMenu(title: "Appearance")
+        let looks = item(t("Appearance"), nil)
+        looks.submenu = NSMenu(title: t("Appearance"))
         for (n, look) in Appearance.allCases.enumerated() { looks.submenu?.addItem(item(look.title, #selector(changeLook), tag: n, target: self)) }
-        add("View", Pen.tabTitles.enumerated().map { item($1, #selector(changeTab), String($0 + 1), tag: $0, target: self) } + [
-            .separator(), item("Reload", #selector(reload), "r", target: self), .separator(),
-            item("Actual Size", #selector(changeSize), "0", tag: 0, target: self), item("Zoom In", #selector(changeSize), "+", tag: 1, target: self), item("Zoom Out", #selector(changeSize), "-", tag: -1, target: self),
-            .separator(), looks, .separator(), item("Enter Full Screen", #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control]),
+        add(t("View"), Pen.tabTitles.enumerated().map { item($1, #selector(changeTab), String($0 + 1), tag: $0, target: self) } + [
+            .separator(), item(t("Reload"), #selector(reload), "r", target: self), .separator(),
+            item(t("Actual Size"), #selector(changeSize), "0", tag: 0, target: self), item(t("Zoom In"), #selector(changeSize), "+", tag: 1, target: self), item(t("Zoom Out"), #selector(changeSize), "-", tag: -1, target: self),
+            .separator(), looks, .separator(), item(t("Enter Full Screen"), #selector(NSWindow.toggleFullScreen(_:)), "f", [.command, .control]),
         ])
-        add("History", [item("Back", #selector(back), "[", target: self), item("Home", #selector(home), "h", [.command, .shift], target: self)])
-        NSApp.windowsMenu = add("Window", [
-            item("Minimize", #selector(NSWindow.performMiniaturize(_:)), "m"), item("Zoom", #selector(NSWindow.performZoom(_:))), .separator(),
-            item("Bring All to Front", #selector(NSApplication.arrangeInFront(_:))),
+        add(t("History"), [item(t("Back"), #selector(back), "[", target: self), item(t("Home"), #selector(home), "h", [.command, .shift], target: self)])
+        NSApp.windowsMenu = add(t("Window"), [
+            item(t("Minimize"), #selector(NSWindow.performMiniaturize(_:)), "m"), item(t("window.zoom"), #selector(NSWindow.performZoom(_:))), .separator(),
+            item(t("Bring All to Front"), #selector(NSApplication.arrangeInFront(_:))),
         ])
         return bar
     }

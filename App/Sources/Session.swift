@@ -195,7 +195,7 @@ final class Session {
             state = .member(current)
             guard credit.earned > 0 else { return mining = nil }
             show(credit.earned)
-            UIAccessibility.post(notification: .announcement, argument: "Earned \(credit.earned) streetcred")
+            UIAccessibility.post(notification: .announcement, argument: t("Earned \(credit.earned) streetcred"))
         } catch {
             mining = nil
             if case ClientError.status(401) = error { await refresh() }

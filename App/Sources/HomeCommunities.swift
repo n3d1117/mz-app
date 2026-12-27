@@ -42,7 +42,7 @@ nonisolated struct HomeCommunities {
         let fontSize: CGFloat = mobile ? 12 : 13
         metaSize = zoom(fontSize)
         allSize = zoom.bar(mobile ? 12 : 13)
-        all = width <= 340 ? "See all" : "See all →"
+        all = width <= 340 ? t("See all") : t("See all →")
         folded = "[+ \(stories.count)]"
         toggleWidth = max(zoom.icon(44), Fonts.width(folded, .monoMedium, zoom.bar(14)))
         let allWidth = Fonts.width(all, .monoMedium, allSize) + zoom.icon(small ? 10 : mobile ? 16 : 20)
@@ -50,7 +50,7 @@ nonisolated struct HomeCommunities {
         let gap = zoom.icon(small ? 5 : mobile ? 8 : 10), x = edge + icon + gap
         let size = zoom.bar(small ? 13 : mobile ? 14 : 16) / zoom.text
         var title = Flow(zoom)
-        title.line([.init(text: "From your communities")], x: x, width: max(1, right - allWidth - gap - x),
+        title.line([.init(text: t("From your communities"))], x: x, width: max(1, right - allWidth - gap - x),
                    role: .monoBold, size: size, leading: size * 1.3)
         heading = title.ink
         bar = max(zoom.icon(44), title.y + zoom.icon(6))
@@ -107,7 +107,7 @@ extension HomeCommunities {
         let theme = pen.theme, light = theme.paper == Theme.light.paper
         let mid = y + (open ? 2 + bar / 2 : closedHeight / 2), right = width - edge + zoom.icon(9)
         let toggle = open ? "[−]" : folded
-        let label = "From your communities, \(stories.count) \(stories.count == 1 ? "story" : "stories")"
+        let label = t("From your communities") + ", " + t("\(stories.count) stories")
         var body = pen
         body.clip = CGRect(x: 0, y: y, width: width, height: visible)
         if visible > bar + 3 {
@@ -134,7 +134,7 @@ extension HomeCommunities {
                 if open {
                     link("scope.\(story.id)", Site.community(story.community), badge.insetBy(dx: -4, dy: -4), Site.scope(story.community), body)
                     link("discussion.\(story.id)", url, title, story.title + ", " + row.age, body)
-                    let count = "\(story.commentCount) \(story.commentCount == 1 ? "comment" : "comments")"
+                    let count = t("\(story.commentCount) comments")
                     link("count.\(story.id)", URL(string: "#comments", relativeTo: url)!.absoluteURL, comments.insetBy(dx: -4, dy: 0), count, body)
                 }
             }
@@ -152,7 +152,7 @@ extension HomeCommunities {
         pen.hit("homeFold", rect, label: label, value: open ? "expanded" : "collapsed", radius: 0)
         if open {
             pen.centered(all, x: allRect.midX, middle: mid, allSize, theme.active)
-            link("fromAll", MZClient.site.appending(path: "following"), allRect.offsetBy(dx: 0, dy: y), "See all", pen)
+            link("fromAll", MZClient.site.appending(path: "following"), allRect.offsetBy(dx: 0, dy: y), t("See all"), pen)
         }
     }
 }

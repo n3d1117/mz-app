@@ -44,17 +44,17 @@ public enum ReportReason: String, Sendable, Hashable, CaseIterable {
 
     public var title: String {
         switch self {
-        case .spam: "Spam or advertising"
-        case .scam: "Scam or phishing"
-        case .abuse: "Harassment or personal attacks"
-        case .hate: "Hate speech"
-        case .threat: "Threats or incitement to violence"
-        case .privacy: "Sharing private information"
-        case .impersonation: "Impersonation"
-        case .malware: "Malicious links or files"
-        case .flood: "Flooding or repeated posts"
-        case .offtopic: "Off-topic disruption"
-        case .other: "Other"
+        case .spam: t("Spam or advertising")
+        case .scam: t("Scam or phishing")
+        case .abuse: t("Harassment or personal attacks")
+        case .hate: t("Hate speech")
+        case .threat: t("Threats or incitement to violence")
+        case .privacy: t("Sharing private information")
+        case .impersonation: t("Impersonation")
+        case .malware: t("Malicious links or files")
+        case .flood: t("Flooding or repeated posts")
+        case .offtopic: t("Off-topic disruption")
+        case .other: t("Other")
         }
     }
 

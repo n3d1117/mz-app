@@ -84,13 +84,13 @@ extension Pen {
             let rect = react.offsetBy(dx: 0, dy: top), color = picking ? theme.active : theme.muted
             if row.reactions.isEmpty {
                 icon(.react, zoom.icon(16), at: CGPoint(x: rect.minX + zoom.icon(8), y: rect.midY), color)
-                text("React", x: rect.minX + zoom.icon(21), middle: rect.midY, .regular, zoom.icon(13), color)
+                text(t("React"), x: rect.minX + zoom.icon(21), middle: rect.midY, .regular, zoom.icon(13), color)
             } else {
                 icon(.reactMore, zoom.icon(16), at: CGPoint(x: rect.midX, y: rect.midY), color)
             }
             if let id {
-                let mine = row.comment.mine.map { " · You chose \($0.title)" } ?? ""
-                hit("react.\(id)", rect.insetBy(dx: -4, dy: 0), label: "React" + mine, value: picking ? "expanded" : nil, z: 3, radius: 4)
+                let mine = row.comment.mine.map { t(" · You chose \($0.title)") } ?? ""
+                hit("react.\(id)", rect.insetBy(dx: -4, dy: 0), label: t("React") + mine, value: picking ? "expanded" : nil, z: 3, radius: 4)
             }
         }
         let middle = top + row.reactionsHeight + zoom.icon(16.5)
@@ -102,7 +102,7 @@ extension Pen {
             reply -= zoom.icon(30)
         }
         if let report = row.comment.report {
-            let room = row.right - row.contentX, isSent = report == .sent, title = isSent ? "Reported" : "Report"
+            let room = row.right - row.contentX, isSent = report == .sent, title = isSent ? t("Reported") : t("Report")
             let size = zoom.icon(room <= 265 ? 12 : 13), gap = zoom.icon(min(max(4, room / 4 - 61), 14)), x = reply - zoom.icon(22) + gap, wide = ctx.atlas.measureWidth(text: title, role: .regular, sizePt: size)
             text(title, x: x, middle: middle, .regular, size, isSent ? theme.active : theme.muted)
             if let id {
@@ -112,38 +112,38 @@ extension Pen {
         }
         guard row.comment.canReply else { return }
         icon(.bubble, zoom.icon(16), at: CGPoint(x: reply, y: middle), theme.muted)
-        text("Reply", x: reply + zoom.icon(13.3), middle: middle, .regular, zoom.icon(13), theme.muted)
+        text(t("Reply"), x: reply + zoom.icon(13.3), middle: middle, .regular, zoom.icon(13), theme.muted)
         if let id {
-            let width = zoom.icon(24) + ctx.atlas.measureWidth(text: "Reply", role: .regular, sizePt: zoom.icon(13))
-            hit("reply.\(id)", CGRect(x: reply - zoom.icon(11), y: middle - zoom.icon(16.5), width: width + zoom.icon(4), height: zoom.icon(33)), label: "Reply", z: 3, radius: 4)
+            let width = zoom.icon(24) + ctx.atlas.measureWidth(text: t("Reply"), role: .regular, sizePt: zoom.icon(13))
+            hit("reply.\(id)", CGRect(x: reply - zoom.icon(11), y: middle - zoom.icon(16.5), width: width + zoom.icon(4), height: zoom.icon(33)), label: t("Reply"), z: 3, radius: 4)
         }
     }
 
     /// The author's links and the report in a post's byline.
     func changes(_ id: String, edit: CGRect?, anonymize: CGRect?, delete: CGRect?, report: CGRect? = nil, isStory: Bool, canReport: Bool = false, dy: CGFloat) {
-        if let edit { hit("edit.\(id)", edit.offsetBy(dx: 0, dy: dy), label: isStory ? "Edit story" : "Edit", z: 1, radius: 4) }
-        if let anonymize { hit("anonymize.\(id)", anonymize.offsetBy(dx: 0, dy: dy), label: "Remove my name", z: 1, radius: 4) }
-        if let delete { hit("delete.\(id)", delete.offsetBy(dx: 0, dy: dy), label: "Delete", z: 1, radius: 4) }
-        if let report { hit("report.\(id)", report.offsetBy(dx: 0, dy: dy), role: canReport ? .button : .staticText, label: canReport ? "Report" : "Reported", z: 1, isInteractive: canReport, radius: 4) }
+        if let edit { hit("edit.\(id)", edit.offsetBy(dx: 0, dy: dy), label: isStory ? t("Edit story") : t("Edit"), z: 1, radius: 4) }
+        if let anonymize { hit("anonymize.\(id)", anonymize.offsetBy(dx: 0, dy: dy), label: t("Remove my name"), z: 1, radius: 4) }
+        if let delete { hit("delete.\(id)", delete.offsetBy(dx: 0, dy: dy), label: t("Delete"), z: 1, radius: 4) }
+        if let report { hit("report.\(id)", report.offsetBy(dx: 0, dy: dy), role: canReport ? .button : .staticText, label: canReport ? t("Report") : t("Reported"), z: 1, isInteractive: canReport, radius: 4) }
     }
 
     func bookmark(_ isSaved: Bool, _ size: CGFloat, at center: CGPoint, width: CGFloat, height: CGFloat, id: String?) {
         icon(isSaved ? .saved : .save, size, at: center, isSaved ? theme.active : theme.muted, opacity: isSaved ? 1 : 0.78)
         guard let id else { return }
-        let label = if case .guest = Session.shared.state { "Log in to save" } else { isSaved ? "Remove bookmark" : "Save" }
+        let label = if case .guest = Session.shared.state { t("Log in to save") } else { isSaved ? t("Remove bookmark") : t("Save") }
         hit("save.\(id)", CGRect(x: center.x - width / 2, y: center.y - height / 2, width: width, height: height), label: label, z: 3, radius: 4)
     }
 
     func share(_ size: CGFloat, at center: CGPoint, width: CGFloat, height: CGFloat, id: String?) {
         icon(.share, size, at: center, theme.muted, opacity: 0.78)
-        if let id { hit("share.\(id)", CGRect(x: center.x - width / 2, y: center.y - height / 2, width: width, height: height), label: "Share", z: 3, radius: 4) }
+        if let id { hit("share.\(id)", CGRect(x: center.x - width / 2, y: center.y - height / 2, width: width, height: height), label: t("Share"), z: 3, radius: 4) }
     }
 
     private func width(_ badge: CommentLayout.Badge, _ zoom: Zoom) -> CGFloat {
         zoom.icon(19) + ctx.atlas.measureWidth(text: badge.count, role: .monoMedium, sizePt: zoom.icon(12))
     }
 
-    private func tip(_ badge: CommentLayout.Badge) -> String { (ReactionKind(rawValue: badge.icon)?.title ?? "") + (badge.mine ? " · yours" : "") }
+    private func tip(_ badge: CommentLayout.Badge) -> String { (ReactionKind(rawValue: badge.icon)?.title ?? "") + (badge.mine ? " · " + t("yours") : "") }
 
     /// The site's `data-tip` over a reaction count, centered above it, or from its left edge for the first one.
     func reactionTip(_ row: CommentLayout, _ n: Int, reactionsTop: CGFloat) {
@@ -171,7 +171,7 @@ extension Pen {
         pen.fill(panel.offsetBy(dx: 3, dy: 3), theme.active)
         pen.fill(panel, theme.border)
         pen.fill(panel.insetBy(dx: 1, dy: 1), theme.paper)
-        pen.hit("picker.\(id)", panel, role: .staticText, label: "Comment reactions", z: 9, highlights: false)
+        pen.hit("picker.\(id)", panel, role: .staticText, label: t("Comment reactions"), z: 9, highlights: false)
         let counts = Dictionary(row.comment.reactions.map { ($0.kind, $0.count) }, uniquingKeysWith: { $1 })
         for (n, kind) in ReactionKind.allCases.enumerated() {
             let cell = CGRect(x: panel.minX + 5 + CGFloat(n % 3) * cellWidth, y: panel.minY + 5 + CGFloat(n / 3) * cellHeight, width: cellWidth, height: cellHeight)
@@ -189,7 +189,7 @@ extension Pen {
                 pen.fill(badge, Theme.night)
                 pen.text(text, x: badge.minX + 3, middle: badge.midY, .monoMedium, label, Color(0xffffff))
             }
-            pen.hit("pick.\(id).\(kind.rawValue)", cell, label: selected ? "Remove \(kind.title)" : kind.title, value: count > 0 ? String(count) : nil,
+            pen.hit("pick.\(id).\(kind.rawValue)", cell, label: selected ? t("Remove \(kind.title)") : kind.title, value: count > 0 ? String(count) : nil,
                     z: 10, radius: 0, isSelected: selected)
         }
     }

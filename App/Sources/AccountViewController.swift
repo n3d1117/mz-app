@@ -40,7 +40,7 @@ final class AccountViewController: CanvasViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Account"
+        title = t("Account")
         page = screen
         screen.act = { [weak self] in self?.act($0) }
         screen.go = { [weak self] in self?.open($0) }
@@ -99,7 +99,7 @@ final class AccountViewController: CanvasViewController {
     #if os(iOS)
     override var keyCommands: [UIKeyCommand]? {
         guard screen.isEditing, typing == nil else { return super.keyCommands }
-        return [UIKeyCommand(title: "Undo", action: #selector(undoStroke), input: "z", modifierFlags: .command), UIKeyCommand(title: "Redo", action: #selector(redoStroke), input: "z", modifierFlags: [.command, .shift])]
+        return [UIKeyCommand(title: t("Undo"), action: #selector(undoStroke), input: "z", modifierFlags: .command), UIKeyCommand(title: t("Redo"), action: #selector(redoStroke), input: "z", modifierFlags: [.command, .shift])]
     }
 
     override var canBecomeFirstResponder: Bool { true }
@@ -243,7 +243,7 @@ final class AccountViewController: CanvasViewController {
         if let data {
             do throws(AvatarEditor.Photo.Problem) { photo = .success(try await AvatarEditor.Photo.read(data)) } catch { photo = .failure(error) }
         } else {
-            photo = .failure(.init(message: "Could not read that photo. Try a different PNG or JPEG."))
+            photo = .failure(.init(message: t("Could not read that photo. Try a different PNG or JPEG.")))
         }
         screen.editor?.open(photo, for: ticket)
     }
@@ -292,8 +292,8 @@ final class AccountViewController: CanvasViewController {
             do { try await MZClient().saveAvatar(art, replacing: stored, csrf: page.csrf) } catch {
                 problem = switch error {
                 case ClientError.refused(let notice): notice
-                case ClientError.status: "Could not save your avatar. Try again."
-                default: "Connection interrupted. Check your profile before retrying."
+                case ClientError.status: t("Could not save your avatar. Try again.")
+                default: t("Connection interrupted. Check your profile before retrying.")
                 }
             }
             guard let self, epoch == Session.shared.epoch else { return }
@@ -308,7 +308,7 @@ final class AccountViewController: CanvasViewController {
             Haptics.confirm(view)
             editor.saved(art)
             toggleEditor(false)
-            toast?.show("Avatar saved")
+            toast?.show(t("Avatar saved"))
             announce(story: 0, isStory: true)
             load()
         }
@@ -360,10 +360,10 @@ final class AccountViewController: CanvasViewController {
         guard let secret else { return }
         UIPasteboard.general.string = secret
         Haptics.tap(view)
-        toast?.show("Copied")
+        toast?.show(t("Copied"))
     }
 
-    private func send(_ id: String, unsure: String = "Connection interrupted. Reload to check before trying again.", _ work: @escaping (MZClient, String) async throws -> Void) {
+    private func send(_ id: String, unsure: String = t("Connection interrupted. Reload to check before trying again."), _ work: @escaping (MZClient, String) async throws -> Void) {
         guard screen.busy == nil, let page = screen.page else { return }
         view.endEditing(true)
         screen.busy = id
@@ -391,7 +391,7 @@ final class AccountViewController: CanvasViewController {
         let bio = screen.bioText, website = screen.websiteText, typed = (screen.bio.content, screen.website.content)
         guard bio.unicodeScalars.count <= 160 else {
             Haptics.fail(view)
-            toast?.show("Use at most 160 characters.")
+            toast?.show(t("Use at most 160 characters."))
             _ = screen.bio.focus()
             return
         }
@@ -407,7 +407,7 @@ final class AccountViewController: CanvasViewController {
             if screen.website.content == typed.1 { screen.website.content = website }
             screen.page?.profile?.bio = bio
             screen.page?.profile?.website = website
-            toast?.show("Profile saved")
+            toast?.show(t("Profile saved"))
             announce(story: 0)
             // The next save needs the version this one made.
             try? await fetch()
@@ -444,7 +444,7 @@ final class AccountViewController: CanvasViewController {
                 guard let offer = self?.screen.offer else { return }
                 try await client.confirm(offer, csrf: csrf)
                 self?.screen.offer = nil
-                self?.finish(section, "Access key replaced")
+                self?.finish(section, t("Access key replaced"))
                 try? await self?.fetch()
             case "export.get":
                 let data = try await client.export(key: key, csrf: csrf)
@@ -466,12 +466,12 @@ final class AccountViewController: CanvasViewController {
                 self?.screen.code.text = nil
                 self?.screen.telegram = nil
                 self?.screen.page?.telegram = .linked
-                self?.finish(section, "Telegram linked")
+                self?.finish(section, t("Telegram linked"))
                 try? await self?.fetch()
             default:
                 try await client.unlinkTelegram(key: key, csrf: csrf)
                 self?.screen.page?.telegram = .available
-                self?.finish(section, "Telegram disconnected")
+                self?.finish(section, t("Telegram disconnected"))
                 try? await self?.fetch()
             }
         }

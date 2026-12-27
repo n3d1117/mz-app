@@ -13,7 +13,7 @@ nonisolated enum Site {
     static func profile(_ name: String) -> URL { MZClient.site.appending(path: "u/\(name)") }
     static func community(_ name: String) -> URL { name.isEmpty ? MZClient.site : MZClient.site.appending(path: "s/\(name)") }
     static func privacy(_ section: String) -> URL { URL(string: "/privacy#" + section, relativeTo: MZClient.site)!.absoluteURL }
-    static func scope(_ name: String) -> String { name.isEmpty ? "Home" : "/" + name }
+    static func scope(_ name: String) -> String { name.isEmpty ? t("Home") : "/" + name }
 }
 
 nonisolated struct FeedRow {
@@ -114,7 +114,7 @@ nonisolated struct FeedRow {
             end += size * 1.5 + 9
         }
         height = end + (place.isLast ? 7 : 0)
-        label = [row.comment.source.map { "On \($0.title)" }, row.label, row.body.plain.trimmingCharacters(in: .whitespacesAndNewlines),
+        label = [row.comment.source.map { t("On \($0.title)") }, row.label, row.body.plain.trimmingCharacters(in: .whitespacesAndNewlines),
                  row.reactions.isEmpty ? nil : row.reactionsLabel]
             .compactMap(\.self).joined(separator: ". ")
         let size = row.zoom.icon(12)
@@ -153,9 +153,9 @@ nonisolated struct ProfileHeader {
     init?(path: String, width: CGFloat, zoom: Zoom) {
         let base = path.split(separator: "?").first.map(String.init) ?? path, title: String
         switch base {
-        case "/saved": title = "Saved"
-        case "/activity": title = "Your posts"
-        case "/replies": title = "Replies"
+        case "/saved": title = t("Saved")
+        case "/activity": title = t("Your posts")
+        case "/replies": title = t("Replies")
         default: return nil
         }
         (profile, avatar, label, self.zoom) = (nil, nil, title, zoom)
@@ -165,13 +165,13 @@ nonisolated struct ProfileHeader {
         if base == "/replies" {
             let managing = path.hasSuffix("&manage=1"), current = managing ? "/replies?show=subscribed" : path
             if current == "/replies?show=subscribed" {
-                let (name, target) = managing ? ("Back to replies", current) : ("Manage subscriptions", current + "&manage=1"), w = Fonts.width(name, .regular, small)
+                let (name, target) = managing ? (t("Back to replies"), current) : (t("Manage subscriptions"), current + "&manage=1"), w = Fonts.width(name, .regular, small)
                 trailing = Tab(title: name, path: target, rect: CGRect(x: width - zoom.edge - 6 - w, y: 17 + line / 2 - 17, width: w + 12, height: 34),
                                line: CGRect(x: width - zoom.edge - w, y: 0, width: w, height: 0), middle: 17 + line / 2, current: false)
             }
             y += 12
             var x = zoom.edge
-            for (name, show) in [("Unread", "unread"), ("My comments", "comments"), ("Subscribed", "subscribed"), ("All replies", "all")] {
+            for (name, show) in [(t("Unread"), "unread"), (t("My comments"), "comments"), (t("Subscribed"), "subscribed"), (t("All replies"), "all")] {
                 let bold = Fonts.width(name, .semibold, small), w = max(bold, Fonts.width(name, .regular, small))
                 if x + w > width - 8 {
                     x = zoom.edge
@@ -258,7 +258,7 @@ nonisolated struct ProfileHeader {
             }
         }
         if profile.isOwn {
-            let title = "Edit profile", w = Fonts.width(title, .regular, size)
+            let title = t("Edit profile"), w = Fonts.width(title, .regular, size)
             cursor += 16
             if cursor + w > x + room {
                 cursor = x
@@ -291,7 +291,7 @@ nonisolated struct ProfileHeader {
         }
         if !profile.moderates.isEmpty {
             flow.y = y + 7
-            var spans = [Markdown.Span(text: "Moderates")]
+            var spans = [Markdown.Span(text: t("Moderates"))]
             for name in profile.moderates { spans += [Markdown.Span(text: " "), Markdown.Span(text: Site.scope(name), link: Site.community(name))] }
             flow.line(spans, x: x, width: room, tone: .muted, size: 14, leading: 21)
             y = flow.y
@@ -301,7 +301,7 @@ nonisolated struct ProfileHeader {
         let base = path.split(separator: "?").first.map(String.init) ?? path
         var tabsTop = bar + 1
         cursor = zoom.edge
-        for (title, target) in [("Show all", base), ("Stories", base + "?show=stories"), ("Comments", base + "?show=comments")] {
+        for (title, target) in [(t("Show all"), base), (t("Stories"), base + "?show=stories"), (t("Comments"), base + "?show=comments")] {
             let bold = Fonts.width(title, .semibold, size), w = max(bold, Fonts.width(title, .regular, size))
             if cursor + w > width - 8 {
                 cursor = zoom.edge
@@ -337,7 +337,7 @@ nonisolated struct SubscriptionRow {
 
     init(_ subscription: Subscription, width: CGFloat, zoom: Zoom) {
         (self.subscription, self.zoom) = (subscription, zoom)
-        let button = Fonts.width("Unsubscribe", .regular, zoom(14))
+        let button = Fonts.width(t("Unsubscribe"), .regular, zoom(14))
         var flow = Flow(zoom)
         flow.y = 14
         flow.line([Markdown.Span(text: subscription.title)], x: zoom.edge, width: width - 2 * zoom.edge - 16 - button, tone: subscription.target == nil ? .ink : .active,

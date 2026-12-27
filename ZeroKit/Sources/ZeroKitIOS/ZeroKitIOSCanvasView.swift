@@ -478,7 +478,7 @@ private final class CanvasAccessibilityElement: UIAccessibilityElement {
         self.region = region
         accessibilityIdentifier = region.id
         accessibilityLabel = region.label
-        accessibilityValue = region.value
+        accessibilityValue = region.value.map { Bundle.main.localizedString(forKey: $0, value: $0, table: nil) }
         accessibilityFrameInContainerSpace = frame
         let role: UIAccessibilityTraits = switch region.role {
         case .button, .tab, .toggle, .popUpButton: .button

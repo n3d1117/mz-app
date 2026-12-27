@@ -46,8 +46,8 @@ final class WriterScreen: CanvasPage {
         #if os(iOS)
         title.returnKeyType = .next
         #endif
-        title.placeholder = "Title"
-        title.name("Title")
+        title.placeholder = t("Title")
+        title.name(t("Title"))
         title.identify("writer.title")
         title.submitted = { [weak self] in
             guard let self else { return }
@@ -60,15 +60,15 @@ final class WriterScreen: CanvasPage {
         url.autocapitalizationType = .none
         url.autocorrectionType = .no
         #endif
-        url.placeholder = "URL, optional for text posts"
-        url.name("URL, optional for text posts")
+        url.placeholder = t("URL, optional for text posts")
+        url.name(t("URL, optional for text posts"))
         url.identify("writer.url")
         url.submitted = { [weak self] in _ = self?.text.focus() }
         text.isMono = true
         text.isScrollEnabled = true
         text.leading = 1.55
         text.placeholder = form.editing == nil ? Composer.hint : ""
-        text.name("Text")
+        text.name(t("Text"))
         text.identify("writer.text")
         fill()
     }
@@ -123,16 +123,16 @@ final class WriterScreen: CanvasPage {
             x += wide + 12
         }
         if mode == .write {
-            current("Write")
-            x = page.link("writer.preview", "Preview", x: x, middle: middle, size: size) + 12
+            current(t("Write"))
+            x = page.link("writer.preview", t("Preview"), x: x, middle: middle, size: size) + 12
             let count = form.count, mono = zoom.bar(11), wide = Fonts.width(count, .mono, mono)
-            let formatting = Fonts.width("Formatting", .regular, size), fits = x + formatting + 12 + wide <= width - 14
-            page.link("writer.formatting", "Formatting", x: fits ? width - 14 - wide - 12 - formatting : x, middle: middle, size: size)
+            let formatting = Fonts.width(t("Formatting"), .regular, size), fits = x + formatting + 12 + wide <= width - 14
+            page.link("writer.formatting", t("Formatting"), x: fits ? width - 14 - wide - 12 - formatting : x, middle: middle, size: size)
             page.piece(count, x: width - 14 - wide, middle: fits ? middle : page.flow.y + height + mono / 2, .mono, mono, form.quote.isOver ? .voted : .muted)
             if !fits { page.flow.y += mono * 1.5 }
         } else {
-            x = page.link("writer.write", "Write", x: x, middle: middle, size: size) + 12
-            current("Live preview")
+            x = page.link("writer.write", t("Write"), x: x, middle: middle, size: size) + 12
+            current(t("Live preview"))
         }
         page.flow.y += height + (mode == .write ? 5 : 8)
         return page
@@ -163,7 +163,7 @@ final class WriterScreen: CanvasPage {
         if let wait { page.flow.y += wait.room.height + 10 }
         let start = page.flow.y
         page.flow.y += 11
-        let line = zoom(21), size = zoom.bar(13), options = "Draft options ▾", wide = Fonts.width(options, .regular, size), small = zoom.bar(12)
+        let line = zoom(21), size = zoom.bar(13), options = t("Draft options ▾"), wide = Fonts.width(options, .regular, size), small = zoom.bar(12)
         let status = Fonts.fit(form.status, .regular, small, in: page.width - wide - 28)
         var x: CGFloat = 14
         if form.isSaved {
@@ -175,11 +175,11 @@ final class WriterScreen: CanvasPage {
         page.flow.y += line + 10
         var controls: [Control] = []
         if form.editing != nil {
-            controls.append(Control(id: "writer.post", title: "Save changes", price: quote.charge > 0 ? quote.charge : nil, isExtension: quote.charge > 0, isEnabled: quote.canPost && canPost))
+            controls.append(Control(id: "writer.post", title: t("Save changes"), price: quote.charge > 0 ? quote.charge : nil, isExtension: quote.charge > 0, isEnabled: quote.canPost && canPost))
         } else {
-            if quote.findsLink { controls.append(Control(id: "writer.find", title: "Find discussion", isEnabled: !isBusy)) }
-            if quote.showsPost { controls.append(Control(id: "writer.post", title: "Post", price: quote.charge, isEnabled: quote.canPost && canPost)) }
-            controls.append(Control(id: "writer.anonymous", title: "Post anonymously", price: 12, isSecondary: true, isEnabled: quote.canPostAnonymously && canPost))
+            if quote.findsLink { controls.append(Control(id: "writer.find", title: t("Find discussion"), isEnabled: !isBusy)) }
+            if quote.showsPost { controls.append(Control(id: "writer.post", title: t("Post"), price: quote.charge, isEnabled: quote.canPost && canPost)) }
+            controls.append(Control(id: "writer.anonymous", title: t("Post anonymously"), price: 12, isSecondary: true, isEnabled: quote.canPostAnonymously && canPost))
         }
         let tall = max(44, zoom(14) * 1.35 + 21), widths = controls.map { $0.width(zoom) }, spare = page.width - 2 - widths.reduce(0, +) - 10 * CGFloat(widths.count - 1)
         x = 14
@@ -360,9 +360,9 @@ final class WriterViewController: CanvasViewController {
         guard isStale, let draft else { return }
         Task { [weak self] in
             guard let self else { return }
-            Dialog.show(in: view.topmost, title: "The published story has changed since your draft.", paragraphs: [], actions: [
-                Dialog.Action(title: "Close"),
-                Dialog.Action(title: "Download draft") { [weak self] in self?.shareMarkdown(StoryForm.markdown(draft.title, draft.url, draft.text)) },
+            Dialog.show(in: view.topmost, title: t("The published story has changed since your draft."), paragraphs: [], actions: [
+                Dialog.Action(title: t("Close")),
+                Dialog.Action(title: t("Download draft")) { [weak self] in self?.shareMarkdown(StoryForm.markdown(draft.title, draft.url, draft.text)) },
             ])
         }
     }
@@ -426,7 +426,7 @@ final class WriterViewController: CanvasViewController {
         previewing?.cancel()
         guard screen.mode != .write else { return }
         // An oversized paste can still be recovered, but isn't laid out.
-        let markdown = form.quote.isOver ? "Shorten the story to continue previewing." : form.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let markdown = form.quote.isOver ? t("Shorten the story to continue previewing.") : form.text.trimmingCharacters(in: .whitespacesAndNewlines)
         let width = view.bounds.width - 28, zoom = screen.zoom
         previewing = Task { [weak self] in
             let preview = await Preview.make(markdown, story: true, x: 14, width: width, zoom: zoom)
@@ -512,13 +512,13 @@ final class WriterViewController: CanvasViewController {
         view.endEditing(true)
         func code(_ text: String) -> Markdown.Span { Markdown.Span(text: text, style: .code) }
         func plain(_ text: String) -> Markdown.Span { Markdown.Span(text: text) }
-        Dialog.show(in: view.topmost, title: "Formatting a story", paragraphs: [
+        Dialog.show(in: view.topmost, title: t("Formatting a story"), paragraphs: [
             Composer.inline,
-            [code("## Heading"), plain(" or "), code("### Subheading"), plain(" on a new line. Use "), code("---"), plain(" on its own for a divider.")],
-            [plain("Start list items with "), code("1."), plain(", "), code("-"), plain(", "), code("*"), plain(" or "), code("+"), plain(" and a space. Indent a sublist by one to three spaces.")],
-            [plain("Write "), code("[label](https://example.com)"), plain(" or paste a URL. Up to 128 links are clickable.")],
-            [plain("Start a line with "), code(">"), plain(" to quote or four spaces for code. Use three backticks on a line before and after a code block. Add a language such as "), code("go"), plain(", "), code("c"),
-             plain(" or "), code("python"), plain(" after the opening backticks for highlighting.")],
-        ], actions: [Dialog.Action(title: "Close")])
+            [code("## Heading"), plain(t(" or ")), code("### Subheading"), plain(t(" on a new line. Use ")), code("---"), plain(t(" on its own for a divider."))],
+            [plain(t("Start list items with ")), code("1."), plain(", "), code("-"), plain(", "), code("*"), plain(t(" or ")), code("+"), plain(t(" and a space. Indent a sublist by one to three spaces."))],
+            [plain(t("Write ")), code("[label](https://example.com)"), plain(t(" or paste a URL. Up to 128 links are clickable."))],
+            [plain(t("Start a line with ")), code(">"), plain(t(" to quote or four spaces for code. Use three backticks on a line before and after a code block. Add a language such as ")), code("go"), plain(", "), code("c"),
+             plain(t(" or ")), code("python"), plain(t(" after the opening backticks for highlighting."))],
+        ], actions: [Dialog.Action(title: t("Close"))])
     }
 }

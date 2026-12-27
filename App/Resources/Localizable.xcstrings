@@ -1,0 +1,7369 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " A random name will replace yours. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Un nome casuale sostituirà il tuo. "
+          }
+        }
+      }
+    },
+    " Consider upvoting the original (2 streetcred)." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Puoi votare a favore del post originale (2 streetcred)."
+          }
+        }
+      }
+    },
+    " No vote or charge." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Non hai votato né speso streetcred."
+          }
+        }
+      }
+    },
+    " Popular communities have at least one story in the past 7 days. Start a community only if you have a group of people ready to run it and keep the discussion going." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Le community popolari hanno almeno un post negli ultimi 7 giorni. Apri una community solo se hai già un gruppo di persone disposte a gestirla e ad animare la discussione."
+          }
+        }
+      }
+    },
+    " Telegram recovery stays linked. Disconnect it first if you don’t recognize it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Il recupero tramite Telegram resterà attivo. Se non riconosci il collegamento, scollega prima Telegram."
+          }
+        }
+      }
+    },
+    " You’ll lose author controls, reply alerts and future streetcred rewards for it. Past charges and rewards stay the same." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " Perderai i comandi riservati all’autore e non riceverai più avvisi di risposta né ricompense in streetcred per questo contenuto. Gli addebiti e le ricompense passati restano invariati."
+          }
+        }
+      }
+    },
+    " above a post’s comments." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " sopra i commenti di un post."
+          }
+        }
+      }
+    },
+    " after the opening backticks for highlighting." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " dopo gli accenti gravi di apertura per evidenziare la sintassi."
+          }
+        }
+      }
+    },
+    " and a space. Indent a sublist by one to three spaces." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " e uno spazio. Per un sottoelenco aggiungi da uno a tre spazi."
+          }
+        }
+      }
+    },
+    " and a space. Indent by one to three spaces for a sublist." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " e uno spazio. Aggiungi da uno a tre spazi per un sottoelenco."
+          }
+        }
+      }
+    },
+    " and lowers the score by 1 after 60 seconds. Undo before then for a full refund." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " e abbassa il punteggio di 1 dopo 60 secondi. Annullalo entro questo intervallo per ottenere un rimborso completo."
+          }
+        }
+      }
+    },
+    " and press " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " e premi "
+          }
+        }
+      }
+    },
+    " at any time." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " in qualsiasi momento."
+          }
+        }
+      }
+    },
+    " by " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " di "
+          }
+        }
+      }
+    },
+    " code block · " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " blocco di codice · "
+          }
+        }
+      }
+    },
+    " for a link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per un link"
+          }
+        }
+      }
+    },
+    " for bullets · " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per gli elenchi · "
+          }
+        }
+      }
+    },
+    " for length" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per la lunghezza"
+          }
+        }
+      }
+    },
+    " highlighting" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " sintassi colorata"
+          }
+        }
+      }
+    },
+    " is free to report and goes straight to the moderators. Other reports cost 1 streetcred and trigger an alert after 3 distinct reports." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " è gratuita da segnalare e arriva subito ai moderatori. Le altre segnalazioni costano 1 streetcred e fanno scattare un avviso dopo 3 segnalazioni distinte."
+          }
+        }
+      }
+    },
+    " literal star" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " asterisco letterale"
+          }
+        }
+      }
+    },
+    " menu and see recent stories below the Home list. Choose " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " e vedere i post recenti in fondo alla Home. Scegli "
+          }
+        }
+      }
+    },
+    " on a line before and after the code." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " su una riga prima e dopo il codice."
+          }
+        }
+      }
+    },
+    " on a new line. Use " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " su una nuova riga. Usa "
+          }
+        }
+      }
+    },
+    " on its own for a divider." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " su una riga a sé per un separatore."
+          }
+        }
+      }
+    },
+    " or " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " o "
+          }
+        }
+      }
+    },
+    " or paste a URL. Up to 128 links are clickable." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " o incolla un URL. Puoi inserire fino a 128 link cliccabili."
+          }
+        }
+      }
+    },
+    " or use " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " oppure usa "
+          }
+        }
+      }
+    },
+    " palette" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " (tavolozza)"
+          }
+        }
+      }
+    },
+    " quote · " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " citazione · "
+          }
+        }
+      }
+    },
+    " spent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " spesi"
+          }
+        }
+      }
+    },
+    " to quote or four spaces for code. For a code block, put " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per citare o con quattro spazi per il codice. Per un blocco di codice, inserisci "
+          }
+        }
+      }
+    },
+    " to quote or four spaces for code. Use three backticks on a line before and after a code block. Add a language such as " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per citare o con quattro spazi per il codice. Usa tre accenti gravi su una riga prima e dopo un blocco di codice. Aggiungi un linguaggio come "
+          }
+        }
+      }
+    },
+    " to read all your subscriptions together, newest first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per leggere i post di tutte le community che segui, a partire dai più recenti."
+          }
+        }
+      }
+    },
+    " to request removal of your personal data." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per chiedere la rimozione dei tuoi dati personali."
+          }
+        }
+      }
+    },
+    " to send messages, react and vote. After 8 hours you’ll return to read-only mode. There’s no automatic renewal." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " per inviare messaggi, reagire e votare. Dopo 8 ore tornerai in modalità di sola lettura. Non è previsto il rinnovo automatico."
+          }
+        }
+      }
+    },
+    " · Anonymous" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · In forma anonima"
+          }
+        }
+      }
+    },
+    " · Available " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · Disponibili "
+          }
+        }
+      }
+    },
+    " · You chose %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · Hai scelto %@"
+          }
+        }
+      }
+    },
+    " · `code` · [label](https://example.com) · > quote · * list · ``` code block" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " · `codice` · [testo](https://example.com) · > citazione · * elenco · ``` blocco di codice"
+          }
+        }
+      }
+    },
+    "%@ streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ streetcred"
+          }
+        }
+      }
+    },
+    "%@, %@ left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@ rimanenti"
+          }
+        }
+      }
+    },
+    "%@, chat pass ends at %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, il pass per la chat scade alle %@"
+          }
+        }
+      }
+    },
+    "%lld / %lld votes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld voti"
+          }
+        }
+      }
+    },
+    "%lld active" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld online"
+          }
+        }
+      }
+    },
+    "%lld after" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "saldo %lld"
+          }
+        }
+      }
+    },
+    "%lld comments" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comment"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comments"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commento"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld commenti"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld held" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld riservati"
+          }
+        }
+      }
+    },
+    "%lld min %lld sec" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min %lld s"
+          }
+        }
+      }
+    },
+    "%lld points" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld point"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld points"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld punto"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld punti"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld posts" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld posts"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld seconds" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld second"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld seconds"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld secondo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld secondi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stories" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld story"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stories"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld streetcred"
+          }
+        }
+      }
+    },
+    "%lld streetcred spent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld streetcred spesi"
+          }
+        }
+      }
+    },
+    "%lld unread replies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread replies"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risposta da leggere"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld risposte da leggere"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld votes within 7 days" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld voti entro 7 giorni"
+          }
+        }
+      }
+    },
+    "%lld+ stories" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld+ post"
+          }
+        }
+      }
+    },
+    "%lld/%lld votes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld voti"
+          }
+        }
+      }
+    },
+    "%lldd %lldh left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g e %lld h rimanenti"
+          }
+        }
+      }
+    },
+    "%lldd ago" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g fa"
+          }
+        }
+      }
+    },
+    "%lldd left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g rimanenti"
+          }
+        }
+      }
+    },
+    "%lldh %lldm left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h e %lld min rimanenti"
+          }
+        }
+      }
+    },
+    "%lldh ago" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h fa"
+          }
+        }
+      }
+    },
+    "%lldh left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h rimanenti"
+          }
+        }
+      }
+    },
+    "%lldm ago" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min fa"
+          }
+        }
+      }
+    },
+    "%lldm left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min rimanenti"
+          }
+        }
+      }
+    },
+    "* item" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "* voce"
+          }
+        }
+      }
+    },
+    "+ item" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ voce"
+          }
+        }
+      }
+    },
+    ", %lld held" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", %lld riservati"
+          }
+        }
+      }
+    },
+    ", creator" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", creatore"
+          }
+        }
+      }
+    },
+    ", even if the vote fails. You can’t take your vote back." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", anche se la votazione fallisce. Il voto è irrevocabile."
+          }
+        }
+      }
+    },
+    "- item" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "- voce"
+          }
+        }
+      }
+    },
+    ". After ten minutes of active reading, you can earn up to 5 streetcred." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Dopo dieci minuti di lettura attiva puoi guadagnare fino a 5 streetcred."
+          }
+        }
+      }
+    },
+    ". It counts toward your balance limits." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Vengono conteggiati ai fini dei limiti sul saldo."
+          }
+        }
+      }
+    },
+    ". Keep this page open." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Tieni aperta questa pagina."
+          }
+        }
+      }
+    },
+    ". Save it in your password manager. We can’t show it again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". Salvala nel tuo gestore di password. Non potremo più mostrartela."
+          }
+        }
+      }
+    },
+    ". The proposer casts the first vote and needs %lld backers. Each person sets aside 8 streetcred." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : ". The proposer casts the first vote and needs %lld backer. Each person sets aside 8 streetcred."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : ". The proposer casts the first vote and needs %lld backers. Each person sets aside 8 streetcred."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : ". Il primo voto è di chi propone, che ha bisogno di %lld sostenitore. Ognuno mette da parte 8 streetcred."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : ". Il primo voto è di chi propone, che ha bisogno di %lld sostenitori. Ognuno mette da parte 8 streetcred."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    ". This can’t be undone." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ". L’operazione è irreversibile."
+          }
+        }
+      }
+    },
+    "/%@ by %@, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/%@ di %@, %@"
+          }
+        }
+      }
+    },
+    "1 streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 streetcred"
+          }
+        }
+      }
+    },
+    "16 by 16 drawing" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disegno di 16 × 16 pixel"
+          }
+        }
+      }
+    },
+    "@%@ in Telegram" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@ su Telegram"
+          }
+        }
+      }
+    },
+    "@%@ silenced" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@: utente silenziato"
+          }
+        }
+      }
+    },
+    "@%@ was banned from Home chat for 1 hour." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "@%@ non potrà partecipare alla chat di Home per un’ora."
+          }
+        }
+      }
+    },
+    "A little about you" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Racconta qualcosa di te"
+          }
+        }
+      }
+    },
+    "A moderator disabled avatar editing." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un moderatore ha bloccato la modifica dell’avatar."
+          }
+        }
+      }
+    },
+    "About " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni su "
+          }
+        }
+      }
+    },
+    "Access key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave di accesso"
+          }
+        }
+      }
+    },
+    "Access key replaced" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave di accesso sostituita"
+          }
+        }
+      }
+    },
+    "Account" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account"
+          }
+        }
+      }
+    },
+    "Activity" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attività"
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensioni reali"
+          }
+        }
+      }
+    },
+    "Add a URL or write some text." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi un URL o scrivi un testo."
+          }
+        }
+      }
+    },
+    "Add a title to publish a new story." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi un titolo per pubblicare un nuovo post."
+          }
+        }
+      }
+    },
+    "Add a title." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi un titolo."
+          }
+        }
+      }
+    },
+    "After" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saldo"
+          }
+        }
+      }
+    },
+    "All replies" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte le risposte"
+          }
+        }
+      }
+    },
+    "All subscriptions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte le iscrizioni"
+          }
+        }
+      }
+    },
+    "Allow photo access in Settings to save images." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per salvare le immagini consenti l’accesso alle foto in Impostazioni."
+          }
+        }
+      }
+    },
+    "Another %lld streetcred is held for " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altri %lld streetcred sono riservati alle "
+          }
+        }
+      }
+    },
+    "Another draft is saved. Autosave off." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È già presente un’altra bozza. Salvataggio automatico disattivato."
+          }
+        }
+      }
+    },
+    "Appeal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricorso"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspetto"
+          }
+        }
+      }
+    },
+    "Are you sure?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confermi?"
+          }
+        }
+      }
+    },
+    "Attach an image" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allega un’immagine"
+          }
+        }
+      }
+    },
+    "Attach one image at a time." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allega un’immagine alla volta."
+          }
+        }
+      }
+    },
+    "Autosave off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio automatico disattivato"
+          }
+        }
+      }
+    },
+    "Autosave on this device" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio automatico su questo dispositivo"
+          }
+        }
+      }
+    },
+    "Available %lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld streetcred disponibili"
+          }
+        }
+      }
+    },
+    "Avatar preview" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima avatar"
+          }
+        }
+      }
+    },
+    "Avatar saved" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avatar salvato"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
+          }
+        }
+      }
+    },
+    "Back to replies" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna alle risposte"
+          }
+        }
+      }
+    },
+    "Back to thread" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna alla discussione"
+          }
+        }
+      }
+    },
+    "Backers can withdraw for a refund. If the creator cancels or time runs out, everyone gets a refund. When the community opens, payments are final and all founders can moderate and vote on roles in that community." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi sostiene la proposta può ritirare il voto e ottenere il rimborso. Se il creatore annulla la proposta o scade il tempo, tutti ricevono un rimborso. All’apertura della community i pagamenti diventano definitivi e tutti i fondatori possono moderare e votare sulle cariche della community."
+          }
+        }
+      }
+    },
+    "Ban @%@ from Home chat for 1 hour?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sospendere @%@ dalla chat di Home per un’ora?"
+          }
+        }
+      }
+    },
+    "Ban @%@ from chat for 1 hour?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sospendere @%@ dalla chat per un’ora?"
+          }
+        }
+      }
+    },
+    "Bio" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bio"
+          }
+        }
+      }
+    },
+    "Black" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nero"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blu"
+          }
+        }
+      }
+    },
+    "Bookmark removed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimosso dai salvati"
+          }
+        }
+      }
+    },
+    "Both fields are public and optional. Clear either field and save to remove it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrambi i campi sono pubblici e facoltativi. Per rimuoverne uno, svuotalo e salva."
+          }
+        }
+      }
+    },
+    "Bright blue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blu acceso"
+          }
+        }
+      }
+    },
+    "Bright cyan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciano acceso"
+          }
+        }
+      }
+    },
+    "Bright green" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde acceso"
+          }
+        }
+      }
+    },
+    "Bright magenta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magenta acceso"
+          }
+        }
+      }
+    },
+    "Bright red" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosso acceso"
+          }
+        }
+      }
+    },
+    "Bright white" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bianco brillante"
+          }
+        }
+      }
+    },
+    "Bright yellow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giallo acceso"
+          }
+        }
+      }
+    },
+    "Bring All to Front" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta tutto in primo piano"
+          }
+        }
+      }
+    },
+    "Brown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marrone"
+          }
+        }
+      }
+    },
+    "Browse all communities" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esplora tutte le community"
+          }
+        }
+      }
+    },
+    "Browse all communities →" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esplora tutte le community →"
+          }
+        }
+      }
+    },
+    "Bullets start with " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gli elenchi puntati iniziano con "
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Cancel crop" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla ritaglio"
+          }
+        }
+      }
+    },
+    "Cancel reply" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla risposta"
+          }
+        }
+      }
+    },
+    "Cancel search" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla ricerca"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variazione"
+          }
+        }
+      }
+    },
+    "Charcoal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antracite"
+          }
+        }
+      }
+    },
+    "Chat unavailable. Reload to reconnect." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat non disponibile. Ricarica per riconnetterti."
+          }
+        }
+      }
+    },
+    "Choose a file smaller than 12 MB." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un file di dimensioni inferiori a 12 MB."
+          }
+        }
+      }
+    },
+    "Choose a reason…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un motivo…"
+          }
+        }
+      }
+    },
+    "Choose a smaller photo, up to 25 megapixels." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli una foto più piccola, fino a 25 megapixel."
+          }
+        }
+      }
+    },
+    "Choose a valid PNG or JPEG." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un file PNG o JPEG valido."
+          }
+        }
+      }
+    },
+    "Choose an image up to 20 MB." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un’immagine fino a 20 MB."
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi"
+          }
+        }
+      }
+    },
+    "Close image" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi immagine"
+          }
+        }
+      }
+    },
+    "Close profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi profilo"
+          }
+        }
+      }
+    },
+    "Collapse" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprimi"
+          }
+        }
+      }
+    },
+    "Comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commento"
+          }
+        }
+      }
+    },
+    "Comment anonymously" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commenta in forma anonima"
+          }
+        }
+      }
+    },
+    "Comment deleted" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commento eliminato"
+          }
+        }
+      }
+    },
+    "Comment draft" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozza del commento"
+          }
+        }
+      }
+    },
+    "Comment reactions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reazioni al commento"
+          }
+        }
+      }
+    },
+    "Comments" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commenti"
+          }
+        }
+      }
+    },
+    "Communities" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community"
+          }
+        }
+      }
+    },
+    "Community stories never enter the Home ranking." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I post delle community non entrano mai nella classifica della Home."
+          }
+        }
+      }
+    },
+    "Confirm Telegram link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conferma collegamento a Telegram"
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione…"
+          }
+        }
+      }
+    },
+    "Connection interrupted. Check your profile before retrying." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta. Controlla il profilo prima di riprovare."
+          }
+        }
+      }
+    },
+    "Connection interrupted. Please try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta. Riprova."
+          }
+        }
+      }
+    },
+    "Connection interrupted. Reconnecting…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta. Riconnessione…"
+          }
+        }
+      }
+    },
+    "Connection interrupted. Reload to check before trying again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta. Ricarica per controllare prima di riprovare."
+          }
+        }
+      }
+    },
+    "Connection interrupted. Reload to check your vote." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta. Ricarica la pagina per verificare il voto."
+          }
+        }
+      }
+    },
+    "Contact the operator privately" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contatta il gestore in privato"
+          }
+        }
+      }
+    },
+    "Continue to replace your current key and sign out other sessions. Confirm within 15 minutes." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prosegui per sostituire la chiave attuale e chiudere le altre sessioni. Conferma entro 15 minuti."
+          }
+        }
+      }
+    },
+    "Contrast" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrasto"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia"
+          }
+        }
+      }
+    },
+    "Copy Image" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia immagine"
+          }
+        }
+      }
+    },
+    "Copy Link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia link"
+          }
+        }
+      }
+    },
+    "Copy Text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia testo"
+          }
+        }
+      }
+    },
+    "Copy command" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia comando"
+          }
+        }
+      }
+    },
+    "Copy key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia chiave"
+          }
+        }
+      }
+    },
+    "Could not confirm publication. Check New before trying again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile confermare la pubblicazione. Controlla in Recenti prima di riprovare."
+          }
+        }
+      }
+    },
+    "Could not confirm publication. Check the discussion before trying again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblicazione non confermata. Controlla la discussione prima di riprovare."
+          }
+        }
+      }
+    },
+    "Could not confirm the save. Check the comment before trying again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile confermare il salvataggio. Controlla il commento prima di riprovare."
+          }
+        }
+      }
+    },
+    "Could not confirm the save. Check the story before trying again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile confermare il salvataggio. Controlla il post prima di riprovare."
+          }
+        }
+      }
+    },
+    "Could not load communities. Retry" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare le community. Riprova"
+          }
+        }
+      }
+    },
+    "Could not load the comments. Tap to try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare i commenti. Tocca per riprovare."
+          }
+        }
+      }
+    },
+    "Could not load. Retry" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento non riuscito. Riprova"
+          }
+        }
+      }
+    },
+    "Could not open the discussion. Check New." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire la discussione. Controlla in Recenti."
+          }
+        }
+      }
+    },
+    "Could not read that photo. Try a different PNG or JPEG." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere la foto. Prova con un altro file PNG o JPEG."
+          }
+        }
+      }
+    },
+    "Could not read this image. Try a JPEG, PNG or WebP file." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non riesco a leggere l’immagine. Prova un file JPEG, PNG o WebP."
+          }
+        }
+      }
+    },
+    "Could not save the image. Try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile salvare l’immagine. Riprova."
+          }
+        }
+      }
+    },
+    "Could not save your avatar. Try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile salvare l’avatar. Riprova."
+          }
+        }
+      }
+    },
+    "Couldn't refresh" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento non riuscito"
+          }
+        }
+      }
+    },
+    "Current access key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave di accesso attuale"
+          }
+        }
+      }
+    },
+    "Cut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taglia"
+          }
+        }
+      }
+    },
+    "Cyan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciano"
+          }
+        }
+      }
+    },
+    "Daily limit reached. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite giornaliero raggiunto. "
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scuro"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        }
+      }
+    },
+    "Delete account…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina account…"
+          }
+        }
+      }
+    },
+    "Delete comment?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi eliminare il commento?"
+          }
+        }
+      }
+    },
+    "Delete story?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi eliminare il post?"
+          }
+        }
+      }
+    },
+    "Disable autosave" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva salvataggio automatico"
+          }
+        }
+      }
+    },
+    "Discard" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarta"
+          }
+        }
+      }
+    },
+    "Discard changes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarta modifiche"
+          }
+        }
+      }
+    },
+    "Discard draft" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarta bozza"
+          }
+        }
+      }
+    },
+    "Discard these changes and restore the original story?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi annullare le modifiche e ripristinare il post originale?"
+          }
+        }
+      }
+    },
+    "Discard this draft and clear the form?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi scartare la bozza e svuotare il modulo?"
+          }
+        }
+      }
+    },
+    "Disconnect Telegram" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scollega Telegram"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione interrotta"
+          }
+        }
+      }
+    },
+    "Dither" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retinatura"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        }
+      }
+    },
+    "Download Markdown" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica Markdown"
+          }
+        }
+      }
+    },
+    "Download draft" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica bozza"
+          }
+        }
+      }
+    },
+    "Download my data" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica i miei dati"
+          }
+        }
+      }
+    },
+    "Download your data" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica i tuoi dati"
+          }
+        }
+      }
+    },
+    "Downvote for %lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voto negativo per %lld streetcred"
+          }
+        }
+      }
+    },
+    "Downvote spam, misleading claims or off-topic contributions. If you simply disagree, consider replying instead." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa il voto negativo per spam, affermazioni fuorvianti o contributi fuori tema. Se non sei d’accordo, valuta invece di rispondere."
+          }
+        }
+      }
+    },
+    "Downvote · %lld" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voto negativo · %lld"
+          }
+        }
+      }
+    },
+    "Draft in " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozza in "
+          }
+        }
+      }
+    },
+    "Draft of this story" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozza di questo post"
+          }
+        }
+      }
+    },
+    "Draft options ▾" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opzioni bozza ▾"
+          }
+        }
+      }
+    },
+    "Drag to frame your photo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina per inquadrare la foto"
+          }
+        }
+      }
+    },
+    "Each community is completely separate from " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni community è del tutto indipendente dalla "
+          }
+        }
+      }
+    },
+    "Earlier message by %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio precedente di %@"
+          }
+        }
+      }
+    },
+    "Earlier message by @%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio precedente di @%@"
+          }
+        }
+      }
+    },
+    "Earned %lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai guadagnato %lld streetcred"
+          }
+        }
+      }
+    },
+    "Earned today " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guadagnati oggi "
+          }
+        }
+      }
+    },
+    "Earned today %lld of %lld streetcred. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guadagnati oggi %lld streetcred su %lld. "
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica"
+          }
+        }
+      }
+    },
+    "Edit avatar" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica avatar"
+          }
+        }
+      }
+    },
+    "Edit comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica commento"
+          }
+        }
+      }
+    },
+    "Edit pixels" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica pixel"
+          }
+        }
+      }
+    },
+    "Edit profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica profilo"
+          }
+        }
+      }
+    },
+    "Edit story" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica post"
+          }
+        }
+      }
+    },
+    "Editing in" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica in"
+          }
+        }
+      }
+    },
+    "Edits are saved separately for this story. You can reopen the editor for 24 hours after posting. Logging out removes drafts on this device." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modifiche vengono salvate separatamente per questo post. Puoi riaprire l’editor entro 24 ore dalla pubblicazione. Uscendo dall’account elimini le bozze su questo dispositivo."
+          }
+        }
+      }
+    },
+    "Edits here and in the comment box are independent." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modifiche fatte qui non si riflettono nella bozza del commento e viceversa."
+          }
+        }
+      }
+    },
+    "Eight digits. The code expires in five minutes." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otto cifre. Il codice scade dopo cinque minuti."
+          }
+        }
+      }
+    },
+    "Enable autosave" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva salvataggio automatico"
+          }
+        }
+      }
+    },
+    "End every session, including this one. Your access key will still work." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi tutte le sessioni, compresa questa. La tua chiave di accesso resterà valida."
+          }
+        }
+      }
+    },
+    "Enlarge image from @%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrandisci l’immagine di @%@"
+          }
+        }
+      }
+    },
+    "Enter Full Screen" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva modalità a tutto schermo"
+          }
+        }
+      }
+    },
+    "Enter a URL that starts with https://" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un URL che inizi con https://"
+          }
+        }
+      }
+    },
+    "Enter a domain such as example.com." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un dominio come example.com."
+          }
+        }
+      }
+    },
+    "Enter a username." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un nome utente."
+          }
+        }
+      }
+    },
+    "Enter a word from a story title, or try" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi una parola del titolo oppure prova"
+          }
+        }
+      }
+    },
+    "Everyone who votes pays " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi vota paga "
+          }
+        }
+      }
+    },
+    "Everyone will see “Message removed” in place of the message, its author and its reactions. You can’t undo this." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti vedranno “Messaggio rimosso” al posto del messaggio, dell’autore e delle reazioni. L’azione è irreversibile."
+          }
+        }
+      }
+    },
+    "Expand" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espandi"
+          }
+        }
+      }
+    },
+    "FROM HOME" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DALLA HOME"
+          }
+        }
+      }
+    },
+    "File" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File"
+          }
+        }
+      }
+    },
+    "Fill" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riempi"
+          }
+        }
+      }
+    },
+    "Find an existing discussion for free." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi cercare una discussione già aperta senza spendere streetcred."
+          }
+        }
+      }
+    },
+    "Find discussion" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca discussione"
+          }
+        }
+      }
+    },
+    "Flood fill" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secchiello"
+          }
+        }
+      }
+    },
+    "Flooding or repeated posts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invii ripetuti o in massa"
+          }
+        }
+      }
+    },
+    "Following" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguiti"
+          }
+        }
+      }
+    },
+    "For highlighting, start with " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per evidenziare la sintassi, inizia con "
+          }
+        }
+      }
+    },
+    "For members present at the start" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo per chi era presente all’inizio"
+          }
+        }
+      }
+    },
+    "Formatting" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formattazione"
+          }
+        }
+      }
+    },
+    "Formatting a story" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formattare un post"
+          }
+        }
+      }
+    },
+    "Formatting help" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guida alla formattazione"
+          }
+        }
+      }
+    },
+    "Founders" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fondatori"
+          }
+        }
+      }
+    },
+    "Founders. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fondatori. "
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gratis"
+          }
+        }
+      }
+    },
+    "From Home, %@, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalla Home, %@, %@"
+          }
+        }
+      }
+    },
+    "From your communities" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalle tue community"
+          }
+        }
+      }
+    },
+    "Fun" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Divertente"
+          }
+        }
+      }
+    },
+    "Generate" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genera"
+          }
+        }
+      }
+    },
+    "Generate " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genera "
+          }
+        }
+      }
+    },
+    "Get a new key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottieni una nuova chiave"
+          }
+        }
+      }
+    },
+    "Get a private JSON file with your profile, settings, published posts and comments, subscriptions, bookmarks, unread reply IDs and recent streetcred history. Timestamps are Unix seconds." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottieni un file JSON privato con profilo, impostazioni, post e commenti pubblicati, iscrizioni, segnalibri, ID delle risposte da leggere e movimenti recenti degli streetcred. Le date sono espresse in secondi Unix."
+          }
+        }
+      }
+    },
+    "Go to Parent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai al commento precedente"
+          }
+        }
+      }
+    },
+    "Go to comment draft" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla bozza del commento"
+          }
+        }
+      }
+    },
+    "Go to line" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla riga"
+          }
+        }
+      }
+    },
+    "Go to line ↑" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla riga ↑"
+          }
+        }
+      }
+    },
+    "Go to parent comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai al commento precedente"
+          }
+        }
+      }
+    },
+    "Go to the message by %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai al messaggio di %@"
+          }
+        }
+      }
+    },
+    "Gray" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grigio"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde"
+          }
+        }
+      }
+    },
+    "Harassment or personal attacks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Molestie o attacchi personali"
+          }
+        }
+      }
+    },
+    "Hate speech" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incitamento all’odio"
+          }
+        }
+      }
+    },
+    "Hide " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi "
+          }
+        }
+      }
+    },
+    "Hide Others" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi altre"
+          }
+        }
+      }
+    },
+    "Hide editor" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi editor"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cronologia"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        }
+      }
+    },
+    "Home chat" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat di Home"
+          }
+        }
+      }
+    },
+    "Home chat, active" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat di Home, attiva"
+          }
+        }
+      }
+    },
+    "Home news" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizie dalla Home"
+          }
+        }
+      }
+    },
+    "How streetcred works" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come funzionano gli streetcred"
+          }
+        }
+      }
+    },
+    "If you lose your key, send /recover in your linked private chat. Disconnecting removes that option." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se perdi la chiave, invia /recover nella chat privata collegata. Scollegando Telegram perderai questa possibilità."
+          }
+        }
+      }
+    },
+    "If you propose or back a community, you’ll automatically subscribe when it opens unless you already follow 32 communities. You can unsubscribe at any time." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se proponi o sostieni una community, inizierai a seguirla all’apertura, a meno che tu non ne segua già 32. Puoi smettere di seguirla quando vuoi."
+          }
+        }
+      }
+    },
+    "Image attached" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagine allegata"
+          }
+        }
+      }
+    },
+    "Image from @%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagine di @%@"
+          }
+        }
+      }
+    },
+    "Image saved" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immagine salvata"
+          }
+        }
+      }
+    },
+    "Impersonation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Furto d’identità"
+          }
+        }
+      }
+    },
+    "Import a photo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa una foto"
+          }
+        }
+      }
+    },
+    "Insightful" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interessante"
+          }
+        }
+      }
+    },
+    "I’ve read the original and want to start a separate discussion." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ho letto il post originale e voglio aprire una discussione a parte."
+          }
+        }
+      }
+    },
+    "I’ve saved my access key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ho salvato la chiave di accesso"
+          }
+        }
+      }
+    },
+    "Join Home chat for 8 hours?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi partecipare alla chat di Home per 8 ore?"
+          }
+        }
+      }
+    },
+    "Join for" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa per"
+          }
+        }
+      }
+    },
+    "Join for %lld" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa per %lld"
+          }
+        }
+      }
+    },
+    "Join for %lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa per %lld streetcred"
+          }
+        }
+      }
+    },
+    "Join for 8 hours to write, react and vote." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partecipa per 8 ore per scrivere, reagire e votare."
+          }
+        }
+      }
+    },
+    "Joined " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscrizione "
+          }
+        }
+      }
+    },
+    "Joined %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscrizione: %@"
+          }
+        }
+      }
+    },
+    "Keep editing" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua a scrivere"
+          }
+        }
+      }
+    },
+    "Keep reading" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua a leggere"
+          }
+        }
+      }
+    },
+    "Keep reading to earn it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua a leggere per guadagnarlo."
+          }
+        }
+      }
+    },
+    "Last 1,000" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimi 1.000"
+          }
+        }
+      }
+    },
+    "Last 1,000 messages" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimi 1.000 messaggi"
+          }
+        }
+      }
+    },
+    "Lavender" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavanda"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luminosità"
+          }
+        }
+      }
+    },
+    "Link Telegram" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega Telegram"
+          }
+        }
+      }
+    },
+    "Live preview" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima in tempo reale"
+          }
+        }
+      }
+    },
+    "Load more" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica altro"
+          }
+        }
+      }
+    },
+    "Loading profile…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento profilo…"
+          }
+        }
+      }
+    },
+    "Log in" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi"
+          }
+        }
+      }
+    },
+    "Log in to comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per commentare"
+          }
+        }
+      }
+    },
+    "Log in to downvote" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per votare contro"
+          }
+        }
+      }
+    },
+    "Log in to propose or back a community" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per proporre o sostenere una community"
+          }
+        }
+      }
+    },
+    "Log in to save" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per salvare"
+          }
+        }
+      }
+    },
+    "Log in to subscribe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per seguire"
+          }
+        }
+      }
+    },
+    "Log in to upvote" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accedi per votare a favore"
+          }
+        }
+      }
+    },
+    "Log out" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci"
+          }
+        }
+      }
+    },
+    "Log out everywhere" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci da tutti i dispositivi"
+          }
+        }
+      }
+    },
+    "Log out?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi uscire?"
+          }
+        }
+      }
+    },
+    "Long message · 3 streetcred. Up to %lld characters and 3 nonempty lines are included." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio lungo · 3 streetcred. Sono inclusi fino a %lld caratteri e 3 righe non vuote."
+          }
+        }
+      }
+    },
+    "Long messages cost 3 extra streetcred and each ban vote costs 1. Anyone in the room can save a copy of the chat." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I messaggi lunghi costano 3 streetcred in più e ogni voto di sospensione costa 1. Chiunque nella chat può salvarne una copia."
+          }
+        }
+      }
+    },
+    "Look Up “%@”" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca “%@”"
+          }
+        }
+      }
+    },
+    "Love" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adoro"
+          }
+        }
+      }
+    },
+    "Macchina Zero, Home" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macchina Zero, Home"
+          }
+        }
+      }
+    },
+    "Magenta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magenta"
+          }
+        }
+      }
+    },
+    "Main feed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina principale"
+          }
+        }
+      }
+    },
+    "Malicious links or files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link o file dannosi"
+          }
+        }
+      }
+    },
+    "Manage subscriptions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci iscrizioni"
+          }
+        }
+      }
+    },
+    "Mark notices as read" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segna gli avvisi come letti"
+          }
+        }
+      }
+    },
+    "Mention sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono delle menzioni"
+          }
+        }
+      }
+    },
+    "Message #home…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi in #home…"
+          }
+        }
+      }
+    },
+    "Message Home" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi nella chat di Home"
+          }
+        }
+      }
+    },
+    "Message removed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio rimosso"
+          }
+        }
+      }
+    },
+    "Messages up to %lld characters and 3 nonempty lines are included." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono inclusi messaggi fino a %lld caratteri e 3 righe non vuote."
+          }
+        }
+      }
+    },
+    "Minimize" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrai"
+          }
+        }
+      }
+    },
+    "Mining streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accredito di streetcred in corso"
+          }
+        }
+      }
+    },
+    "Mining…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accredito in corso…"
+          }
+        }
+      }
+    },
+    "Mint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menta"
+          }
+        }
+      }
+    },
+    "Mirror" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specchio"
+          }
+        }
+      }
+    },
+    "Mirror strokes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disegno a specchio"
+          }
+        }
+      }
+    },
+    "Moderates" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modera"
+          }
+        }
+      }
+    },
+    "Moderates " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modera "
+          }
+        }
+      }
+    },
+    "Moderation" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderazione"
+          }
+        }
+      }
+    },
+    "More →" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro →"
+          }
+        }
+      }
+    },
+    "Move Down" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta giù"
+          }
+        }
+      }
+    },
+    "Move Left" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta a sinistra"
+          }
+        }
+      }
+    },
+    "Move Right" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta a destra"
+          }
+        }
+      }
+    },
+    "Move Up" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta su"
+          }
+        }
+      }
+    },
+    "My comments" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei commenti"
+          }
+        }
+      }
+    },
+    "My moderation notices" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I miei avvisi di moderazione"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recenti"
+          }
+        }
+      }
+    },
+    "New Story" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo post"
+          }
+        }
+      }
+    },
+    "New messages" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovi messaggi"
+          }
+        }
+      }
+    },
+    "New top-level comments on posts you subscribe to will appear here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui troverai i nuovi commenti diretti ai post a cui ti iscrivi."
+          }
+        }
+      }
+    },
+    "Newest" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più recenti"
+          }
+        }
+      }
+    },
+    "News & discussion from Italy" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizie e discussioni dall’Italia"
+          }
+        }
+      }
+    },
+    "No bookmarks yet. Use the bookmark beside a story or comment to save it here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora salvato nulla. Usa il segnalibro accanto a un post o a un commento per ritrovarlo qui."
+          }
+        }
+      }
+    },
+    "No code? Send this entire command in your private chat with @%@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ricevuto il codice? Invia il comando completo nella chat privata con @%@."
+          }
+        }
+      }
+    },
+    "No comments yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun commento."
+          }
+        }
+      }
+    },
+    "No community has posted a story in the past 7 days." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna community ha pubblicato post negli ultimi 7 giorni."
+          }
+        }
+      }
+    },
+    "No confirmation received. Checking your chat pass…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna conferma. Verifica del pass in corso…"
+          }
+        }
+      }
+    },
+    "No confirmation received. Retry this same image here to avoid sending it twice." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna conferma. Riprova qui con la stessa immagine per evitare un doppio invio."
+          }
+        }
+      }
+    },
+    "No confirmation received. Retry this unchanged draft here within an hour to avoid a second charge." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna conferma. Riprova qui entro un’ora senza cambiare la bozza per evitare un secondo addebito."
+          }
+        }
+      }
+    },
+    "No current founders" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun fondatore attuale"
+          }
+        }
+      }
+    },
+    "No messages yet" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun messaggio"
+          }
+        }
+      }
+    },
+    "No moderation notices." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun avviso di moderazione."
+          }
+        }
+      }
+    },
+    "No stories yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun post."
+          }
+        }
+      }
+    },
+    "No transactions recorded yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun movimento."
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ora"
+          }
+        }
+      }
+    },
+    "Not saved. Download a copy." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio non riuscito. Scarica una copia."
+          }
+        }
+      }
+    },
+    "Nothing here yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui non c’è ancora nulla."
+          }
+        }
+      }
+    },
+    "Off-topic disruption" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interventi fuori tema che disturbano la discussione"
+          }
+        }
+      }
+    },
+    "On %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %@"
+          }
+        }
+      }
+    },
+    "Only Save publishes your changes. You can edit for 24 hours after posting." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modifiche vengono pubblicate solo quando premi Salva. Puoi modificare il commento entro 24 ore dalla pubblicazione."
+          }
+        }
+      }
+    },
+    "Only you can see your last 1,000 transactions. A hold reduces your available balance immediately. Opening the community spends that hold without charging you again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo tu puoi vedere gli ultimi 1.000 movimenti. Una somma riservata riduce subito il saldo disponibile. Quando la community apre, quella somma viene spesa senza un secondo addebito."
+          }
+        }
+      }
+    },
+    "Only you see this list. Silencing hides messages and mention alerts on all your devices." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo tu vedi questa lista. Silenziare una persona nasconde i suoi messaggi e gli avvisi di menzione su tutti i tuoi dispositivi."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri"
+          }
+        }
+      }
+    },
+    "Open " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri "
+          }
+        }
+      }
+    },
+    "Open Community" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri community"
+          }
+        }
+      }
+    },
+    "Open Discussion" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri discussione"
+          }
+        }
+      }
+    },
+    "Open Link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri link"
+          }
+        }
+      }
+    },
+    "Open Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri profilo"
+          }
+        }
+      }
+    },
+    "Open Proposal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri proposta"
+          }
+        }
+      }
+    },
+    "Opened " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperta il "
+          }
+        }
+      }
+    },
+    "Opening a community takes " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per aprire una community servono "
+          }
+        }
+      }
+    },
+    "Optional. Anyone with access to the linked private chat could replace your key. We keep a keyed hash of the chat ID. We never need a phone number or Telegram username." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facoltativo. Chiunque abbia accesso alla chat privata collegata potrebbe sostituire la tua chiave. Conserviamo un hash con chiave dell’ID della chat. Non ci servono né il numero di telefono né il nome utente Telegram."
+          }
+        }
+      }
+    },
+    "Orange" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arancione"
+          }
+        }
+      }
+    },
+    "Other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro"
+          }
+        }
+      }
+    },
+    "PNG or JPG · 12 MB max. Photos stay on this device." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PNG o JPG · Max 12 MB. Le foto restano sul dispositivo."
+          }
+        }
+      }
+    },
+    "PRIVATE" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRIVATO"
+          }
+        }
+      }
+    },
+    "Paint" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colora"
+          }
+        }
+      }
+    },
+    "Pass expired. Your draft is still here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass scaduto. La bozza è ancora qui."
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incolla"
+          }
+        }
+      }
+    },
+    "Pay " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paga "
+          }
+        }
+      }
+    },
+    "Pen" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matita"
+          }
+        }
+      }
+    },
+    "Pencil" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matita"
+          }
+        }
+      }
+    },
+    "Pick" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preleva"
+          }
+        }
+      }
+    },
+    "Pick This Color" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preleva questo colore"
+          }
+        }
+      }
+    },
+    "Pick color" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preleva colore"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosa"
+          }
+        }
+      }
+    },
+    "Pinned" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In evidenza"
+          }
+        }
+      }
+    },
+    "Please try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova."
+          }
+        }
+      }
+    },
+    "Please use AI only for minor grammar corrections." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’IA solo per piccole correzioni grammaticali."
+          }
+        }
+      }
+    },
+    "Popular communities" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Community popolari"
+          }
+        }
+      }
+    },
+    "Post" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica"
+          }
+        }
+      }
+    },
+    "Post anonymously" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica in forma anonima"
+          }
+        }
+      }
+    },
+    "Post anonymously?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi pubblicare in forma anonima?"
+          }
+        }
+      }
+    },
+    "Preparing…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparazione…"
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima"
+          }
+        }
+      }
+    },
+    "Preview: " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima: "
+          }
+        }
+      }
+    },
+    "Price increases by %lld at %@ characters." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il costo aumenta di %lld streetcred a partire da %@ caratteri."
+          }
+        }
+      }
+    },
+    "Privacy report sent for review." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnalazione sulla privacy inviata ai moderatori."
+          }
+        }
+      }
+    },
+    "Profile editing has been disabled by a moderator." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un moderatore ha bloccato la modifica del profilo."
+          }
+        }
+      }
+    },
+    "Profile saved" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo salvato"
+          }
+        }
+      }
+    },
+    "Profile unavailable" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo non disponibile"
+          }
+        }
+      }
+    },
+    "Proposals" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proposte"
+          }
+        }
+      }
+    },
+    "Propose Ban…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponi sospensione…"
+          }
+        }
+      }
+    },
+    "Public profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo pubblico"
+          }
+        }
+      }
+    },
+    "Publish anonymously" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica in forma anonima"
+          }
+        }
+      }
+    },
+    "Publish as " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica come "
+          }
+        }
+      }
+    },
+    "Publish separately" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica a parte"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viola"
+          }
+        }
+      }
+    },
+    "Quit " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci da "
+          }
+        }
+      }
+    },
+    "React" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagisci"
+          }
+        }
+      }
+    },
+    "Reactions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reazioni"
+          }
+        }
+      }
+    },
+    "Reactions: " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reazioni: "
+          }
+        }
+      }
+    },
+    "React…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reagisci…"
+          }
+        }
+      }
+    },
+    "Read a feed or discussion to " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi un elenco di post o una discussione per "
+          }
+        }
+      }
+    },
+    "Read notice →" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi l’avviso →"
+          }
+        }
+      }
+    },
+    "Read only" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola lettura"
+          }
+        }
+      }
+    },
+    "Read only. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola lettura. "
+          }
+        }
+      }
+    },
+    "Reading photo…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura della foto…"
+          }
+        }
+      }
+    },
+    "Reason" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motivo"
+          }
+        }
+      }
+    },
+    "Receive new top-level comments in your inbox" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricevi i nuovi commenti diretti tra le risposte"
+          }
+        }
+      }
+    },
+    "Recent streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimenti recenti"
+          }
+        }
+      }
+    },
+    "Red" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosso"
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina"
+          }
+        }
+      }
+    },
+    "Refreshed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornato"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricarica"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi la reazione %@"
+          }
+        }
+      }
+    },
+    "Remove %lld characters or clear the URL." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld character or clear the URL."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld characters or clear the URL."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rimuovi %lld carattere o svuota il campo URL."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rimuovi %lld caratteri o svuota il campo URL."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Remove %lld characters." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld character."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Remove %lld characters."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rimuovi %lld carattere."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rimuovi %lld caratteri."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Remove Bookmark" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi dai salvati"
+          }
+        }
+      }
+    },
+    "Remove My Name" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi il mio nome"
+          }
+        }
+      }
+    },
+    "Remove attachment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi allegato"
+          }
+        }
+      }
+    },
+    "Remove bookmark" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi dai salvati"
+          }
+        }
+      }
+    },
+    "Remove message" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi messaggio"
+          }
+        }
+      }
+    },
+    "Remove my name" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi il mio nome"
+          }
+        }
+      }
+    },
+    "Remove this message from Home chat?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi rimuovere questo messaggio dalla chat di Home?"
+          }
+        }
+      }
+    },
+    "Remove your name?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi rimuovere il tuo nome?"
+          }
+        }
+      }
+    },
+    "Remove…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi…"
+          }
+        }
+      }
+    },
+    "Replace" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci"
+          }
+        }
+      }
+    },
+    "Replace access key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci chiave di accesso"
+          }
+        }
+      }
+    },
+    "Replies" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risposte"
+          }
+        }
+      }
+    },
+    "Replies to your stories, comments and subscribed posts will appear here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui troverai le risposte ai tuoi post e commenti e ai post a cui ti iscrivi."
+          }
+        }
+      }
+    },
+    "Reply" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rispondi"
+          }
+        }
+      }
+    },
+    "Reply to %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rispondi a %@"
+          }
+        }
+      }
+    },
+    "Reply to %@: %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risposta a %@: %@"
+          }
+        }
+      }
+    },
+    "Report" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala"
+          }
+        }
+      }
+    },
+    "Report comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala commento"
+          }
+        }
+      }
+    },
+    "Report sent. The score is unchanged." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnalazione inviata. Il punteggio non cambia."
+          }
+        }
+      }
+    },
+    "Report story" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala post"
+          }
+        }
+      }
+    },
+    "Reported" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnalato"
+          }
+        }
+      }
+    },
+    "Report…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segnala…"
+          }
+        }
+      }
+    },
+    "Request removal of personal information" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiedi la rimozione delle informazioni personali"
+          }
+        }
+      }
+    },
+    "Resets at midnight UTC." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si azzera a mezzanotte UTC."
+          }
+        }
+      }
+    },
+    "Restore default" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina originale"
+          }
+        }
+      }
+    },
+    "Retry loading more" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova a caricare altro"
+          }
+        }
+      }
+    },
+    "Retrying…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovo tentativo…"
+          }
+        }
+      }
+    },
+    "Return here with the eight-digit code. Enter your access key only on this page." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna qui con il codice a otto cifre. Inserisci la chiave di accesso solo su questa pagina."
+          }
+        }
+      }
+    },
+    "Review your comment draft below. Nothing has been published." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rileggi la bozza del commento qui sotto. Non è stato pubblicato nulla."
+          }
+        }
+      }
+    },
+    "Row %lld, column %lld, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riga %lld, colonna %lld, %@"
+          }
+        }
+      }
+    },
+    "Sad" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triste"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        }
+      }
+    },
+    "Save Image" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva immagine"
+          }
+        }
+      }
+    },
+    "Save avatar" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva avatar"
+          }
+        }
+      }
+    },
+    "Save changes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva modifiche"
+          }
+        }
+      }
+    },
+    "Save chat as .txt" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva la chat in formato .txt"
+          }
+        }
+      }
+    },
+    "Save key and stay signed in" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva la chiave e resta collegato"
+          }
+        }
+      }
+    },
+    "Save profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva profilo"
+          }
+        }
+      }
+    },
+    "Save the new key on the next screen. Confirming it signs out every other session." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva la nuova chiave nella schermata successiva. La conferma chiuderà tutte le altre sessioni."
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvati"
+          }
+        }
+      }
+    },
+    "Saved on this device · " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bozza salvata sul dispositivo · "
+          }
+        }
+      }
+    },
+    "Saving on this device…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvataggio sul dispositivo…"
+          }
+        }
+      }
+    },
+    "Scam or phishing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Truffa o phishing"
+          }
+        }
+      }
+    },
+    "Scroll up for earlier messages" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri verso l’alto per i messaggi precedenti"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca"
+          }
+        }
+      }
+    },
+    "Search by keyword" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca per parola chiave"
+          }
+        }
+      }
+    },
+    "Search by title keyword, site or author" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca per parola nel titolo, sito o autore"
+          }
+        }
+      }
+    },
+    "Search stories" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca post"
+          }
+        }
+      }
+    },
+    "Search: " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca: "
+          }
+        }
+      }
+    },
+    "Security and data" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicurezza e dati"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi tutti"
+          }
+        }
+      }
+    },
+    "See all →" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi tutti →"
+          }
+        }
+      }
+    },
+    "See my comments" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi i miei commenti"
+          }
+        }
+      }
+    },
+    "See replies to your stories" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi le risposte ai tuoi post"
+          }
+        }
+      }
+    },
+    "Select All" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona tutto"
+          }
+        }
+      }
+    },
+    "Send" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia"
+          }
+        }
+      }
+    },
+    "Send for" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia per"
+          }
+        }
+      }
+    },
+    "Send for 3 streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia per 3 streetcred"
+          }
+        }
+      }
+    },
+    "Send report" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia segnalazione"
+          }
+        }
+      }
+    },
+    "Send report · " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia segnalazione · "
+          }
+        }
+      }
+    },
+    "Send streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia streetcred"
+          }
+        }
+      }
+    },
+    "Send this message for 3 streetcred?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviare questo messaggio per 3 streetcred?"
+          }
+        }
+      }
+    },
+    "Services" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizi"
+          }
+        }
+      }
+    },
+    "Set up Telegram recovery" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura il recupero tramite Telegram"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi"
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi…"
+          }
+        }
+      }
+    },
+    "Sharing private information" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diffusione di informazioni private"
+          }
+        }
+      }
+    },
+    "Shorten the story to continue previewing." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accorcia il testo per continuare a vedere l’anteprima."
+          }
+        }
+      }
+    },
+    "Show All" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra tutte"
+          }
+        }
+      }
+    },
+    "Show More" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di più"
+          }
+        }
+      }
+    },
+    "Show all" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra tutto"
+          }
+        }
+      }
+    },
+    "Show less" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di meno"
+          }
+        }
+      }
+    },
+    "Show more" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra di più"
+          }
+        }
+      }
+    },
+    "Silence for Yourself" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silenzia per me"
+          }
+        }
+      }
+    },
+    "Silenced Users" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utenti silenziati"
+          }
+        }
+      }
+    },
+    "Silver" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argento"
+          }
+        }
+      }
+    },
+    "Spam or advertising" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spam o pubblicità"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia"
+          }
+        }
+      }
+    },
+    "Start a line with " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia una riga con "
+          }
+        }
+      }
+    },
+    "Start list items with " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia le voci dell’elenco con "
+          }
+        }
+      }
+    },
+    "Start of chat history" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizio della cronologia"
+          }
+        }
+      }
+    },
+    "Starting another discussion splits the conversation. Only do this if the original title or accompanying text has serious problems." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprire un’altra discussione divide la conversazione. Fallo solo se il titolo o il testo del post originale presenta problemi seri."
+          }
+        }
+      }
+    },
+    "Stop receiving replies to this post" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ricevere più risposte a questo post"
+          }
+        }
+      }
+    },
+    "Stories" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post"
+          }
+        }
+      }
+    },
+    "Stories by a user" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post di un utente"
+          }
+        }
+      }
+    },
+    "Stories from a website" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post da un sito"
+          }
+        }
+      }
+    },
+    "Stories with a URL can include up to 5,000 characters." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I post con un URL possono contenere fino a 5.000 caratteri."
+          }
+        }
+      }
+    },
+    "Story #%@ was merged. Open the new discussion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il post n. %@ è stato unito a un altro. Apri la nuova discussione"
+          }
+        }
+      }
+    },
+    "Story deleted" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post eliminato"
+          }
+        }
+      }
+    },
+    "Story text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo del post"
+          }
+        }
+      }
+    },
+    "Streetcred history" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Movimenti di streetcred"
+          }
+        }
+      }
+    },
+    "Submit" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica"
+          }
+        }
+      }
+    },
+    "Submit appeal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia ricorso"
+          }
+        }
+      }
+    },
+    "Submit to " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pubblica su "
+          }
+        }
+      }
+    },
+    "Subscribe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscriviti"
+          }
+        }
+      }
+    },
+    "Subscribe to /%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui /%@"
+          }
+        }
+      }
+    },
+    "Subscribe to add a community to the " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui una community per aggiungerla al menu "
+          }
+        }
+      }
+    },
+    "Subscribed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscrizioni"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema"
+          }
+        }
+      }
+    },
+    "Tap again to reroll" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca di nuovo per cambiare disegno"
+          }
+        }
+      }
+    },
+    "Tap to retry" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca per riprovare"
+          }
+        }
+      }
+    },
+    "Telegram code" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice Telegram"
+          }
+        }
+      }
+    },
+    "Telegram disconnected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telegram scollegato"
+          }
+        }
+      }
+    },
+    "Telegram linked" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telegram collegato"
+          }
+        }
+      }
+    },
+    "Telegram recovery · linked" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupero tramite Telegram · attivo"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo"
+          }
+        }
+      }
+    },
+    "Thank you" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie"
+          }
+        }
+      }
+    },
+    "The comment leaves your profile and your replies inbox." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il commento scomparirà dal tuo profilo e dalla pagina Risposte."
+          }
+        }
+      }
+    },
+    "The link and command work once, for ten minutes. Don’t share them. Never send your access key to the bot." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il link e il comando funzionano una sola volta entro dieci minuti. Non condividerli. Non inviare mai la tua chiave di accesso al bot."
+          }
+        }
+      }
+    },
+    "The price stays the same up to 100,000 characters." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il prezzo resta invariato fino a 100.000 caratteri."
+          }
+        }
+      }
+    },
+    "The published story has changed since your draft." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il post pubblicato è cambiato dopo il salvataggio della bozza."
+          }
+        }
+      }
+    },
+    "The story leaves your profile and your replies inbox." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il post scomparirà dal tuo profilo e dalla pagina Risposte."
+          }
+        }
+      }
+    },
+    "The story, its score and the entire discussion will stay public." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il post, il punteggio e l’intera discussione resteranno pubblici."
+          }
+        }
+      }
+    },
+    "The text or someone else’s reply could still identify you. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il testo o le risposte degli altri potrebbero comunque renderti riconoscibile. "
+          }
+        }
+      }
+    },
+    "The text stays after account deletion." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il testo resta visibile anche se elimini l’account."
+          }
+        }
+      }
+    },
+    "The text, date, score, reactions and replies will stay public." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo, data, punteggio, reazioni e risposte resteranno pubblici."
+          }
+        }
+      }
+    },
+    "Theme: " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema: "
+          }
+        }
+      }
+    },
+    "There is no vote to undo." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun voto da annullare."
+          }
+        }
+      }
+    },
+    "This affects Home chat only. Your vote counts immediately." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vale solo per la chat di Home. Il tuo voto conta subito."
+          }
+        }
+      }
+    },
+    "This costs " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il voto costa "
+          }
+        }
+      }
+    },
+    "This costs %lld streetcred in total. You’ll get a random name. Your public profile and spending total won’t change." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il costo totale è di %lld streetcred. Riceverai un nome casuale. Il tuo profilo pubblico e il totale speso non cambieranno."
+          }
+        }
+      }
+    },
+    "This device can keep one new draft per community for 30 days. Logging out removes drafts on this device." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo dispositivo può conservare una nuova bozza per community per 30 giorni. Uscendo dall’account elimini le bozze su questo dispositivo."
+          }
+        }
+      }
+    },
+    "This discussion is closed." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La discussione è chiusa."
+          }
+        }
+      }
+    },
+    "This image is unavailable." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa immagine non è disponibile."
+          }
+        }
+      }
+    },
+    "This is permanent and free." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La rimozione è definitiva e gratuita."
+          }
+        }
+      }
+    },
+    "This link was already posted here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo link è già stato pubblicato qui."
+          }
+        }
+      }
+    },
+    "This starts a two-minute vote. A majority of active pass holders must agree, with at least two votes. Your vote counts immediately." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La votazione dura due minuti. Serve la maggioranza dei titolari di pass attivi, con almeno due voti. Il tuo voto conta subito."
+          }
+        }
+      }
+    },
+    "Thread" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discussione"
+          }
+        }
+      }
+    },
+    "Threats or incitement to violence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minacce o incitamento alla violenza"
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titolo"
+          }
+        }
+      }
+    },
+    "Top" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top"
+          }
+        }
+      }
+    },
+    "Touch and hold a message and choose " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto un messaggio e scegli "
+          }
+        }
+      }
+    },
+    "Turning off autosave removes this copy and keeps the editor open. Download a copy before leaving." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivando il salvataggio automatico rimuovi questa copia e lasci l’editor aperto. Scarica una copia prima di uscire."
+          }
+        }
+      }
+    },
+    "URL, optional for text posts" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL, facoltativo per i post di testo"
+          }
+        }
+      }
+    },
+    "Unavailable comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commento non disponibile"
+          }
+        }
+      }
+    },
+    "Unavailable story #%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post non disponibile n. %@"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Undo vote for a refund of %lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla il voto e recupera %lld streetcred"
+          }
+        }
+      }
+    },
+    "Unread" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da leggere"
+          }
+        }
+      }
+    },
+    "Unsaved changes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiche non salvate"
+          }
+        }
+      }
+    },
+    "Unsilence" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riattiva"
+          }
+        }
+      }
+    },
+    "Unsilence @%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riattiva @%@"
+          }
+        }
+      }
+    },
+    "Unsubscribe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla iscrizione"
+          }
+        }
+      }
+    },
+    "Unsubscribe from " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla iscrizione a "
+          }
+        }
+      }
+    },
+    "Unsubscribe from /%@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smetti di seguire /%@"
+          }
+        }
+      }
+    },
+    "Upvote for 2 streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voto positivo per 2 streetcred"
+          }
+        }
+      }
+    },
+    "Use at most 160 characters." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa al massimo 160 caratteri."
+          }
+        }
+      }
+    },
+    "Use this version and replace the saved draft?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi usare questa versione e sostituire la bozza salvata?"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista"
+          }
+        }
+      }
+    },
+    "View Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi profilo"
+          }
+        }
+      }
+    },
+    "View full history →" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi tutta la cronologia →"
+          }
+        }
+      }
+    },
+    "View full profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi profilo completo"
+          }
+        }
+      }
+    },
+    "View full profile ↗︎" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi profilo completo ↗︎"
+          }
+        }
+      }
+    },
+    "View in context" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi nella discussione"
+          }
+        }
+      }
+    },
+    "View message" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi messaggio"
+          }
+        }
+      }
+    },
+    "View profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi profilo"
+          }
+        }
+      }
+    },
+    "View profile of %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi il profilo di %@"
+          }
+        }
+      }
+    },
+    "Vote counts in 60s · −%lld streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voto definitivo tra 60 s · −%lld streetcred"
+          }
+        }
+      }
+    },
+    "Vote for" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vota per"
+          }
+        }
+      }
+    },
+    "Vote for 1" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vota per 1"
+          }
+        }
+      }
+    },
+    "Vote for 1 streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vota per 1 streetcred"
+          }
+        }
+      }
+    },
+    "Vote undone" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voto annullato"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sito web"
+          }
+        }
+      }
+    },
+    "What should another moderator review?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa vorresti far riesaminare a un altro moderatore?"
+          }
+        }
+      }
+    },
+    "When" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
+          }
+        }
+      }
+    },
+    "White" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bianco"
+          }
+        }
+      }
+    },
+    "Window" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finestra"
+          }
+        }
+      }
+    },
+    "Write" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi"
+          }
+        }
+      }
+    },
+    "Write " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi "
+          }
+        }
+      }
+    },
+    "Writing in" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stai scrivendo in"
+          }
+        }
+      }
+    },
+    "YOUR COMMENT" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IL TUO COMMENTO"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giallo"
+          }
+        }
+      }
+    },
+    "You can delete a signed comment for 7 days, then remove your name for free. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi eliminare un commento pubblicato a tuo nome entro 7 giorni, poi puoi rimuovere il tuo nome gratis. "
+          }
+        }
+      }
+    },
+    "You can delete a story during its first 7 days and only before its first comment. This can’t be undone." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi eliminare un post nei primi 7 giorni e solo se non ha mai ricevuto commenti. L’operazione è irreversibile."
+          }
+        }
+      }
+    },
+    "You can earn more after midnight UTC." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potrai guadagnarne altri dopo la mezzanotte UTC."
+          }
+        }
+      }
+    },
+    "You can have three proposals open at a time and start five per UTC day, including cancellations." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi avere fino a tre proposte aperte contemporaneamente e presentarne cinque al giorno (UTC), comprese quelle annullate."
+          }
+        }
+      }
+    },
+    "You can post again in" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi pubblicare di nuovo tra"
+          }
+        }
+      }
+    },
+    "You can’t edit or delete the post, earn streetcred from it or receive reply notifications." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non potrai modificare o eliminare il post, guadagnare streetcred o ricevere notifiche di risposta."
+          }
+        }
+      }
+    },
+    "You can’t vote on this" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non puoi votare"
+          }
+        }
+      }
+    },
+    "You have a moderation notice" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai un avviso di moderazione"
+          }
+        }
+      }
+    },
+    "You haven’t commented yet. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora scritto commenti. "
+          }
+        }
+      }
+    },
+    "You haven’t posted yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora pubblicato nulla."
+          }
+        }
+      }
+    },
+    "You haven’t silenced anyone." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai silenziato nessuno."
+          }
+        }
+      }
+    },
+    "You need %lld more streetcred for this length." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You need %lld more streetcred for this length."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You need %lld more streetcred for this length."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Per un testo di questa lunghezza ti manca %lld streetcred."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Per un testo di questa lunghezza ti mancano %lld streetcred."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "You need 1 streetcred to comment. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti serve 1 streetcred per commentare. "
+          }
+        }
+      }
+    },
+    "You only pay the difference for the longer story." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paghi solo la differenza per il testo più lungo."
+          }
+        }
+      }
+    },
+    "You received a one-time welcome gift of 42 streetcred from our first users." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I primi utenti ti hanno regalato 42 streetcred una tantum per darti il benvenuto."
+          }
+        }
+      }
+    },
+    "You voted" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai votato"
+          }
+        }
+      }
+    },
+    "Your chat pass expired. Join again to participate." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass scaduto. Rinnova il pass per partecipare."
+          }
+        }
+      }
+    },
+    "Your entire text is here. Shorten it to 4,000 characters before posting a comment." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui trovi il testo integrale. Riducilo a un massimo di 4.000 caratteri per pubblicarlo come commento."
+          }
+        }
+      }
+    },
+    "Your name and comment will disappear. If there are replies, the posting time and score will stay visible under " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nome e il commento scompariranno. Se ci sono risposte, l’ora di pubblicazione e il punteggio resteranno visibili sotto la dicitura "
+          }
+        }
+      }
+    },
+    "Your name was removed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo nome è stato rimosso"
+          }
+        }
+      }
+    },
+    "Your posts" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi post"
+          }
+        }
+      }
+    },
+    "Your unpublished text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo testo non pubblicato"
+          }
+        }
+      }
+    },
+    "You’ll need this key to log in as " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questa chiave ti servirà per accedere come "
+          }
+        }
+      }
+    },
+    "You’ll need your access key to log in again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per accedere di nuovo ti servirà la chiave di accesso."
+          }
+        }
+      }
+    },
+    "You’re caught up. " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai letto tutto. "
+          }
+        }
+      }
+    },
+    "You’re not subscribed to any posts. Choose " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non segui ancora nessun post. Scegli "
+          }
+        }
+      }
+    },
+    "You’ve already paid for this length." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai già pagato per un testo di questa lunghezza."
+          }
+        }
+      }
+    },
+    "Zoom" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
+          }
+        }
+      }
+    },
+    "Zoom In" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrandisci"
+          }
+        }
+      }
+    },
+    "Zoom Out" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riduci"
+          }
+        }
+      }
+    },
+    "[image]" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[immagine]"
+          }
+        }
+      }
+    },
+    "at least %lld streetcred spent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "almeno %lld streetcred spesi"
+          }
+        }
+      }
+    },
+    "by %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "di %@"
+          }
+        }
+      }
+    },
+    "checked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "selezionato"
+          }
+        }
+      }
+    },
+    "collapsed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "compresso"
+          }
+        }
+      }
+    },
+    "community proposals" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "proposte di community"
+          }
+        }
+      }
+    },
+    "community.subscribe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribe"
+          }
+        }
+      }
+    },
+    "community.unsubscribe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non seguire più"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsubscribe"
+          }
+        }
+      }
+    },
+    "composer.comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commenta"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment"
+          }
+        }
+      }
+    },
+    "context" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "contesto"
+          }
+        }
+      }
+    },
+    "dark" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "scuro"
+          }
+        }
+      }
+    },
+    "deleted comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "commento eliminato"
+          }
+        }
+      }
+    },
+    "dimmed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non disponibile"
+          }
+        }
+      }
+    },
+    "edited" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modificato"
+          }
+        }
+      }
+    },
+    "expanded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "espanso"
+          }
+        }
+      }
+    },
+    "including yours" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "inclusa la tua"
+          }
+        }
+      }
+    },
+    "joined %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iscrizione: %@"
+          }
+        }
+      }
+    },
+    "just now" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "adesso"
+          }
+        }
+      }
+    },
+    "light" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chiaro"
+          }
+        }
+      }
+    },
+    "linked comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "commento del link"
+          }
+        }
+      }
+    },
+    "messages" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "messaggi"
+          }
+        }
+      }
+    },
+    "mine streetcred" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "guadagnare streetcred"
+          }
+        }
+      }
+    },
+    "moderated comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "commento moderato"
+          }
+        }
+      }
+    },
+    "moderator" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "moderatore"
+          }
+        }
+      }
+    },
+    "off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non attivo"
+          }
+        }
+      }
+    },
+    "on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "attivo"
+          }
+        }
+      }
+    },
+    "or" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "o"
+          }
+        }
+      }
+    },
+    "original poster" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "autore del post"
+          }
+        }
+      }
+    },
+    "reply to %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "risposta a %@"
+          }
+        }
+      }
+    },
+    "status.saved" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvato"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved"
+          }
+        }
+      }
+    },
+    "status.subscribed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscrizione attivata"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscribed"
+          }
+        }
+      }
+    },
+    "status.unsubscribed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iscrizione annullata"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsubscribed"
+          }
+        }
+      }
+    },
+    "theme.light" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiaro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "this comment is unavailable" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "questo commento non è disponibile"
+          }
+        }
+      }
+    },
+    "this comment was deleted" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "questo commento è stato eliminato"
+          }
+        }
+      }
+    },
+    "this comment was hidden by a moderator" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "un moderatore ha nascosto questo commento"
+          }
+        }
+      }
+    },
+    "unavailable comment" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "commento non disponibile"
+          }
+        }
+      }
+    },
+    "unchecked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non selezionato"
+          }
+        }
+      }
+    },
+    "username" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nome utente"
+          }
+        }
+      }
+    },
+    "window.zoom" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ridimensiona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom"
+          }
+        }
+      }
+    },
+    "yours" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la tua"
+          }
+        }
+      }
+    },
+    "↓ Back to live" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↓ Torna in diretta"
+          }
+        }
+      }
+    },
+    "↓ Back to reply" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↓ Torna alla risposta"
+          }
+        }
+      }
+    },
+    "↶ Undo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↶ Annulla"
+          }
+        }
+      }
+    },
+    "↷ Redo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↷ Ripristina"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

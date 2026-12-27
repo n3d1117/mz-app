@@ -53,7 +53,7 @@ final class ThreadViewController: CanvasViewController {
 
     override func siblings() -> Tabs? {
         let story = story
-        return Tabs(["Thread", "Newest"], self, at: newest ? 1 : 0) { [weak self] in ThreadViewController(story: self?.story ?? story, newest: $0 == 1) }
+        return Tabs([t("Thread"), t("Newest")], self, at: newest ? 1 : 0) { [weak self] in ThreadViewController(story: self?.story ?? story, newest: $0 == 1) }
     }
 
     override func begin(from page: CanvasViewController) { start(like: (page as? ThreadViewController)?.screen) }
@@ -147,7 +147,7 @@ final class ThreadViewController: CanvasViewController {
                 try await MZClient().subscribe(story: story.id, follow, csrf: account.csrf)
                 screen.isSubscribed = follow
                 (tabs?.loaded(newest ? 0 : 1) as? ThreadViewController)?.screen?.isSubscribed = follow
-                UIAccessibility.post(notification: .announcement, argument: follow ? "Subscribed" : "Unsubscribed")
+                UIAccessibility.post(notification: .announcement, argument: follow ? t("status.subscribed") : t("status.unsubscribed"))
             } catch { fail(error) }
             screen.isFollowing = false
             canvas.requestRender()

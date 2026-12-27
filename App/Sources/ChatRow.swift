@@ -159,9 +159,9 @@ nonisolated struct ChatRow {
         } else if key.row.isNews {
             news(right: key.style.width - pad)
         } else if key.row.isRemoved {
-            flow([.text("Message removed", .italic, .hint, link: nil), timeAtom], x: left, right: key.style.width - pad)
+            flow([.text(t("Message removed"), .italic, .hint, link: nil), timeAtom], x: left, right: key.style.width - pad)
             height += 2
-        } else { 
+        } else {
             message(right: key.style.width - pad - 33)
         }
     }
@@ -291,7 +291,7 @@ nonisolated struct ChatRow {
             add = CGPoint(x: x + width + 5 + zoom.icon(14), y: top + zoom(20) / 2)
         case .home:
             var x = x
-            for letter in "FROM HOME" {
+            for letter in t("FROM HOME") {
                 texts.append(Text(string: String(letter), x: x, baseline: top + Self.baseline(.regular, zoom(14), leading), role: .monoBold, size: zoom(12), tone: .gold))
                 x += Fonts.width(String(letter), .monoBold, zoom(12)) + 0.42
             }
@@ -306,7 +306,7 @@ nonisolated struct ChatRow {
 
     private mutating func news(right: CGFloat) {
         guard let url = URL(string: row.id, relativeTo: MZClient.site)?.absoluteURL else { return }
-        let home = "FROM HOME".reduce(CGFloat(0)) { $0 + Fonts.width(String($1), .monoBold, zoom(12)) + 0.42 } + 6
+        let home = t("FROM HOME").reduce(CGFloat(0)) { $0 + Fonts.width(String($1), .monoBold, zoom(12)) + 0.42 } + 6
         flow([.atom(.home, home), .text(row.text, .medium, .accent, link: (url, 0)), .atom(.external, 7 + Fonts.width("↗\u{FE0E}", .mono, zoom(16))), timeAtom], x: left, right: right, size: 14)
         height += 2
     }
@@ -447,7 +447,7 @@ nonisolated struct ChatRow {
             self = this
             return
         }
-        let title = key.isOpen ? "− Show less" : "+ Show more", size = zoom(13), wide = Fonts.width(title, .monoMedium, size), tall = zoom(24) + 2
+        let title = key.isOpen ? "− " + t("Show less") : "+ " + t("Show more"), size = zoom(13), wide = Fonts.width(title, .monoMedium, size), tall = zoom(24) + 2
         if !key.isOpen {
             whole.height = 2 + limit
             whole.cut = whole.height

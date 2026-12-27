@@ -7,7 +7,7 @@ import ZeroKitMac
 
 /// The button that closes a sheet, over its night bar.
 private func closer(_ target: AnyObject, _ action: Selector) -> NSButton {
-    let button = NSButton(image: NSImage(systemSymbolName: "xmark", accessibilityDescription: "Close")!, target: target, action: action)
+    let button = NSButton(image: NSImage(systemSymbolName: "xmark", accessibilityDescription: t("Close"))!, target: target, action: action)
     button.bezelStyle = .circular
     button.keyEquivalent = "\u{1b}"
     button.appearance = NSAppearance(named: .darkAqua)

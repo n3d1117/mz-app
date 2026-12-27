@@ -48,7 +48,7 @@ final class ChatViewController: CanvasViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Home chat"
+        title = t("Home chat")
         page = screen
         screen.showsNews = UserDefaults.standard.object(forKey: "chat-news") as? Bool ?? true
         screen.hasSound = UserDefaults.standard.object(forKey: "chat-sound") as? Bool ?? true
@@ -222,7 +222,7 @@ final class ChatViewController: CanvasViewController {
         guard !room.isClosed else { return }
         Self.known = (epoch, until, Self.known.epoch == epoch ? Self.known.terms : nil)
         let left = until - room.now, minutes = (max(0, left) + 59999) / 60000
-        let label = (minutes >= 60 ? "\(minutes / 60)h " : "") + (minutes % 60 > 0 ? "\(minutes % 60)m " : "") + "left"
+        let label = minutes < 60 ? t("\(minutes)m left") : minutes % 60 == 0 ? t("\(minutes / 60)h left") : t("\(minutes / 60)h \(minutes % 60)m left")
         if left > 0, bar.pass.left != label {
             bar.pass = (label, ChatRow.clock(until, zone: .current, seconds: true))
             canvas.requestRender()
@@ -258,7 +258,7 @@ final class ChatViewController: CanvasViewController {
         if let viewing, room.log[viewing].map({ $0.isRemoved || room.log.muted.contains($0.name) }) ?? true { closeProfile() }
         screen.hasOlder = !room.log.older.isEmpty
         screen.hasMessages = !room.log.rows.isEmpty
-        if let active = room.log.active { screen.status = "\(active) active" }
+        if let active = room.log.active { screen.status = t("\(active) active") }
         show(room.log.vote)
         if !screen.canSave, saving == nil { screen.canSave = true }
         if case .send(let text, _, _) = action {
@@ -349,7 +349,7 @@ final class ChatViewController: CanvasViewController {
         case .join:
             bar.isJoining = false
             if problem == nil, bar.access == .joined, panel?.isOpen != true { bar.field.focus() }
-        case .mute(let name): if problem == nil, room.log.muted.contains(name) { toast("@\(name) silenced", undo: name) }
+        case .mute(let name): if problem == nil, room.log.muted.contains(name) { toast(t("@\(name) silenced"), undo: name) }
         case .unmute: if problem == nil { hideToast() } else { panel?.close() }
         default: break
         }
@@ -376,7 +376,7 @@ final class ChatViewController: CanvasViewController {
         bar.forget(Set(bar.speakers.map(\.id)))
         bar.closeNames()
         (bar.isSending, bar.isJoining, bar.access, screen.isClosed) = (false, false, .unknown, true)
-        (screen.canSave, screen.isVoting, screen.status, screen.hasOlder) = (false, false, "Disconnected", false)
+        (screen.canSave, screen.isVoting, screen.status, screen.hasOlder) = (false, false, t("Disconnected"), false)
         guard error.wait == nil else { return }
         if error.status == 403 { askTerms(again: true) }
         let old = csrf
@@ -444,12 +444,12 @@ final class ChatViewController: CanvasViewController {
         guard bar.isPaid else { return send() }
         isPaying = true
         let text = bar.draft.text, wasEditing = bar.field.hasFocus
-        dialog = Dialog.show(in: view.topmost, title: "Send this message for 3 streetcred?", paragraphs: [[Markdown.Span(text: "Messages up to \(bar.terms.included) characters and 3 nonempty lines are included.")]], actions: [
-            Dialog.Action(title: "Keep editing") { [weak self] in
+        dialog = Dialog.show(in: view.topmost, title: t("Send this message for 3 streetcred?"), paragraphs: [[Markdown.Span(text: t("Messages up to \(bar.terms.included) characters and 3 nonempty lines are included."))]], actions: [
+            Dialog.Action(title: t("Keep editing")) { [weak self] in
                 self?.isPaying = false
                 if wasEditing { self?.bar.field.focus() }
             },
-            Dialog.Action(title: "Send for", price: 3) { [weak self] in
+            Dialog.Action(title: t("Send for"), price: 3) { [weak self] in
                 self?.isPaying = false
                 guard let self, bar.draft.text == text else { return }
                 send()
@@ -465,10 +465,10 @@ final class ChatViewController: CanvasViewController {
         guard bar.access == .reading, !bar.isJoining else { return }
         isPaying = true
         let cost = bar.terms.cost
-        dialog = Dialog.show(in: view.topmost, title: "Join Home chat for 8 hours?", paragraphs: [
-            [Markdown.Span(text: "Pay "), Markdown.Span(text: "\(cost) streetcred", style: .bold), Markdown.Span(text: " to send messages, react and vote. After 8 hours you’ll return to read-only mode. There’s no automatic renewal.")],
-            [Markdown.Span(text: "Long messages cost 3 extra streetcred and each ban vote costs 1. Anyone in the room can save a copy of the chat.")],
-        ], actions: [Dialog.Action(title: "Keep reading") { [weak self] in self?.isPaying = false }, Dialog.Action(title: "Join for", price: cost) { [weak self] in
+        dialog = Dialog.show(in: view.topmost, title: t("Join Home chat for 8 hours?"), paragraphs: [
+            [Markdown.Span(text: t("Pay ")), Markdown.Span(text: t("\(cost) streetcred"), style: .bold), Markdown.Span(text: t(" to send messages, react and vote. After 8 hours you’ll return to read-only mode. There’s no automatic renewal."))],
+            [Markdown.Span(text: t("Long messages cost 3 extra streetcred and each ban vote costs 1. Anyone in the room can save a copy of the chat."))],
+        ], actions: [Dialog.Action(title: t("Keep reading")) { [weak self] in self?.isPaying = false }, Dialog.Action(title: t("Join for"), price: cost) { [weak self] in
             guard let self else { return }
             isPaying = false
             bar.isJoining = room.send(.join(cost: cost))
@@ -485,13 +485,13 @@ final class ChatViewController: CanvasViewController {
 
     private func openProfile(_ row: ChatLog.Row) {
         guard panel?.isOpen != true, !row.name.isEmpty else { return }
-        let name = row.name, panel = ChatPanel(.profile(name: name, since: "Loading profile…", bio: ""), in: view.topmost)
+        let name = row.name, panel = ChatPanel(.profile(name: name, since: t("Loading profile…"), bio: ""), in: view.topmost)
         panel.choose = { [weak self] in self?.open(MZClient.site.appending(path: "u/" + $0)) }
         (self.panel, viewing) = (panel, row.id)
         Task { [weak self, weak panel] in
             let profile = try? await self?.room.profile(name)
             guard let panel, panel.isOpen else { return }
-            panel.show(.profile(name: name, since: profile.map { "Joined " + $0.joined } ?? "Profile unavailable", bio: profile?.bio ?? ""))
+            panel.show(.profile(name: name, since: profile.map { t("Joined ") + $0.joined } ?? t("Profile unavailable"), bio: profile?.bio ?? ""))
         }
     }
 
@@ -604,7 +604,7 @@ final class ChatViewController: CanvasViewController {
         case "vote.source": if let source = screen.vote?.source { jump(source, from: "") }
         case "vote.yes":
             guard let vote = screen.vote, !vote.passed, vote.ends > room.now else { return }
-            confirmBan(vote.target, .supportBan(vote.id), "This affects Home chat only. Your vote counts immediately.")
+            confirmBan(vote.target, .supportBan(vote.id), t("This affects Home chat only. Your vote counts immediately."))
         case _ where kind == "silence": silence(name)
         case _ where kind == "remove": confirmRemoval(name)
         case _ where kind == "ban": ban(name)
@@ -631,15 +631,15 @@ final class ChatViewController: CanvasViewController {
 
     private func ban(_ id: String) {
         guard bar.access == .joined, let row = room.log[id], !row.name.isEmpty, row.name != screen.me, screen.vote == nil else { return }
-        confirmBan(row.name, .requestBan(id), "This starts a two-minute vote. A majority of active pass holders must agree, with at least two votes. Your vote counts immediately.")
+        confirmBan(row.name, .requestBan(id), t("This starts a two-minute vote. A majority of active pass holders must agree, with at least two votes. Your vote counts immediately."))
     }
 
     private func confirmBan(_ name: String, _ action: ChatAction, _ rule: String) {
         guard !screen.isVoting else { return }
-        let dialog = Dialog.show(in: view.topmost, title: "Ban @\(name) from Home chat for 1 hour?", paragraphs: [
+        let dialog = Dialog.show(in: view.topmost, title: t("Ban @\(name) from Home chat for 1 hour?"), paragraphs: [
             [Markdown.Span(text: rule)],
-            [Markdown.Span(text: "Everyone who votes pays "), Markdown.Span(text: "1 streetcred", style: .bold), Markdown.Span(text: ", even if the vote fails. You can’t take your vote back.")],
-        ], actions: [Dialog.Action(title: "Cancel") { [weak self] in self?.asked = nil }, Dialog.Action(title: "Vote for", price: 1) { [weak self] in
+            [Markdown.Span(text: t("Everyone who votes pays ")), Markdown.Span(text: t("1 streetcred"), style: .bold), Markdown.Span(text: t(", even if the vote fails. You can’t take your vote back."))],
+        ], actions: [Dialog.Action(title: t("Cancel")) { [weak self] in self?.asked = nil }, Dialog.Action(title: t("Vote for"), price: 1) { [weak self] in
             guard let self else { return }
             asked = nil
             screen.isVoting = room.send(action)
@@ -661,7 +661,7 @@ final class ChatViewController: CanvasViewController {
                 export(file)
             } catch {
                 guard let self else { return }
-                bar.error = (error as? ChatError)?.notice ?? "Connection interrupted. Please try again."
+                bar.error = (error as? ChatError)?.notice ?? t("Connection interrupted. Please try again.")
                 Haptics.fail(view)
             }
             self?.saving = nil

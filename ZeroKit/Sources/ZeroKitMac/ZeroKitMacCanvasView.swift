@@ -324,7 +324,8 @@ private final class CanvasElement: NSAccessibilityElement {
         setAccessibilityRole(role)
         // VoiceOver reads the value of static text, and the label of everything else.
         setAccessibilityLabel(role == .staticText ? nil : region.label)
-        setAccessibilityValue(role == .staticText ? [region.label, region.value].compactMap(\.self).joined(separator: ", ") : region.value)
+        let value = region.value.map { Bundle.main.localizedString(forKey: $0, value: $0, table: nil) }
+        setAccessibilityValue(role == .staticText ? [region.label, value].compactMap(\.self).joined(separator: ", ") : value)
         setAccessibilitySelected(region.isSelected)
         setAccessibilityEnabled(region.value != "dimmed")
     }

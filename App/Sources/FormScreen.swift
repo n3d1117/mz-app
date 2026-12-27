@@ -126,7 +126,7 @@ final class FormScreen: CanvasPage {
         title.returnKeyType = .next
         #endif
         title.limit = 140
-        title.name("Title")
+        title.name(t("Title"))
         title.identify("form.title")
         text.isScrollEnabled = true
         text.identify("form.text")
@@ -171,13 +171,13 @@ final class FormScreen: CanvasPage {
 
     private func story(_ form: StoryForm, _ page: inout FormLayout) {
         guard let duplicate = form.duplicate else { return }
-        page.text("Starting another discussion splits the conversation. Only do this if the original title or accompanying text has serious problems.")
+        page.text(t("Starting another discussion splits the conversation. Only do this if the original title or accompanying text has serious problems."))
         page.flow.y += 17
         if let error {
             page.notice(error)
             page.flow.y += 14
         }
-        label("Title", &page)
+        label(t("Title"), &page)
         page.field(title, height: single)
         page.flow.y += 14
         if !form.url.isEmpty {
@@ -186,25 +186,25 @@ final class FormScreen: CanvasPage {
             page.flow.y += 14
         }
         let line = zoom(21), mono = zoom(12), count = form.count, start = page.width - Fonts.width(count, .mono, mono)
-        page.piece("Story text", x: 14, middle: page.flow.y + line / 2, .semibold, zoom(14), .ink)
-        if start < Fonts.width("Story text", .semibold, zoom(14)) + 8 { page.flow.y += line }
+        page.piece(t("Story text"), x: 14, middle: page.flow.y + line / 2, .semibold, zoom(14), .ink)
+        if start < Fonts.width(t("Story text"), .semibold, zoom(14)) + 8 { page.flow.y += line }
         page.piece(count, x: 14 + start, middle: page.flow.y + line / 2, .mono, mono, .muted)
         page.flow.y += line + 5
         text.placeholder = Composer.hint
         page.field(text, height: zoom(16) * 1.55 * 4 + 20)
         page.flow.y += 8
-        if !duplicate.text.isEmpty { page.text("Edits here and in the comment box are independent.", size: 13, leading: 19.5, tone: .muted) }
+        if !duplicate.text.isEmpty { page.text(t("Edits here and in the comment box are independent."), size: 13, leading: 19.5, tone: .muted) }
         page.flow.y += 14
         let box = zoom(16), top = page.flow.y
         page.flow.y += 2
-        page.flow.line([Markdown.Span(text: "I’ve read the original and want to start a separate discussion.")], x: 14 + box + 8, width: page.width - box - 8, role: .semibold, size: 14, leading: 21)
+        page.flow.line([Markdown.Span(text: t("I’ve read the original and want to start a separate discussion."))], x: 14 + box + 8, width: page.width - box - 8, role: .semibold, size: 14, leading: 21)
         checkbox = CGRect(x: 14, y: top + 2 + (zoom(21) - box) / 2, width: box, height: box)
         checkRow = CGRect(x: 14, y: top - 4, width: page.width, height: page.flow.y - top + 8)
         page.flow.y += 14
         wait = form.lock.isOn ? (form.lock.room(page.width, zoom(14)), page.flow.y) : nil
         if let wait { page.flow.y += wait.room.height + 14 }
         let account: Account? = if case .member(let account) = Session.shared.state { account } else { nil }
-        var control = Control(id: "form.post", title: duplicate.isAnonymous ? "Publish anonymously" : "Publish as " + (account?.name ?? ""), price: duplicate.price,
+        var control = Control(id: "form.post", title: duplicate.isAnonymous ? t("Publish anonymously") : t("Publish as ") + (account?.name ?? ""), price: duplicate.price,
                               isEnabled: (account?.balance ?? 0) >= duplicate.price && isChecked && !isBusy && !form.quote.isOver && !form.lock.isOn)
         control.isSecondary = duplicate.isAnonymous
         control.isStacked = true
@@ -222,11 +222,11 @@ final class FormScreen: CanvasPage {
             page.notice(error)
             page.flow.y += 14
         }
-        label("Comment", &page)
+        label(t("Comment"), &page)
         text.placeholder = Composer.hint
         page.field(text, height: zoom(16) * 10)
         page.flow.y += 14
-        page.text(isChanged ? "Live preview" : "Saved", size: 14, leading: 21, font: .bold, role: .heading)
+        page.text(isChanged ? t("Live preview") : t("status.saved"), size: 14, leading: 21, font: .bold, role: .heading)
         page.flow.y += 5
         page.box(CGRect(x: 14, y: page.flow.y, width: page.width, height: 1), .border)
         page.flow.y += 11
@@ -236,20 +236,20 @@ final class FormScreen: CanvasPage {
         func plain(_ text: String) -> Markdown.Span { Markdown.Span(text: text) }
         let help: [[Markdown.Span]] = [
             Composer.inline,
-            [plain("Bullets start with "), code("*"), plain(", "), code("-"), plain(" or "), code("+"), plain(" and a space. Indent by one to three spaces for a sublist.")],
-            [code("[label](https://example.com)"), plain(" for a link")],
-            [plain("Start a line with "), code(">"), plain(" to quote or four spaces for code. For a code block, put "), code("```"), plain(" on a line before and after the code.")],
-            [plain("For highlighting, start with "), code("```python"), plain(" or use ")] + ["c", "cpp", "go", "js", "ts", "java", "rust", "sh", "sql"].flatMap { [code($0), plain($0 == "sql" ? " or " : ", ")] } + [code("json"), plain(".")],
+            [plain(t("Bullets start with ")), code("*"), plain(", "), code("-"), plain(t(" or ")), code("+"), plain(t(" and a space. Indent by one to three spaces for a sublist."))],
+            [code("[label](https://example.com)"), plain(t(" for a link"))],
+            [plain(t("Start a line with ")), code(">"), plain(t(" to quote or four spaces for code. For a code block, put ")), code("```"), plain(t(" on a line before and after the code."))],
+            [plain(t("For highlighting, start with ")), code("```python"), plain(t(" or use "))] + ["c", "cpp", "go", "js", "ts", "java", "rust", "sh", "sql"].flatMap { [code($0), plain($0 == "sql" ? t(" or ") : ", ")] } + [code("json"), plain(".")],
         ]
         for line in help {
             page.text(line, size: 13, leading: 19.5, tone: .muted)
             page.flow.y += 6
         }
         page.flow.y += 8
-        let save = Control(id: "form.save", title: isChanged ? "Save" : "Saved", isGray: true, isEnabled: isChanged && !isBusy), wide = max(save.width(zoom), zoom(14) * 3.1 + 30)
+        let save = Control(id: "form.save", title: isChanged ? t("Save") : t("status.saved"), isGray: true, isEnabled: isChanged && !isBusy), wide = max(save.width(zoom), zoom(14) * 3.1 + 30)
         page.control(save, x: 14, width: wide, height: button)
-        let middle = page.flow.y + button / 2, end = page.link("form.cancel", "Back to thread", x: 14 + wide + 12, middle: middle, size: zoom(14))
-        let status = isChanged ? "Unsaved changes" : status, size = zoom(12)
+        let middle = page.flow.y + button / 2, end = page.link("form.cancel", t("Back to thread"), x: 14 + wide + 12, middle: middle, size: zoom(14))
+        let status = isChanged ? t("Unsaved changes") : status, size = zoom(12)
         if end + 12 + Fonts.width(status, .monoMedium, size) <= page.width + 14 {
             page.piece(status, x: end + 12, middle: middle, .monoMedium, size, .active)
             page.flow.y += button
@@ -259,7 +259,7 @@ final class FormScreen: CanvasPage {
             page.flow.y += size * 2
         }
         page.flow.y += 14
-        page.text("Only Save publishes your changes. You can edit for 24 hours after posting.", size: 13, leading: 19.5, tone: .muted)
+        page.text(t("Only Save publishes your changes. You can edit for 24 hours after posting."), size: 13, leading: 19.5, tone: .muted)
     }
 
     private var previewTop: CGFloat = 0
@@ -293,9 +293,9 @@ final class FormScreen: CanvasPage {
         ctx.clearColor = theme.paper
         let y = top
         if case .failed = kind {
-            let message = "Tap to retry", w = ctx.atlas.measureWidth(text: message, role: .monoMedium, sizePt: zoom.bar(15))
+            let message = t("Tap to retry"), w = ctx.atlas.measureWidth(text: message, role: .monoMedium, sizePt: zoom.bar(15))
             pen.text(message, x: (width - w) / 2, middle: y + 80, .monoMedium, zoom.bar(15), theme.muted)
-            pen.hit("retry", CGRect(x: 0, y: y, width: width, height: 160), label: "Could not load. Retry")
+            pen.hit("retry", CGRect(x: 0, y: y, width: width, height: 160), label: t("Could not load. Retry"))
         }
         guard let layout else { return }
         layout.draw(pen, y: y, isEnabled: !isBusy)
@@ -305,7 +305,7 @@ final class FormScreen: CanvasPage {
             pen.fill(box, isChecked ? theme.active : theme.border)
             if !isChecked { pen.fill(box.insetBy(dx: 1, dy: 1), theme.paper) }
             if isChecked { pen.centered("✓", x: box.midX, middle: box.midY, zoom(12), theme.paper) }
-            pen.hit("form.check", checkRow.offsetBy(dx: 0, dy: y), label: "I’ve read the original and want to start a separate discussion.", value: isChecked ? "checked" : "unchecked", z: 2, radius: 4)
+            pen.hit("form.check", checkRow.offsetBy(dx: 0, dy: y), label: t("I’ve read the original and want to start a separate discussion."), value: isChecked ? "checked" : "unchecked", z: 2, radius: 4)
         }
         guard let preview, case .comment = kind else { return }
         pen.ink(preview.ink, dy: y + previewTop)
@@ -344,8 +344,8 @@ final class FormViewController: CanvasViewController {
         self.origin = origin
         super.init(nibName: nil, bundle: nil)
         title = switch purpose {
-        case .edit(let post): post.title == nil ? "Edit comment" : "Edit story"
-        case .separate: "Publish separately"
+        case .edit(let post): post.title == nil ? t("Edit comment") : t("Edit story")
+        case .separate: t("Publish separately")
         }
     }
 
@@ -353,8 +353,8 @@ final class FormViewController: CanvasViewController {
 
     static func sheet(_ purpose: Purpose, over origin: CanvasViewController) -> Sheet {
         let heading = switch purpose {
-        case .edit(let post): post.title == nil ? ("Edit comment", "") : ("Editing in", Site.scope(post.community))
-        case .separate: ("Publish separately", "")
+        case .edit(let post): post.title == nil ? (t("Edit comment"), "") : (t("Editing in"), Site.scope(post.community))
+        case .separate: (t("Publish separately"), "")
         }
         return Sheet(FormViewController(purpose, over: origin), heading: heading)
     }
@@ -417,7 +417,7 @@ final class FormViewController: CanvasViewController {
     private func show(_ form: StoryForm) {
         self.form = form
         screen.text.leading = 1.55
-        screen.text.name("Text")
+        screen.text.name(t("Text"))
         screen.kind = .story(form)
         screen.title.content = form.title
         screen.text.content = form.text
@@ -444,7 +444,7 @@ final class FormViewController: CanvasViewController {
     private func show(_ edit: EditForm) {
         screen.text.isMono = true
         screen.text.limit = Composer.limit
-        screen.text.name("Comment")
+        screen.text.name(t("Comment"))
         screen.text.content = Self.held[[edit.id, edit.version]] ?? edit.text
         screen.kind = .comment(edit)
         host(screen.text)
@@ -547,13 +547,13 @@ final class FormViewController: CanvasViewController {
                 (saved.version, saved.text) = (version, text)
                 Haptics.confirm(view)
                 screen.kind = .comment(saved)
-                screen.status = "Saved"
+                screen.status = t("status.saved")
                 announce(story: post.story)
-                UIAccessibility.post(notification: .announcement, argument: "Saved")
+                UIAccessibility.post(notification: .announcement, argument: t("status.saved"))
             } catch ClientError.refused(let notice) {
                 self?.show(error: notice)
             } catch {
-                self?.fail(error, unsure: "Could not confirm the save. Check the comment before trying again.")
+                self?.fail(error, unsure: t("Could not confirm the save. Check the comment before trying again."))
             }
             self?.setBusy(false)
         }
@@ -563,26 +563,26 @@ final class FormViewController: CanvasViewController {
 extension CanvasViewController {
     func delete(_ post: Post) {
         let isStory = post.title != nil
-        Dialog.show(in: view.topmost, title: isStory ? "Delete story?" : "Delete comment?", paragraphs: isStory ? [
+        Dialog.show(in: view.topmost, title: isStory ? t("Delete story?") : t("Delete comment?"), paragraphs: isStory ? [
             [Markdown.Span(text: post.title ?? "", style: .bold)],
-            [Markdown.Span(text: "You can delete a story during its first 7 days and only before its first comment. This can’t be undone.")],
+            [Markdown.Span(text: t("You can delete a story during its first 7 days and only before its first comment. This can’t be undone."))],
         ] : [
-            [Markdown.Span(text: "Your name and comment will disappear. If there are replies, the posting time and score will stay visible under "),
-             Markdown.Span(text: "deleted comment", style: .bold), Markdown.Span(text: ". This can’t be undone.")],
-        ], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Delete") { [weak self] in
-            self?.change(post, done: isStory ? "Story deleted" : "Comment deleted", leaves: isStory) { try await MZClient().delete(post.id, version: MZClient().deleteVersion(post.id), csrf: $0) }
+            [Markdown.Span(text: t("Your name and comment will disappear. If there are replies, the posting time and score will stay visible under ")),
+             Markdown.Span(text: t("deleted comment"), style: .bold), Markdown.Span(text: t(". This can’t be undone."))],
+        ], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Delete")) { [weak self] in
+            self?.change(post, done: isStory ? t("Story deleted") : t("Comment deleted"), leaves: isStory) { try await MZClient().delete(post.id, version: MZClient().deleteVersion(post.id), csrf: $0) }
         }])
     }
 
     func anonymize(_ post: Post) {
         let isStory = post.title != nil
-        Dialog.show(in: navigationController?.stage ?? view, title: "Remove your name?", paragraphs: (post.title.map { [[Markdown.Span(text: $0, style: .bold)]] } ?? []) + [
-            [Markdown.Span(text: "This is permanent and free.", style: .bold),
-             Markdown.Span(text: " A random name will replace yours. " + (isStory ? "The story, its score and the entire discussion will stay public." : "The text, date, score, reactions and replies will stay public."))],
-            [Markdown.Span(text: "The \(isStory ? "story" : "comment") leaves your profile and your replies inbox. You’ll lose author controls, reply alerts and future streetcred rewards for it. Past charges and rewards stay the same.")],
-            [Markdown.Span(text: "The text or someone else’s reply could still identify you. "), Markdown.Span(text: "Request removal of personal information", link: Site.privacy("contact")), Markdown.Span(text: " at any time.")],
-        ], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: "Remove my name") { [weak self] in
-            self?.change(post, done: "Your name was removed") { try await MZClient().anonymize(post.id, version: MZClient().anonymizeVersion(post.id), csrf: $0) }
+        Dialog.show(in: navigationController?.stage ?? view, title: t("Remove your name?"), paragraphs: (post.title.map { [[Markdown.Span(text: $0, style: .bold)]] } ?? []) + [
+            [Markdown.Span(text: t("This is permanent and free."), style: .bold),
+             Markdown.Span(text: t(" A random name will replace yours. ") + (isStory ? t("The story, its score and the entire discussion will stay public.") : t("The text, date, score, reactions and replies will stay public.")))],
+            [Markdown.Span(text: (isStory ? t("The story leaves your profile and your replies inbox.") : t("The comment leaves your profile and your replies inbox.")) + t(" You’ll lose author controls, reply alerts and future streetcred rewards for it. Past charges and rewards stay the same."))],
+            [Markdown.Span(text: t("The text or someone else’s reply could still identify you. ")), Markdown.Span(text: t("Request removal of personal information"), link: Site.privacy("contact")), Markdown.Span(text: t(" at any time."))],
+        ], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: t("Remove my name")) { [weak self] in
+            self?.change(post, done: t("Your name was removed")) { try await MZClient().anonymize(post.id, version: MZClient().anonymizeVersion(post.id), csrf: $0) }
         }], open: { [weak self] in
             self?.browse($0)
             return true
@@ -608,7 +608,7 @@ extension CanvasViewController {
                     _ = await refresh()
                     canvas.requestRender()
                 }
-            } catch { Self.fail(error, unsure: "Connection interrupted. Reload to check before trying again.", on: toast, from: self) }
+            } catch { Self.fail(error, unsure: t("Connection interrupted. Reload to check before trying again."), on: toast, from: self) }
         }
     }
 
@@ -639,7 +639,7 @@ extension CanvasViewController {
                 self.map { Haptics.fail($0.view) }
                 if case ClientError.wait(let seconds) = error { return form.lock.start(seconds) }
                 if case ClientError.refused(let notice) = error { return failed(notice) }
-                failed(form.editing == nil ? "Could not confirm publication. Check New before trying again." : "Could not confirm the save. Check the story before trying again.")
+                failed(form.editing == nil ? t("Could not confirm publication. Check New before trying again.") : t("Could not confirm the save. Check the story before trying again."))
             }
         }
     }
@@ -661,13 +661,13 @@ extension CanvasViewController {
         let header = try? await Self.header(id)
         defer { (navigationController as? Sheet)?.close() }
         guard let navigation = origin?.navigationController as? Navigation else { return }
-        guard let header, let story = header.story else { return navigation.toast.show("Could not open the discussion. Check New.") }
+        guard let header, let story = header.story else { return navigation.toast.show(t("Could not open the discussion. Check New.")) }
         // An older page of the same discussion gives way to the fresh one.
         navigation.setViewControllers(navigation.viewControllers.filter { ($0 as? ThreadViewController)?.storyID != id } + [ThreadViewController(story: story, duplicate: header.duplicate)], animated: false)
     }
 
     func confirm(_ question: String, _ title: String, _ run: @escaping () -> Void) {
-        Dialog.show(in: view.topmost, title: question, paragraphs: [], actions: [Dialog.Action(title: "Cancel"), Dialog.Action(title: title) { [weak self] in
+        Dialog.show(in: view.topmost, title: question, paragraphs: [], actions: [Dialog.Action(title: t("Cancel")), Dialog.Action(title: title) { [weak self] in
             run()
             self?.canvas.requestRender()
         }])
@@ -684,19 +684,19 @@ extension CanvasViewController {
 
     func draftOptions(_ form: StoryForm, discarded: @escaping () -> Void) {
         let editing = form.editing != nil, spans = { (text: String) in [Markdown.Span(text: text)] }
-        Dialog.show(in: view.topmost, title: editing ? "Draft of this story" : "Draft in " + Site.scope(form.community), paragraphs: [
-            spans(editing ? "Edits are saved separately for this story. You can reopen the editor for 24 hours after posting. Logging out removes drafts on this device."
-                : "This device can keep one new draft per community for 30 days. Logging out removes drafts on this device."),
-            spans("Turning off autosave removes this copy and keeps the editor open. Download a copy before leaving."),
+        Dialog.show(in: view.topmost, title: editing ? t("Draft of this story") : t("Draft in ") + Site.scope(form.community), paragraphs: [
+            spans(editing ? t("Edits are saved separately for this story. You can reopen the editor for 24 hours after posting. Logging out removes drafts on this device.")
+                : t("This device can keep one new draft per community for 30 days. Logging out removes drafts on this device.")),
+            spans(t("Turning off autosave removes this copy and keeps the editor open. Download a copy before leaving.")),
         ], actions: [
-            Dialog.Action(title: "Close"),
-            Dialog.Action(title: "Download Markdown") { [weak self] in self?.shareMarkdown(StoryForm.markdown(form.title, form.url, form.text)) },
-            Dialog.Action(title: form.autosaves ? "Disable autosave" : "Enable autosave") { [weak self] in
+            Dialog.Action(title: t("Close")),
+            Dialog.Action(title: t("Download Markdown")) { [weak self] in self?.shareMarkdown(StoryForm.markdown(form.title, form.url, form.text)) },
+            Dialog.Action(title: form.autosaves ? t("Disable autosave") : t("Enable autosave")) { [weak self] in
                 if form.autosaves { return form.stopSaving() }
-                form.replacesAnother ? self?.confirm("Use this version and replace the saved draft?", "Replace") { form.resumeSaving() } : form.resumeSaving()
+                form.replacesAnother ? self?.confirm(t("Use this version and replace the saved draft?"), t("Replace")) { form.resumeSaving() } : form.resumeSaving()
             },
-            Dialog.Action(title: editing ? "Discard changes" : "Discard draft") { [weak self] in
-                self?.confirm(editing ? "Discard these changes and restore the original story?" : "Discard this draft and clear the form?", "Discard") {
+            Dialog.Action(title: editing ? t("Discard changes") : t("Discard draft")) { [weak self] in
+                self?.confirm(editing ? t("Discard these changes and restore the original story?") : t("Discard this draft and clear the form?"), t("Discard")) {
                     form.discard()
                     discarded()
                 }

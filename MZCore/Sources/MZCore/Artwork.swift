@@ -14,8 +14,8 @@ public struct Artwork: Sendable, Hashable {
 
         public var names: [String] {
             switch self {
-            case .c64: ["Black", "White", "Red", "Cyan", "Purple", "Green", "Blue", "Yellow", "Orange", "Brown", "Pink", "Charcoal", "Gray", "Mint", "Lavender", "Silver"]
-            case .spectrum: ["Black", "Blue", "Red", "Magenta", "Green", "Cyan", "Yellow", "White", "Bright blue", "Bright red", "Bright magenta", "Bright green", "Bright cyan", "Bright yellow", "Bright white"]
+            case .c64: [t("Black"), t("White"), t("Red"), t("Cyan"), t("Purple"), t("Green"), t("Blue"), t("Yellow"), t("Orange"), t("Brown"), t("Pink"), t("Charcoal"), t("Gray"), t("Mint"), t("Lavender"), t("Silver")]
+            case .spectrum: [t("Black"), t("Blue"), t("Red"), t("Magenta"), t("Green"), t("Cyan"), t("Yellow"), t("White"), t("Bright blue"), t("Bright red"), t("Bright magenta"), t("Bright green"), t("Bright cyan"), t("Bright yellow"), t("Bright white")]
             }
         }
 

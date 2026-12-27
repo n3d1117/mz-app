@@ -220,14 +220,14 @@ final class HomeScreen: CanvasPage {
         if let note, note.path == path, note.zoom == zoom { return (note.ink, note.height) }
         func link(_ text: String, _ show: String) -> Markdown.Span { Markdown.Span(text: text, link: URL(string: "/replies?show=" + show, relativeTo: MZClient.site)) }
         let spans: [Markdown.Span] = switch path {
-        case "/saved": [Markdown.Span(text: "No bookmarks yet. Use the bookmark beside a story or comment to save it here.")]
-        case "/activity": [Markdown.Span(text: "You haven’t posted yet.")]
-        case "/replies?show=unread": [Markdown.Span(text: "You’re caught up. "), link("See my comments", "comments")]
-        case "/replies?show=comments": [Markdown.Span(text: "You haven’t commented yet. "), link("See replies to your stories", "all")]
-        case "/replies?show=subscribed": [Markdown.Span(text: "New top-level comments on posts you subscribe to will appear here.")]
+        case "/saved": [Markdown.Span(text: t("No bookmarks yet. Use the bookmark beside a story or comment to save it here."))]
+        case "/activity": [Markdown.Span(text: t("You haven’t posted yet."))]
+        case "/replies?show=unread": [Markdown.Span(text: t("You’re caught up. ")), link(t("See my comments"), "comments")]
+        case "/replies?show=comments": [Markdown.Span(text: t("You haven’t commented yet. ")), link(t("See replies to your stories"), "all")]
+        case "/replies?show=subscribed": [Markdown.Span(text: t("New top-level comments on posts you subscribe to will appear here."))]
         case "/replies?show=subscribed&manage=1":
-            [Markdown.Span(text: "You’re not subscribed to any posts. Choose "), Markdown.Span(text: "Subscribe", style: .bold), Markdown.Span(text: " above a post’s comments.")]
-        default: [Markdown.Span(text: "Replies to your stories, comments and subscribed posts will appear here.")]
+            [Markdown.Span(text: t("You’re not subscribed to any posts. Choose ")), Markdown.Span(text: t("Subscribe"), style: .bold), Markdown.Span(text: t(" above a post’s comments."))]
+        default: [Markdown.Span(text: t("Replies to your stories, comments and subscribed posts will appear here."))]
         }
         var flow = Flow(zoom)
         flow.y = 56
@@ -298,9 +298,9 @@ final class HomeScreen: CanvasPage {
 
     private var emptyMessage: String? {
         if search != nil { return nil }
-        if path.hasPrefix("/u/") { return show == "stories" ? "No stories yet." : show == "comments" ? "No comments yet." : "Nothing here yet." }
-        if community != nil, show == "comments" { return "No comments yet." }
-        return path == "/comments" ? "Nothing here yet." : "No stories yet."
+        if path.hasPrefix("/u/") { return show == "stories" ? t("No stories yet.") : show == "comments" ? t("No comments yet.") : t("Nothing here yet.") }
+        if community != nil, show == "comments" { return t("No comments yet.") }
+        return path == "/comments" ? t("Nothing here yet.") : t("No stories yet.")
     }
 
     /// Rows only appear once their glyphs are in the atlas, so drawing never waits for rasterization.
@@ -430,14 +430,14 @@ final class HomeScreen: CanvasPage {
             shifts.removeAll()
         }
         pagingFailed = true
-        if rows.isEmpty { message = "Tap to retry" }
+        if rows.isEmpty { message = t("Tap to retry") }
     }
 
     func retry() {
         guard pagingFailed else { return }
         pagingFailed = false
         isRetrying = true
-        if rows.isEmpty { message = "Retrying…" }
+        if rows.isEmpty { message = t("Retrying…") }
         loadNext(next ?? path)
     }
 
@@ -671,7 +671,7 @@ final class HomeScreen: CanvasPage {
         (rows.map(\.row) + (staging ?? []).map(\.row) + incoming).compactMap { row in change(row.item).map { ($0, row.place) } }
     }
 
-    private func save(_ i: Int, _ isSaved: Bool) -> Menu.Item { .tap("save.\(i)", title: isSaved ? "Remove Bookmark" : "Save", symbol: isSaved ? "bookmark.slash" : "bookmark") }
+    private func save(_ i: Int, _ isSaved: Bool) -> Menu.Item { .tap("save.\(i)", title: isSaved ? t("Remove Bookmark") : t("Save"), symbol: isSaved ? "bookmark.slash" : "bookmark") }
 
     func menu(for id: String) -> Menu? {
         if let url = links[id] { return Menu(items: [.opener(id, url), .copyLink(url), .share(url)]) }
@@ -684,7 +684,7 @@ final class HomeScreen: CanvasPage {
             let text: [Menu.Item] = row.live ? [.copyText(row.body.plain.trimmingCharacters(in: .whitespacesAndNewlines))] : []
             let link = row.comment.storyID.map { Site.comment(row.id, story: $0) }
             guard let link else { return text.isEmpty ? nil : Menu(items: text) }
-            return Menu(items: [.open] + text + (row.live ? (row.comment.canReply ? [.tap("reply.\(i)", title: "Reply", symbol: "arrowshape.turn.up.left")] : [])
+            return Menu(items: [.open] + text + (row.live ? (row.comment.canReply ? [.tap("reply.\(i)", title: t("Reply"), symbol: "arrowshape.turn.up.left")] : [])
                 + [save(i, row.comment.isSaved)] + Menu.changes(String(i), row.comment.canEdit, row.comment.canAnonymize, row.comment.canDelete, row.comment.report) : []) + [.copyLink(link), .share(link)])
         case .subscription: return nil
         }
@@ -738,8 +738,8 @@ final class HomeScreen: CanvasPage {
                     link("title.\(i)", Site.item(target), subscription.title.offsetBy(dx: 0, dy: y + top), label: row.label, pen)
                 }
                 let button = subscription.unsubscribe.offsetBy(dx: 0, dy: y + top)
-                pen.text("Unsubscribe", x: button.minX, middle: button.midY, .regular, zoom(14), pen.theme.active)
-                pen.hit("unsubscribe.\(i)", button.insetBy(dx: -8, dy: 0), label: "Unsubscribe from " + row.label, z: 1, radius: 4)
+                pen.text(t("Unsubscribe"), x: button.minX, middle: button.midY, .regular, zoom(14), pen.theme.active)
+                pen.hit("unsubscribe.\(i)", button.insetBy(dx: -8, dy: 0), label: t("Unsubscribe from ") + row.label, z: 1, radius: 4)
             }
             if row.key == selected, pressedID != id { pen.highlight(rect, strength: Float(strength)) }
         }
@@ -751,10 +751,10 @@ final class HomeScreen: CanvasPage {
             pen.reactionTip(c, tip.n, reactionsTop: rowTop(i) + top + rows[i].row.commentTop + c.headingHeight + CommentLayout.gap + c.bodyHeight)
         }
         if next != nil, !rows.isEmpty {
-            let label = pagingFailed ? "Tap to retry" : isRetrying ? "Retrying…" : "More →"
+            let label = pagingFailed ? t("Tap to retry") : isRetrying ? t("Retrying…") : t("More →")
             pen.text(label, x: 25, middle: contentHeight - 25 + top, .mono, zoom.bar(13), pen.theme.active)
             pen.hit(pagingFailed ? "retry" : "more", CGRect(x: 0, y: bottom + top, width: width, height: Self.pagerHeight),
-                    label: pagingFailed ? "Retry loading more" : "Load more", radius: 0)
+                    label: pagingFailed ? t("Retry loading more") : t("Load more"), radius: 0)
         }
         if let search, showsAnswer { search.drawMessage(pen, width: width, y: top + headerHeight) }
         if let note = emptyNote {
@@ -835,7 +835,7 @@ final class HomeScreen: CanvasPage {
         }
         pen.hit("profile", CGRect(x: 0, y: y, width: width, height: header.profile == nil ? header.height : header.bar), role: .heading, label: header.label, isInteractive: false)
         if let bio = header.bio, let text = header.profile?.bio { pen.hit("bio", bio.offsetBy(dx: 0, dy: y), role: .staticText, label: text, isInteractive: false) }
-        if let edit = header.edit { link("profile.edit", MZClient.site.appending(path: "account"), edit.offsetBy(dx: 0, dy: y), label: "Edit profile", pen, z: 2) }
+        if let edit = header.edit { link("profile.edit", MZClient.site.appending(path: "account"), edit.offsetBy(dx: 0, dy: y), label: t("Edit profile"), pen, z: 2) }
         for link in header.ink.links { self.link("plink.\(link.id)", link.url, link.rect.offsetBy(dx: 0, dy: y), label: link.label, pen) }
         for (n, tab) in header.tabs.enumerated() {
             pen.hit("ptab.\(n)", tab.rect.offsetBy(dx: 0, dy: y), role: .tab, label: tab.title, radius: 0, isSelected: tab.current)
@@ -860,7 +860,7 @@ final class HomeScreen: CanvasPage {
         let top = y + row.commentTop
         pen.commentHead(c, top: top, id: String(i))
         if let rect = c.author, let name = c.comment.author?.name { link("author.\(i)", Site.profile(name), rect.offsetBy(dx: 0, dy: top), label: name, pen) }
-        if let rect = c.context, let story = c.comment.storyID { link("context.\(i)", Site.comment(c.id, story: story), rect.offsetBy(dx: 0, dy: top), label: "View in context", pen) }
+        if let rect = c.context, let story = c.comment.storyID { link("context.\(i)", Site.comment(c.id, story: story), rect.offsetBy(dx: 0, dy: top), label: t("View in context"), pen) }
         pen.changes(String(i), edit: c.edit, anonymize: c.anonymize, delete: c.delete, isStory: false, dy: top)
         let bodyTop = top + c.headingHeight + CommentLayout.gap
         pen.ink(c.body, dy: bodyTop, shifts: shifts("row.\(i)", c.body))
@@ -876,7 +876,7 @@ final class HomeScreen: CanvasPage {
             pen.fill(CGRect(x: 0, y: y, width: 3, height: row.height - 1), theme.active)
             pen.fill(badge, Theme.sun)
             pen.icon(.pin, zoom(13), at: CGPoint(x: left + zoom(10.5), y: badge.midY), Theme.night)
-            pen.text("Pinned", x: left + zoom(20), middle: badge.midY, .monoBold, zoom(12), Theme.night)
+            pen.text(t("Pinned"), x: left + zoom(20), middle: badge.midY, .monoBold, zoom(12), Theme.night)
         }
         pen.fill(CGRect(x: 0, y: y + row.height - 1, width: width, height: 1), theme.line)
 
@@ -975,14 +975,14 @@ struct Pen {
         func rect(_ p: CGPoint) -> CGRect { CGRect(x: p.x - size.width / 2, y: p.y - size.height / 2, width: size.width, height: size.height) }
         switch ballot.state {
         case .guest:
-            hit("up.\(id)", rect(up), label: "Log in to upvote", z: 3, radius: 4)
-            hit("down.\(id)", rect(down), label: "Log in to downvote", z: 3, radius: 4)
+            hit("up.\(id)", rect(up), label: t("Log in to upvote"), z: 3, radius: 4)
+            hit("down.\(id)", rect(down), label: t("Log in to downvote"), z: 3, radius: 4)
         case .open:
-            hit("up.\(id)", rect(up), label: "Upvote for 2 streetcred", z: 3, radius: 4)
-            hit("down.\(id)", rect(down), label: "Downvote for \(ballot.cost) streetcred", z: 3, radius: 4)
+            hit("up.\(id)", rect(up), label: t("Upvote for 2 streetcred"), z: 3, radius: 4)
+            hit("down.\(id)", rect(down), label: t("Downvote for \(ballot.cost) streetcred"), z: 3, radius: 4)
         case .undo:
             let undo = ballot.mark == .down ? "down" : "up"
-            hit("\(undo).\(id)", rect(ballot.mark == .down ? down : up), label: "Undo vote for a refund of \(ballot.cost) streetcred", z: 3, radius: 4)
+            hit("\(undo).\(id)", rect(ballot.mark == .down ? down : up), label: t("Undo vote for a refund of \(ballot.cost) streetcred"), z: 3, radius: 4)
         case .locked, .disabled: break
         }
     }
@@ -1046,7 +1046,7 @@ extension Pen {
 
     private func own(x: CGFloat, y: CGFloat) {
         var x = x
-        for (id, title) in [("account.saved", "Saved"), ("account.posts", "Your posts"), ("account.logout", "Log out")] {
+        for (id, title) in [("account.saved", t("Saved")), ("account.posts", t("Your posts")), ("account.logout", t("Log out"))] {
             let w = ctx.atlas.measureWidth(text: title, role: .monoMedium, sizePt: 13)
             text(title, x: x, middle: y + 19.5, .monoMedium, 13, Theme.nightText)
             hit(id, CGRect(x: x - 10, y: y, width: w + 20, height: 39), label: title, radius: 0, tint: Theme.nightText)
@@ -1066,15 +1066,15 @@ extension Pen {
         cancel.alpha *= Float(max(0, 1 - 2 * rest))
         let menu = state.showsTabs && !Dropdown.followed.isEmpty, row = Pen.tabRow(width: width, zoom: zoom, atlas: atlas, menu: menu)
         let hasChat = state.community == nil, shift: CGFloat = hasChat ? 32 : 0
-        let isMember = if case .guest = Session.shared.state { false } else { true }, isShort = isMember && width <= 420, submit: CGFloat = isShort ? 28 : 84.2
+        let isMember = if case .guest = Session.shared.state { false } else { true }, isShort = isMember && width <= 420, submit: CGFloat = isShort ? 28 : 37.2 + atlas.measureWidth(text: t("Submit"), role: .monoMedium, sizePt: 13)
         let extent = 56 + shift + submit + (isMember && state.showsInbox ? 38 : 12), far = isWide ? width - 10 : width
         var end = far
         switch Session.shared.state {
         case .guest:
-            let login = atlas.measureWidth(text: "Log in", role: .monoMedium, sizePt: 13)
+            let login = atlas.measureWidth(text: t("Log in"), role: .monoMedium, sizePt: 13)
             end = far - 26 - login
-            pen.text("Log in", x: end + 13, middle: middle, .monoMedium, 13, Theme.nightText)
-            pen.hit("login", CGRect(x: end, y: y, width: 26 + login, height: high), label: "Log in", radius: 0, tint: Theme.nightText)
+            pen.text(t("Log in"), x: end + 13, middle: middle, .monoMedium, 13, Theme.nightText)
+            pen.hit("login", CGRect(x: end, y: y, width: 26 + login, height: high), label: t("Log in"), radius: 0, tint: Theme.nightText)
         case .pending: break
         case .member(let account): end = pen.account(account, width: far, tools: extent + (isWide ? row.end + 44 : 0), y: middle - 19.5)
         }
@@ -1087,28 +1087,28 @@ extension Pen {
                 ctx.addRect(CGRect(x: left + 29, y: middle - 15, width: 12, height: 12), radiusPt: 6, fill: Theme.night, opacity: idle.alpha, clipPt: clip, layer: .cards)
                 ctx.addRect(CGRect(x: left + 31, y: middle - 13, width: 8, height: 8), radiusPt: 4, fill: Color(0x6cf4b4), opacity: idle.alpha, clipPt: clip, layer: .cards)
             }
-            if searching == nil { pen.hit("chat", CGRect(x: left + 6, y: y, width: 38, height: high), label: ChatPulse.isActive ? "Home chat, active" : "Home chat", radius: 0, tint: Theme.nightText) }
+            if searching == nil { pen.hit("chat", CGRect(x: left + 6, y: y, width: 38, height: high), label: ChatPulse.isActive ? t("Home chat, active") : t("Home chat"), radius: 0, tint: Theme.nightText) }
         }
         if searching != nil {
             cancel.icon(.close, 16, at: CGPoint(x: left + 27, y: middle), Theme.sun)
-            cancel.text("Cancel", x: left + 43, middle: middle, .monoMedium, 13, Theme.sun)
-            pen.hit("search", CGRect(x: left + 6, y: y, width: 98, height: high), label: "Cancel search", highlights: highlights, radius: 0, tint: Theme.nightText)
+            cancel.text(t("Cancel"), x: left + 43, middle: middle, .monoMedium, 13, Theme.sun)
+            pen.hit("search", CGRect(x: left + 6, y: y, width: 98, height: high), label: t("Cancel search"), highlights: highlights, radius: 0, tint: Theme.nightText)
         } else {
-            pen.hit("search", CGRect(x: left + 6 + (hasChat ? 38 : 0), y: y, width: hasChat ? 36 : 42, height: high), label: "Search stories", radius: 0, tint: Theme.nightText)
+            pen.hit("search", CGRect(x: left + 6 + (hasChat ? 38 : 0), y: y, width: hasChat ? 36 : 42, height: high), label: t("Search stories"), radius: 0, tint: Theme.nightText)
         }
         idle.icon(.search, 18, at: CGPoint(x: left + 27 + shift, y: middle), Theme.nightText)
         idle.fill(CGRect(x: left + 58 + shift, y: middle - 10.5, width: submit, height: 25), Theme.sunShadow)
         idle.fill(CGRect(x: left + 56 + shift, y: middle - 12.5, width: submit, height: 25), Theme.sun)
         idle.icon(.plus, 16, at: CGPoint(x: left + (isShort ? 70 : 69) + shift, y: middle), Theme.night)
-        if !isShort { idle.text("Submit", x: left + 84 + shift, middle: middle, .monoMedium, 13, Theme.night) }
+        if !isShort { idle.text(t("Submit"), x: left + 84 + shift, middle: middle, .monoMedium, 13, Theme.night) }
         if searching == nil {
-            pen.hit("submit", CGRect(x: left + 50 + shift, y: y, width: submit + 10, height: high), label: "Submit to " + Site.scope(state.community?.name ?? ""), radius: 0, tint: Theme.nightText)
+            pen.hit("submit", CGRect(x: left + 50 + shift, y: y, width: submit + 10, height: high), label: t("Submit to ") + Site.scope(state.community?.name ?? ""), radius: 0, tint: Theme.nightText)
         }
         if case .member(let account) = Session.shared.state, state.showsInbox {
             let mail = left + 56 + shift + submit + 18
             idle.icon(.mail, 16, at: CGPoint(x: mail, y: middle), account.unread > 0 ? Theme.unread : Theme.nightText)
             if searching == nil {
-                pen.hit("inbox", CGRect(x: mail - 16, y: y, width: 34, height: high), label: account.unread == 0 ? "Replies" : "\(account.unread) unread \(account.unread == 1 ? "reply" : "replies")",
+                pen.hit("inbox", CGRect(x: mail - 16, y: y, width: 34, height: high), label: account.unread == 0 ? t("Replies") : t("\(account.unread) unread replies"),
                         radius: 0, tint: Theme.nightText)
             }
         }
@@ -1156,6 +1156,6 @@ extension Pen {
         Dropdown.theme = x
         pen.icon(light ? .sun : .moon, 18, at: CGPoint(x: x, y: line), isOpen ? Theme.sun : Theme.nightText)
         pen.hit("dropdown.theme", CGRect(x: x - 20, y: tabs, width: 40, height: high), role: .popUpButton,
-                label: "Theme: " + mode.title + (mode == .system ? light ? " (light)" : " (dark)" : ""), value: isOpen ? "expanded" : "collapsed", radius: 0, tint: Theme.nightText)
+                label: t("Theme: ") + mode.title + (mode == .system ? " (" + (light ? t("light") : t("dark")) + ")" : ""), value: isOpen ? "expanded" : "collapsed", radius: 0, tint: Theme.nightText)
     }
 }

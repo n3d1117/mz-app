@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import MZCore
 import ZeroKitCore
 
 /// The wait before another post, which locks only the buttons that publish. Nothing is sent again on its own.
@@ -13,7 +14,7 @@ final class PostLock {
         let isSplit: Bool
     }
 
-    private static let lead = "You can post again in"
+    private static let lead = t("You can post again in")
     private var left: String?
     var isOn: Bool { left != nil }
     /// The wait began or ended, which moves what is below.
@@ -44,7 +45,7 @@ final class PostLock {
     }
 
     private func show(_ seconds: Int) {
-        let fresh = seconds > 0 ? "\(seconds >= 60 ? "\(seconds / 60) min \(seconds % 60) sec" : seconds == 1 ? "1 second" : "\(seconds) seconds")." : nil, wasOn = isOn
+        let fresh = seconds > 0 ? (seconds >= 60 ? t("\(seconds / 60) min \(seconds % 60) sec") : t("\(seconds) seconds")) + "." : nil, wasOn = isOn
         guard fresh != left else { return }
         left = fresh
         if isOn == wasOn { ticked() } else { changed() }
@@ -52,7 +53,7 @@ final class PostLock {
 
     func room(_ width: CGFloat, _ size: CGFloat) -> Room {
         let lead = Fonts.width(Self.lead + " ", .digits, size), size = size * min(1, width / lead), line = size * 1.5
-        let isSplit = lead + Fonts.width("59 min 59 sec.", .digits, size) > width
+        let isSplit = lead + Fonts.width(t("\(59) min \(59) sec") + ".", .digits, size) > width
         return Room(size: size, line: line, height: isSplit ? line * 2 : line, isSplit: isSplit)
     }
 
