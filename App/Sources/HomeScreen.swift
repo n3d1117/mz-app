@@ -1022,8 +1022,12 @@ extension Pen {
             if Sprites.avatars[key] == nil { Sprites.avatars[key] = avatar }
             x -= 35
             image(key, 28, at: CGPoint(x: x + 14, y: middle))
+            if account.hasNotice {
+                fill(CGRect(x: x + 20, y: middle - 16, width: 10, height: 10), Theme.night)
+                fill(CGRect(x: x + 22, y: middle - 14, width: 6, height: 6), Theme.unread)
+            }
         }
-        hit("account", CGRect(x: x - 6, y: y, width: width - x + 6, height: 39), role: opens ? .button : .staticText, label: account.name, value: "\(balance) streetcred", isInteractive: opens, radius: 0, tint: Theme.nightText)
+        hit("account", CGRect(x: x - 6, y: y, width: width - x + 6, height: 39), role: opens ? .button : .staticText, label: account.name, value: t("\(balance) streetcred") + (account.hasNotice ? ". " + t("You have a moderation notice") : ""), isInteractive: opens, radius: 0, tint: Theme.nightText)
         return x - 6
     }
 

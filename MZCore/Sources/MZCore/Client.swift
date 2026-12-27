@@ -300,6 +300,12 @@ public struct MZClient: Sendable {
     public func account() async throws -> AccountPage { try MZParser.account(try await load("/account")) }
     public func ledger(_ path: String) async throws -> LedgerPage { try MZParser.ledger(try await load(path)) }
 
+    public func cards(_ path: String = "/account/cards") async throws -> CardsPage { try MZParser.cards(try await load(path)) }
+    public func acknowledge(_ notice: String, csrf: String) async throws { _ = try await write("/account/cards", [("csrf", csrf), ("op", "ack"), ("notice", notice)]) }
+    public func appeal(_ card: Card.Appeal, _ note: String, csrf: String) async throws {
+        _ = try await write("/account/cards", [("csrf", csrf), ("op", "appeal"), ("sub", card.sub), ("id", card.id), ("note", note)])
+    }
+
     /// Replaces the avatar the member saw when the drawing started.
     public func saveAvatar(_ art: Artwork, replacing stored: String, csrf: String) async throws {
         _ = try await answer("/account/avatar", [("csrf", csrf), ("action", "save"), ("previous", stored), ("art", art.code)], status: 204)

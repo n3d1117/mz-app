@@ -51,6 +51,9 @@ struct FormLayout {
         flow.ink.texts.append(StoryRow.Text(string: string, x: x, baseline: middle + size * 0.35, role: role, size: size, tone: tone))
     }
 
+    /// What VoiceOver reads for pieces drawn on their own.
+    mutating func describe(_ text: String, _ rect: CGRect) { labels.append((text, rect, .staticText)) }
+
     @discardableResult mutating func link(_ id: String, _ string: String, x: CGFloat, middle: CGFloat, size: CGFloat, font: FontRole = .regular) -> CGFloat {
         let wide = Fonts.width(string, font, size)
         piece(string, x: x, middle: middle, font, size, .active)

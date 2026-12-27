@@ -697,6 +697,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
             case "saved" where path.count == 1 && query.isEmpty: self = .page("/saved")
             case "account" where path.count == 1 && query.isEmpty: self = .page(url.fragment() == "avatar" ? "/account#avatar" : "/account")
             case "account" where path == ["account", "streetcred"] && query.isEmpty: self = .page("/account/streetcred")
+            case "account" where path == ["account", "cards"] && query.isEmpty: self = .page("/account/cards")
             case "activity" where path.count == 1 && query.isEmpty: self = .page("/activity")
             case "replies" where path.count == 1:
                 let show = query.first { $0.name == "show" }?.value ?? "all"
@@ -740,9 +741,15 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
                     browse(url)
                 }
             }
+        case nil where url.host() == MZClient.site.host() && (url.path() == "/cards" || url.path().hasPrefix("/u/") && url.fragment() == "moderation"):
+            visit(url.path() + (url.query(percentEncoded: true).map { "?" + $0 } ?? "") + (url.fragment(percentEncoded: true).map { "#" + $0 } ?? ""))
         case nil: browse(url)
         }
     }
+
+    /// A page only the site has, signed in.
+    func visit(_ path: String) { present(LoginViewController(path) { [weak self] in self?.visited() }.framed, animated: true) }
+    func visited() {}
 
     func showInPlace(_ id: Int, comment: Int?, newest: Bool) -> Bool { false }
 
@@ -838,6 +845,7 @@ class CanvasViewController: UIViewController, UIScrollViewDelegate, ZeroKitIOSPa
         if path == "/communities" { return CommunitiesViewController() }
         if path == "/chat" { return ChatViewController() }
         if path == "/account/streetcred" { return LedgerViewController() }
+        if path == "/account/cards" { return CardsViewController() }
         if path.hasPrefix("/account") { return AccountViewController(editing: path.hasSuffix("#avatar")) }
         guard path.split(separator: "?").first == "/search" else { return HomeViewController(path: path) }
         return HomeViewController(search: Search(query: URLComponents(string: path)?.queryItems?.first { $0.name == "q" }?.value))

@@ -29,7 +29,7 @@ nonisolated struct LeadBody {
 }
 
 nonisolated struct Ink {
-    enum Fill { case tint, border, active, line, highlight, sun, paper }
+    enum Fill { case tint, border, active, line, highlight, sun, paper, ink, yellow, red }
 
     struct Box {
         var rect: CGRect

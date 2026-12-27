@@ -226,7 +226,9 @@ struct PageParser {
         let spent = try s.integer()
         var profile = Profile(author: author, joined: joined, storyCount: stories, commentCount: comments, spent: spent,
                               spentIsMinimum: s.pos < s.end && s[s.pos] == UInt8(ascii: "+"), moderates: [])
-        guard let end = s.find("role=\"navigation\"", from: s.pos) else { throw .missing("Profile posts", offset: s.pos) }
+        let standing = s.find("<section class=\"profile-cards\"", from: s.pos), after = standing.flatMap { s.find("</section>", from: $0) }
+        if let standing, let after { profile.standing = try self.standing(standing, after) }
+        guard let end = s.find("role=\"navigation\"", from: after ?? s.pos) else { throw .missing("Profile posts", offset: s.pos) }
         profile.isOwn = s.find("<a href=\"/account\">", from: s.pos, to: end) != nil
         if let bio = s.find("<div class=\"bio\">", from: s.pos, to: end), let close = s.find("</div>", from: bio, to: end) {
             var b = s.slice(bio, close)
@@ -242,6 +244,97 @@ struct PageParser {
         }
         s.pos = end
         return ProfilePage(profile: profile, feed: try feedItems())
+    }
+
+    private func standing(_ from: Int, _ to: Int) throws(ParseError) -> Standing {
+        var a = s.slice(from, to), standing = Standing(audience: "", scopes: [], links: [])
+        try a.require("<small>")
+        standing.audience = s.text(try a.take(until: "</small>"))
+        let list = s.find("<div class=\"panel-links\"", from: from, to: to)
+        while let row = s.find("<div class=\"scope-status\">", from: a.pos, to: list ?? to), let end = s.find("</div>", from: row, to: to) {
+            var r = s.slice(row, end)
+            try r.require("<strong>")
+            let name = plain(try r.take(until: "</strong>"))
+            func label() throws(ParseError) -> (String, Bool) {
+                try r.require("<span class=\"card-label ")
+                let isClear = s.find("clear", from: r.pos, to: try r.take(until: ">").upperBound) != nil
+                return (s.text(try r.take(until: "</span>")), !isClear)
+            }
+            let warnings = try label(), ban = try label()
+            guard let link = try links(r.pos, end).first else { throw .missing("card history", offset: r.pos) }
+            standing.scopes.append(.init(name: name, warnings: warnings.0, hasWarnings: warnings.1, ban: ban.0, isBanned: ban.1, link: link))
+            a.pos = end
+        }
+        if let list { standing.links = try links(list, to) }
+        return standing
+    }
+
+    /// A fragment's text without its tags, on one line.
+    private func plain(_ range: Range<Int>) -> String {
+        s.text(range).replacing(/<[^>]*>/, with: "").split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+
+    mutating func cards() throws(ParseError) -> CardsPage {
+        guard case .member(let viewer) = try viewer() else { throw .missing("account", offset: s.pos) }
+        try s.require("<main id=\"main\">")
+        try s.require("<h1>")
+        let title = s.text(try s.take(until: "</h1>"))
+        try s.require("<div class=\"card-desk\">")
+        try s.require("<p>")
+        var page = CardsPage(title: title, rules: s.text(try s.take(until: "</p>")), notice: nil, cards: [], next: nil, csrf: viewer.csrf)
+        var next = s.find("<article class=\"case-row\">", from: s.pos)
+        if let ack = s.find("name=\"notice\" value=\"", from: s.pos, to: next) {
+            s.pos = ack
+            try s.require("value=\"")
+            page.notice = s.text(try s.take(until: "\""))
+        }
+        while let start = next {
+            guard let end = s.find("</article>", from: start) else { throw .missing("</article>", offset: start) }
+            page.cards.append(try card(s.slice(start, end), to: end))
+            s.pos = end
+            next = s.find("<article class=\"case-row\">", from: end)
+        }
+        page.next = try pager().next
+        return page
+    }
+
+    private func card(_ row: Scanner, to end: Int) throws(ParseError) -> Card {
+        var a = row
+        try a.require("<strong class=\"card-label ")
+        let isYellow = s.has("yellow", at: a.pos)
+        try a.require(">")
+        let label = s.text(try a.take(until: "</strong>"))
+        try a.require("<span>")
+        let reason = s.text(try a.take(until: "</span>"))
+        try a.require("<small>")
+        let stamp = s.text(try a.take(until: "</small>"))
+        try a.require("<p>")
+        let line = try a.take(until: "</p>"), link = s.find("<a href=\"", from: line.lowerBound, to: line.upperBound)
+        var status = plain(line.lowerBound..<(link ?? line.upperBound))
+        while status.hasSuffix("·") || status.hasSuffix(" ") { status.removeLast() }
+        var card = Card(isYellow: isYellow, label: label, reason: reason, stamp: stamp, status: status, link: try link.map { at throws(ParseError) in try links(at, line.upperBound) }?.first, notes: [], appeal: nil)
+        let form = s.find("<details>", from: a.pos, to: end)
+        while let next = s.find("<p", from: a.pos, to: form ?? end) {
+            a.pos = next
+            try a.require(">")
+            var note = Card.Note(title: nil, text: ""), body = try a.take(until: "</p>")
+            if s.has("<strong>", at: body.lowerBound) {
+                var b = s.slice(body.lowerBound + 8, body.upperBound)
+                note.title = s.text(try b.take(until: "</strong>"))
+                try b.require("<br>")
+                body = b.pos..<body.upperBound
+            }
+            note.text = s.text(body)
+            card.notes.append(note)
+        }
+        if let form {
+            a.pos = form
+            try a.require("name=\"sub\" value=\"")
+            let sub = s.text(try a.take(until: "\""))
+            try a.require("name=\"id\" value=\"")
+            card.appeal = .init(sub: sub, id: s.text(try a.take(until: "\"")))
+        }
+        return card
     }
 
     mutating func viewer() throws(ParseError) -> Viewer {
@@ -261,7 +354,9 @@ struct PageParser {
         try s.require("data-balance>")
         let balance = try s.integer()
         let held = s.skip("<form hidden id=\"visit\"") && s.skip("data-held=\"") ? try s.integer() : 0
-        return .member(Account(name: name, avatar: picture, balance: balance, held: held, csrf: csrf, followed: followed, unread: unread))
+        let main = s.find("<main", from: s.pos)
+        let hasNotice = main != nil && s.find("<a class=\"review-alert\" href=\"/account/cards\"", from: s.pos, to: main) != nil
+        return .member(Account(name: name, avatar: picture, balance: balance, held: held, csrf: csrf, followed: followed, unread: unread, hasNotice: hasNotice))
     }
 
     /// The header's Communities menu, which the site renders only for members who follow something.
@@ -328,7 +423,7 @@ struct PageParser {
         s.pos = stories
         try s.require("account-security")
         let telegram: AccountPage.Telegram = s.find("action=\"/telegram/unlink\"", from: s.pos) != nil ? .linked : s.find("action=\"/telegram/link\"", from: s.pos) != nil ? .available : .unavailable
-        return AccountPage(name: viewer.name, avatar: picture, balance: viewer.balance, csrf: viewer.csrf, notices: notices, moderation: powers, drawing: drawing, profile: profile,
+        return AccountPage(name: viewer.name, avatar: picture, balance: viewer.balance, csrf: viewer.csrf, notices: notices, moderation: powers, hasNotice: viewer.hasNotice, drawing: drawing, profile: profile,
                            ledger: ledger, held: held, hasWelcomeGift: gift, isFounder: founder, telegram: telegram)
     }
 
@@ -346,6 +441,10 @@ struct PageParser {
     /// The links of a `panel-links` row.
     private func links(_ from: Int) throws(ParseError) -> [AccountPage.Link] {
         guard let close = s.find("</div>", from: from) else { throw .missing("</div>", offset: from) }
+        return try links(from, close)
+    }
+
+    private func links(_ from: Int, _ close: Int) throws(ParseError) -> [AccountPage.Link] {
         var row = s.slice(from, close), links: [AccountPage.Link] = []
         while row.skip("<a href=\"") {
             let path = s.text(try row.take(until: "\""))

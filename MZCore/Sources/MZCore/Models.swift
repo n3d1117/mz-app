@@ -267,6 +267,23 @@ public struct Profile: Sendable, Hashable {
     public var moderates: [String]
     /// Whether the viewer can edit it.
     public var isOwn = false
+    public var standing: Standing?
+}
+
+/// What only moderators see on a profile: the member's warnings and bans, by community.
+public struct Standing: Sendable, Hashable {
+    public struct Scope: Sendable, Hashable {
+        public var name: String
+        public var warnings: String
+        public var hasWarnings: Bool
+        public var ban: String
+        public var isBanned: Bool
+        public var link: AccountPage.Link
+    }
+
+    public var audience: String
+    public var scopes: [Scope]
+    public var links: [AccountPage.Link]
 }
 
 public struct ProfilePage: Sendable, Hashable {
@@ -305,6 +322,8 @@ public struct Account: Sendable, Hashable {
     /// The communities in the header menu, in the site's order.
     public var followed: [String]
     public var unread = 0
+    /// Whether a moderator's notice waits to be read.
+    public var hasNotice = false
 }
 
 /// The member's `/account` page.
@@ -323,6 +342,7 @@ public struct AccountPage: Sendable, Hashable {
     /// Nominations and privacy requests.
     public var notices: [Link] = []
     public var moderation: [Link] = []
+    public var hasNotice = false
     /// Nil once a moderator has disabled avatar editing.
     public var drawing: Drawing?
     /// Nil once a moderator has disabled profile editing.
@@ -369,6 +389,40 @@ public struct LedgerPage: Sendable, Hashable {
     public var held: Int
     public var previous: String?
     public var next: String?
+}
+
+/// A yellow or red card, in the site's own words.
+public struct Card: Sendable, Hashable {
+    public struct Note: Sendable, Hashable {
+        public var title: String?
+        public var text: String
+    }
+
+    public var isYellow: Bool
+    public var label: String
+    public var reason: String
+    public var stamp: String
+    public var status: String
+    public var link: AccountPage.Link?
+    public var notes: [Note]
+    /// What an appeal must name. Nil when there can't be one.
+    public var appeal: Appeal?
+
+    public struct Appeal: Sendable, Hashable {
+        public var sub: String
+        public var id: String
+    }
+}
+
+/// The member's own `/account/cards` page.
+public struct CardsPage: Sendable, Hashable {
+    public var title: String
+    public var rules: String
+    /// The last notice, until the member marks it as read.
+    public var notice: String?
+    public var cards: [Card]
+    public var next: String?
+    public var csrf: String
 }
 
 /// A new access key, which counts once the member confirms having saved it.

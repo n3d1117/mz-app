@@ -33,6 +33,9 @@ extension Pen {
             case .highlight: theme.highlight
             case .sun: Theme.sun
             case .paper: theme.paper
+            case .ink: theme.ink
+            case .yellow: Color(0xffe168)
+            case .red: Color(0xed5751)
             }
             let rect = box.rect.offsetBy(dx: 0, dy: dy)
             if box.round {

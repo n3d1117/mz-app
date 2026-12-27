@@ -506,3 +506,40 @@ struct ItalianTests {
         #expect(try MZParser.feed(html(italian)) == MZParser.feed(html(english)))
     }
 }
+
+struct CardTests {
+    private let header = #"<div class="tools"><a id="inbox" data-csrf="c"></a><a class="login" href="/account">"# + avatar + #"<span>ned</span><b><span data-balance>7</span></b></a></div>"#
+    private let alert = #"<a class="review-alert" href="/account/cards"><span>New</span></a>"#
+
+    @Test func notices() throws {
+        let html = header + alert + #"<main id="main"><section class="panel"><h1>My notices</h1><div class="card-desk"><p>Three &amp; out.</p>"#
+            + #"<form method="post" action="/account/cards"><input type="hidden" name="csrf" value="c"><input type="hidden" name="notice" value="12"></form>"#
+            + #"<article class="case-row"><div class="panel-links"> <strong class="card-label yellow">Yellow card</strong> <span>/music · Spam</span> <small>#3 · 18 Dec 2026</small></div>"#
+            + "<p>Until 18 Mar 2027\n       · <a href=\"/item/7#c9\">comment #9</a>\n</p><p class=\"case-text\">be nice\n&lt;3</p>"
+            + #"<details><summary>Appeal</summary><form><input type="hidden" name="sub" value="music"><input type="hidden" name="id" value="3"><p>x</p></form></details></article>"#
+            + #"<article class="case-row"><strong class="card-label auto">Third yellow</strong><span>Home · Other</span><small>#2 · 1 Dec 2026</small><p>Permanent </p><p>The automatic ban was lifted.</p>"#
+            + #"<p class="case-text"><strong>Appeal · pending</strong><br>please</p></article><div class="pager"><a href="/account/cards?page=2">More →</a></div></div></section></main>"#
+        let page = try MZParser.cards(Array(html.utf8))
+        #expect(page.title == "My notices" && page.rules == "Three & out." && page.notice == "12" && page.csrf == "c" && page.next == "/account/cards?page=2")
+        #expect(page.cards == [
+            Card(isYellow: true, label: "Yellow card", reason: "/music · Spam", stamp: "#3 · 18 Dec 2026", status: "Until 18 Mar 2027", link: .init(title: "comment #9", path: "/item/7#c9"),
+                 notes: [.init(title: nil, text: "be nice\n<3")], appeal: .init(sub: "music", id: "3")),
+            Card(isYellow: false, label: "Third yellow", reason: "Home · Other", stamp: "#2 · 1 Dec 2026", status: "Permanent", link: nil,
+                 notes: [.init(title: nil, text: "The automatic ban was lifted."), .init(title: "Appeal · pending", text: "please")], appeal: nil),
+        ])
+        guard case .member(let account) = try MZParser.viewer(Array(html.utf8)) else { Issue.record("guest"); return }
+        #expect(account.hasNotice)
+        let empty = header + #"<main id="main"><h1>My notices</h1><div class="card-desk"><p>Rules</p><p class="empty">None.</p></div></main>"#
+        #expect(try MZParser.cards(Array(empty.utf8)).cards.isEmpty)
+    }
+
+    @Test func standing() throws {
+        let section = #"<section class="profile-cards" id="moderation"><h2><span class="mod-badge">PRIVATE</span> Moderation <small>Only admins</small></h2>"#
+            + #"<div class="scope-status"><strong>Home <small>site-wide</small></strong> <span class="card-label yellow">2/3 active</span> <span class="card-label red clear">No ban</span> <a href="/cards?sub=&amp;name=remo#history">View history (2) →</a></div>"#
+            + #"<div class="panel-links" role="navigation"><a href="/u/remo?scopes=2#moderation">More →</a></div></section>"#
+        let page = try MZParser.profile(Array(profile.replacingOccurrences(of: "<div role=", with: section + "<div role=").utf8)).profile
+        #expect(page.standing == Standing(audience: "Only admins", scopes: [.init(name: "Home site-wide", warnings: "2/3 active", hasWarnings: true, ban: "No ban", isBanned: false, link: .init(title: "View history (2) →", path: "/cards?sub=&name=remo#history"))],
+                                          links: [.init(title: "More →", path: "/u/remo?scopes=2#moderation")]))
+        #expect(!page.author.isModerator)
+    }
+}

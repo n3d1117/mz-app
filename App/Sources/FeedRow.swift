@@ -197,10 +197,11 @@ nonisolated struct ProfileHeader {
         avatar = author.avatar.map { "avatar\($0.hashValue)" }
         portrait = author.avatar.map { ($0, PixelArt.avatar($0, size: zoom.icon(48), scale: scale)) }
         let joined = StoryRow.day(profile.joined), spent = "\(profile.spent)\(profile.spentIsMinimum ? "+" : "")"
-        func plural(_ n: Int, _ one: String, _ many: String) -> String { "\(n) \(n == 1 ? one : many)" }
-        label = [author.name as String?, author.isModerator ? "moderator" : nil, "joined \(joined)", plural(profile.storyCount, "story", "stories"),
-                 plural(profile.commentCount, "comment", "comments"), "\(profile.spentIsMinimum ? "at least " : "")\(profile.spent) streetcred spent",
-                 profile.moderates.isEmpty ? nil : "Moderates " + profile.moderates.map(Site.scope).joined(separator: ", ")]
+        let stories = t("\(profile.storyCount) stories"), comments = t("\(profile.commentCount) comments")
+        func rest(_ text: String) -> String { String(text.drop { $0 != " " }) }
+        label = [author.name as String?, author.isModerator ? t("moderator") : nil, t("joined \(joined)"), stories,
+                 comments, profile.spentIsMinimum ? t("at least \(profile.spent) streetcred spent") : t("\(profile.spent) streetcred spent"),
+                 profile.moderates.isEmpty ? nil : t("Moderates ") + profile.moderates.map(Site.scope).joined(separator: ", ")]
             .compactMap(\.self).joined(separator: ", ")
 
         var x = zoom.edge + side + 12, room = zoom.measure(width - zoom.edge - x)
@@ -235,10 +236,10 @@ nonisolated struct ProfileHeader {
             }
         }
         let units: [(pieces: [Piece], gap: CGFloat)] = [
-            ([.text("Joined \(joined)", .regular)], 0),
-            ([.text("\(profile.storyCount)", .bold), .text(profile.storyCount == 1 ? " story" : " stories", .regular)], 16),
-            ([.text("\(profile.commentCount)", .bold), .text(profile.commentCount == 1 ? " comment" : " comments", .regular)], 12),
-            ([.text(spent + " ", .bold), .coin, .text(" spent", .regular)], 12),
+            ([.text(t("Joined \(joined)"), .regular)], 0),
+            ([.text("\(profile.storyCount)", .bold), .text(rest(stories), .regular)], 16),
+            ([.text("\(profile.commentCount)", .bold), .text(rest(comments), .regular)], 12),
+            ([.text(spent + " ", .bold), .coin, .text(t(" spent"), .regular)], 12),
         ]
         var cursor = x
         for (n, unit) in units.enumerated() {
@@ -296,6 +297,11 @@ nonisolated struct ProfileHeader {
             flow.line(spans, x: x, width: room, tone: .muted, size: 14, leading: 21)
             y = flow.y
         }
+        if let standing = profile.standing {
+            y = max(y, 17 + side) + 17
+            flow.ink.boxes.append(Ink.Box(rect: CGRect(x: 0, y: y, width: width, height: 1), fill: .line))
+            y = Self.standing(standing, &flow, x: zoom.edge, y: y + 12, width: width - 2 * zoom.edge) - 5
+        }
         bar = max(y, 17 + side) + 17
 
         let base = path.split(separator: "?").first.map(String.init) ?? path
@@ -315,6 +321,46 @@ nonisolated struct ProfileHeader {
         ink = flow.ink
         height = tabsTop + 34 + line + 1
         tabSize = size
+    }
+
+    /// What only the moderators of the member's communities see.
+    private static func standing(_ standing: Standing, _ flow: inout Flow, x: CGFloat, y: CGFloat, width: CGFloat) -> CGFloat {
+        let zoom = flow.zoom, size = zoom(14), line = zoom(21), end = x + width
+        func text(_ s: String, _ x: CGFloat, _ middle: CGFloat, _ role: FontRole, _ size: CGFloat, _ tone: StoryRow.Tone) {
+            flow.ink.texts.append(StoryRow.Text(string: s, x: x, baseline: middle + size * 0.35, role: role, size: size, tone: tone))
+        }
+        let badge = t("PRIVATE"), wide = Fonts.width(badge, .monoBold, zoom(10)) + zoom(8.8)
+        flow.ink.boxes.append(Ink.Box(rect: CGRect(x: x, y: y + line / 2 - zoom(7.5), width: wide, height: zoom(15)), fill: .active))
+        text(badge, x + zoom(4.4), y + line / 2, .monoBold, zoom(10), .paper)
+        text(t("Moderation"), x + wide + 8, y + line / 2, .bold, size, .ink)
+        flow.y = y + line + 4
+        flow.line([Markdown.Span(text: standing.audience)], x: x, width: width, tone: .muted, size: 12, leading: 18)
+        flow.y += 6
+        func url(_ path: String) -> URL? { URL(string: path, relativeTo: MZClient.site)?.absoluteURL }
+        for (n, scope) in standing.scopes.enumerated() {
+            if n > 0 { flow.ink.boxes.append(Ink.Box(rect: CGRect(x: x, y: flow.y, width: width, height: 1), fill: .line)) }
+            flow.y += 8
+            let link = Fonts.width(scope.link.title, .regular, size), isBeside = Fonts.width(scope.name, .bold, size) + 12 + link <= width, top = flow.y
+            text(Fonts.fit(scope.name, .bold, size, in: width), x, top + line / 2, .bold, size, .ink)
+            if !isBeside { flow.y += line }
+            flow.line([Markdown.Span(text: scope.link.title, link: url(scope.link.path))], x: isBeside ? end - link : x, width: link + 1, size: 14, leading: 21)
+            var at = x
+            for (label, isLit, kind) in [(scope.warnings, scope.hasWarnings, Ink.Swatch.yellow), (scope.ban, scope.isBanned, .red)] {
+                let role = isLit ? FontRole.semibold : .regular, wide = zoom.icon(12) + 8 + Fonts.width(label, role, size)
+                if at == x { flow.y += 4 } else if at + wide > end {
+                    at = x
+                    flow.y += line + 4
+                }
+                flow.ink.boxes += Ink.card(isLit ? kind : .clear, x: at, middle: flow.y + line / 2, zoom: zoom)
+                text(label, at + zoom.icon(12) + 8, flow.y + line / 2, role, size, isLit ? .ink : .muted)
+                at += wide + 16
+            }
+            flow.y += line + 8
+        }
+        if !standing.links.isEmpty {
+            flow.line(standing.links.flatMap { [Markdown.Span(text: $0.title, link: url($0.path)), Markdown.Span(text: "   ")] }.dropLast(), x: x, width: width, size: 14, leading: 21)
+        }
+        return flow.y
     }
 
     var glyphs: [StoryRow.Text] {

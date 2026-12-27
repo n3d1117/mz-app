@@ -56,6 +56,7 @@ final class AccountScreen: CanvasPage {
     private var origin: CGFloat = 0
     private var width: CGFloat = 0
     private var needsLayout = true
+    private var hasNotice = false
 
     init(zoom: Zoom, scrollView: UIScrollView) {
         self.zoom = zoom
@@ -155,6 +156,7 @@ final class AccountScreen: CanvasPage {
         (icons, coins, taps, portrait, table) = ([], [], [], nil, nil)
         (ends, sections) = ([:], [:])
         form.flow.y = 17
+        if hasNotice { alert(&form) }
         heading(&form)
         overview(page, &form)
         editorTop = form.flow.y
@@ -162,6 +164,8 @@ final class AccountScreen: CanvasPage {
             editor.layout(x: form.x, width: form.width, zoom: zoom)
             form.flow.y += editor.height + 21
         }
+        links([("cards", nil, t("My moderation notices"))], &form)
+        form.flow.y += 21
         if !page.moderation.isEmpty {
             title(t("Moderation"), &form)
             form.flow.y += 8
@@ -230,6 +234,21 @@ final class AccountScreen: CanvasPage {
             links(items, &form)
         }
         form.flow.y += 15
+    }
+
+    private func alert(_ form: inout FormLayout) {
+        let size = zoom(14), line = zoom(18.2), text = t("You have a moderation notice"), read = t("Read notice →"), top = form.flow.y, box = form.flow.ink.boxes.count
+        form.box(.zero, .highlight)
+        form.flow.y += 10
+        form.flow.line([Markdown.Span(text: text)], x: form.x + 12, width: form.width - 24, role: .monoBold, size: 14, leading: 18.2)
+        let wide = Fonts.width(read, .monoBold, size), isBeside = Fonts.width(text, .monoBold, size) + 12 + wide <= form.width - 24
+        if !isBeside { form.flow.y += line + 4 }
+        form.piece(read, x: isBeside ? form.x + form.width - 12 - wide : form.x + 12, middle: form.flow.y - line / 2, .monoBold, size, .active)
+        form.flow.y += 10
+        let rect = CGRect(x: form.x, y: top, width: form.width, height: form.flow.y - top)
+        form.flow.ink.boxes[box].rect = rect
+        taps.append(Tap(id: "cards", label: text + ". " + read, rect: rect, radius: 0))
+        form.flow.y += 17
     }
 
     private func overview(_ page: AccountPage, _ form: inout FormLayout) {
@@ -499,6 +518,8 @@ final class AccountScreen: CanvasPage {
 
     func step(dt: Float, viewportPt: CGSize, safeArea: UIEdgeInsets, now: CFTimeInterval) -> Bool {
         editor?.develop()
+        let hasNotice = if case .member(let account) = Session.shared.state { account.hasNotice } else { false }
+        if hasNotice != self.hasNotice { (self.hasNotice, needsLayout) = (hasNotice, true) }
         // What arrives mid-scroll waits for the page to rest.
         if width != viewportPt.width || needsLayout && !scrollView.isDragging && !scrollView.isDecelerating {
             needsLayout = false

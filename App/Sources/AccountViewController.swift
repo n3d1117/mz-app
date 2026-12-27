@@ -295,6 +295,7 @@ final class AccountViewController: CanvasViewController {
         case "retry": load()
         case "saved", "replies": open(MZClient.site.appending(path: id))
         case "posts": open(MZClient.site.appending(path: "activity"))
+        case "cards": open(MZClient.site.appending(path: "account/cards"))
         case "edit": toggleEditor(!screen.isEditing)
         case "profile.save": saveProfile()
         case "logout": confirmLogOut()
@@ -321,11 +322,7 @@ final class AccountViewController: CanvasViewController {
         }
     }
 
-    /// A page only the site has, signed in.
-    private func visit(_ path: String) {
-        let site = LoginViewController(path) { [weak self] in self?.load() }
-        present(site.framed, animated: true)
-    }
+    override func visited() { load() }
 
     private func copy(_ secret: String?) {
         guard let secret else { return }
