@@ -63,19 +63,20 @@ struct PageParser {
             s.pos = span + 6
             description = s.text(try s.take(until: "</span>"))
         }
-        try s.require("<span>Opened ")
-        let opened = s.text(try s.take(until: "</span>"))
+        try s.require("<div class=\"sub-details\">")
+        try s.require("<span>")
+        let opened = String(s.text(try s.take(until: "</span>")).drop { !$0.isNumber })
         try s.require("<ul class=\"sub-founders\">")
         guard let end = s.find("</ul>", from: s.pos) else { throw .missing("</ul>", offset: s.pos) }
         var founders: [CommunityInfo.Founder] = []
         while let item = s.find("<li>", from: s.pos, to: end) {
             let close = s.find("</li>", from: item, to: end) ?? end
-            let creator = s.find("<small>[creator]</small>", from: item, to: close) != nil
+            let creator = s.find("<small>[creator]</small>", or: "<small>[creatore]</small>", from: item, to: close) != nil
             if let link = s.find("<a class=\"author\" href=\"/u/", from: item, to: close) {
                 s.pos = link + 27
                 let name = s.text(try s.take(until: "\""))
                 founders.append(.init(name: name, avatar: try avatar(), isCreator: creator))
-            } else if s.find("[deleted]", from: item, to: close) != nil {
+            } else if s.find("[deleted]", or: "[eliminato]", from: item, to: close) != nil {
                 founders.append(.init(name: "[deleted]", avatar: nil, isCreator: creator))
             }
             s.pos = close
@@ -197,11 +198,11 @@ struct PageParser {
         header.commentCount = try s.integer()
         header.story?.commentCount = header.commentCount
         guard let list = s.find("<section class=\"comments\"", from: s.pos) else { throw .missing("comments", offset: s.pos) }
-        header.isClosed = s.find("This discussion is closed.", from: s.pos, to: list) != nil
+        header.isClosed = s.find("This discussion is closed.", or: "La discussione è chiusa.", from: s.pos, to: list) != nil
         if s.find("action=\"/story/subscribe\"", from: s.pos, to: list) != nil {
             header.isSubscribed = s.find("value=\"unsubscribe\"", from: s.pos, to: list) != nil
         }
-        header.isLimited = s.find("You can earn more after midnight UTC.", from: s.pos, to: list) != nil
+        header.isLimited = s.find("You can earn more after midnight UTC.", or: "Potrai guadagnarne altri dopo la mezzanotte UTC.", from: s.pos, to: list) != nil
         header.duplicate = duplicate
         s.pos = list
         return header
@@ -225,8 +226,8 @@ struct PageParser {
         let spent = try s.integer()
         var profile = Profile(author: author, joined: joined, storyCount: stories, commentCount: comments, spent: spent,
                               spentIsMinimum: s.pos < s.end && s[s.pos] == UInt8(ascii: "+"), moderates: [])
-        guard let end = s.find("aria-label=\"Profile posts\"", from: s.pos) else { throw .missing("Profile posts", offset: s.pos) }
-        profile.isOwn = s.find("<a href=\"/account\">Edit profile", from: s.pos, to: end) != nil
+        guard let end = s.find("role=\"navigation\"", from: s.pos) else { throw .missing("Profile posts", offset: s.pos) }
+        profile.isOwn = s.find("<a href=\"/account\">", from: s.pos, to: end) != nil
         if let bio = s.find("<div class=\"bio\">", from: s.pos, to: end), let close = s.find("</div>", from: bio, to: end) {
             var b = s.slice(bio, close)
             if b.skip("<p dir=\"auto\">") { profile.bio = s.text(try b.take(until: "</p>")) }
@@ -303,7 +304,7 @@ struct PageParser {
         s.pos = settings
         var profile: AccountPage.ProfileForm?
         try s.require("id=\"public-profile\"")
-        let recent = s.find("<h2>Recent streetcred</h2>", from: s.pos)
+        let recent = s.find("<h2>Recent streetcred</h2>", or: "<h2>Movimenti recenti</h2>", from: s.pos)
         guard let recent else { throw .missing("Recent streetcred", offset: s.pos) }
         if s.find("<form class=\"stack\" id=\"profile-form\"", from: s.pos, to: recent) != nil {
             try s.require("name=\"version\" value=\"")
@@ -317,10 +318,11 @@ struct PageParser {
         s.pos = recent
         let ledger = try ledger()
         guard let stories = s.find("id=\"story-links\"", from: s.pos) else { throw .missing("story-links", offset: s.pos) }
-        let gift = s.find("one-time welcome gift", from: s.pos, to: stories) != nil, founder = s.find("action=\"/send\"", from: s.pos, to: stories) != nil
+        let gift = s.find("one-time welcome gift", or: "per darti il benvenuto", from: s.pos, to: stories) != nil, founder = s.find("action=\"/send\"", from: s.pos, to: stories) != nil
         var held = 0
-        if let note = s.find("<p>Another ", from: s.pos, to: stories) {
-            s.pos = note + 11
+        if let note = s.find("<p data-holds", from: s.pos, to: stories) {
+            s.pos = note
+            try s.require("<span>")
             held = try s.integer()
         }
         s.pos = stories
@@ -333,8 +335,8 @@ struct PageParser {
     mutating func ledgerPage() throws(ParseError) -> LedgerPage {
         guard case .member(let viewer) = try viewer() else { throw .missing("account", offset: s.pos) }
         var held = 0
-        if let top = s.find("Available <strong>", from: s.pos), let end = s.find("</p>", from: top), let note = s.find("</strong> · ", from: top, to: end) {
-            s.pos = note + "</strong> · ".utf8.count
+        if s.skip("<span data-holds") {
+            try s.require("<span>")
             held = try s.integer()
         }
         let ledger = try ledger(), pages = try pager()
@@ -354,11 +356,11 @@ struct PageParser {
     }
 
     private mutating func ledger() throws(ParseError) -> Ledger {
-        try s.require("Earned today <strong>")
+        guard s.skip("Earned today <strong>", or: "Guadagnati oggi <strong>") else { throw .missing("Earned today", offset: s.pos) }
         let earned = try s.integer()
         try s.require(" / ")
         let limit = try s.integer(), line = try s.take(until: "</p>")
-        var ledger = Ledger(earned: earned, limit: limit, isLimited: s.find("Daily limit reached", from: line.lowerBound, to: line.upperBound) != nil, entries: [])
+        var ledger = Ledger(earned: earned, limit: limit, isLimited: s.find("Daily limit reached", or: "Limite giornaliero raggiunto", from: line.lowerBound, to: line.upperBound) != nil, entries: [])
         guard s.skip("<table class=\"ledger\"") else { return ledger }
         let body = try s.take(until: "</table>")
         var rows = s.slice(body.lowerBound, body.upperBound)
@@ -417,7 +419,7 @@ struct PageParser {
         }
         page.next = try pager().next
         var rules = s
-        if rules.skip("Opening a community takes <strong>") {
+        if rules.skip("Opening a community takes <strong>", or: "Per aprire una community servono <strong>") {
             page.votesRequired = try rules.integer()
         }
         while s.skip("<div class=\"proposal\">") {
@@ -441,7 +443,7 @@ struct PageParser {
         var p = s.slice(i, end), previous: String?, next: String?
         while p.skip("<a href=\"") {
             let path = s.text(try p.take(until: "\">"))
-            if s.has("More", at: p.pos) { next = path } else { previous = path }
+            if s.has("More", at: p.pos) || s.has("Altro", at: p.pos) { next = path } else { previous = path }
         }
         return (previous, next)
     }
@@ -484,7 +486,7 @@ struct PageParser {
         if let tag = a.find("<a class=\"tag\" href=\"/s/", from: a.pos, to: links), let q = a.index(of: 0x22, from: tag + 24) {
             story.community = s.text(tag + 24..<q)
         }
-        story.isEdited = a.find("<span>edited</span>", from: a.pos, to: links) != nil
+        story.isEdited = a.find("<span>edited</span>", or: "<span>modificato</span>", from: a.pos, to: links) != nil
         if let d = a.find("<a class=\"discussion\"", from: a.pos, to: links) {
             a.pos = d
             try a.require("aria-label=\"")
@@ -524,7 +526,7 @@ struct PageParser {
         try a.require("title=\"")
         let time = s.date(try a.take(until: "\""))
         guard let body = a.find("<div class=\"body", from: a.pos) else { throw .missing("body", offset: a.pos) }
-        let edited = a.find("<span>edited</span>", from: a.pos, to: body) != nil
+        let edited = a.find("<span>edited</span>", or: "<span>modificato</span>", from: a.pos, to: body) != nil
         let canEdit = a.find("href=\"/edit?id=", from: a.pos, to: body) != nil, canDelete = a.find("href=\"/delete?id=", from: a.pos, to: body) != nil
         let canAnonymize = a.find("href=\"/anonymize?id=", from: a.pos, to: body) != nil
         a.pos = body
@@ -538,8 +540,8 @@ struct PageParser {
         var comment = Comment(id: id, parentID: parent, depth: depth, status: .live, author: by, isOriginalPoster: original, isEdited: edited,
                               score: score, time: time, markdown: "", reactions: [], source: source, ballot: ballot)
         guard by != nil else {
-            if s.find("was deleted", from: text.lowerBound, to: text.upperBound) != nil { comment.status = .deleted }
-            else if s.find("by a moderator", from: text.lowerBound, to: text.upperBound) != nil { comment.status = .moderated }
+            if s.find("was deleted", or: "è stato eliminato", from: text.lowerBound, to: text.upperBound) != nil { comment.status = .deleted }
+            else if s.find("by a moderator", or: "un moderatore", from: text.lowerBound, to: text.upperBound) != nil { comment.status = .moderated }
             else { comment.status = .unavailable }
             return comment
         }
@@ -571,7 +573,7 @@ struct PageParser {
             var n = s.slice(i + needle.utf8CodeUnitCount, range.upperBound)
             return (try? n.integer()) ?? 0
         }
-        if has("value=\"undo\"") != nil { return Ballot(mark: mark, state: .undo, cost: number(after: "refund of ")) }
+        if has("value=\"undo\"") != nil { return Ballot(mark: mark, state: .undo, cost: max(number(after: "refund of "), number(after: "recupera "))) }
         if has("value=\"up\"") != nil { return Ballot(mark: mark, state: .open, cost: number(after: "data-cost=\"")) }
         if has("href=\"/login") != nil { return Ballot(mark: mark, state: .guest) }
         if has("<span") == nil, has("disabled") != nil { return Ballot(mark: mark, state: .disabled) }
@@ -633,7 +635,7 @@ struct PageParser {
     private func duplicate(before lead: Int) throws(ParseError) -> Duplicate? {
         guard let start = s.find("<aside class=\"notice duplicate\">", from: s.pos, to: lead) else { return nil }
         var a = s.slice(start, s.find("</aside>", from: start, to: lead) ?? lead)
-        var found = Duplicate(suggestsUpvote: a.find("Consider upvoting", from: start) != nil, title: "", url: "", text: "", isAnonymous: false, price: 0, confirmation: nil, reviewed: "")
+        var found = Duplicate(suggestsUpvote: a.find("Consider upvoting", or: "Puoi votare a favore", from: start) != nil, title: "", url: "", text: "", isAnonymous: false, price: 0, confirmation: nil, reviewed: "")
         guard a.skip("name=\"reviewed\" value=\"") else {
             if a.skip("<textarea"), a.skip(">") { found.text = s.text(try a.take(until: "</textarea>")) }
             return found
@@ -663,7 +665,7 @@ struct PageParser {
     mutating func editForm() throws(ParseError) -> EditForm {
         try s.require("<main id=\"main\">")
         let isStory = s.find("class=\"stack story-form\"", from: s.pos) != nil
-        var form = EditForm(id: 0, version: 0, isStory: isStory, title: "", url: nil, text: "", paid: 0, isPinned: s.find("This story will stay pinned", from: s.pos) != nil)
+        var form = EditForm(id: 0, version: 0, isStory: isStory, title: "", url: nil, text: "", paid: 0, isPinned: s.find("This story will stay pinned", or: "Il post resterà in evidenza", from: s.pos) != nil)
         if isStory {
             try s.require("name=\"title\"")
             try s.require("value=\"")

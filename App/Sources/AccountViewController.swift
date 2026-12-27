@@ -210,7 +210,7 @@ final class AccountViewController: CanvasViewController {
     }
 
     /// The site asks for a reload when something changed since the page was read.
-    private static func isConflict(_ notice: String) -> Bool { notice.localizedCaseInsensitiveContains("reload") }
+    private static func isConflict(_ notice: String) -> Bool { ["reload", "ricarica"].contains(where: notice.localizedCaseInsensitiveContains) }
 
     // MARK: Avatar
 

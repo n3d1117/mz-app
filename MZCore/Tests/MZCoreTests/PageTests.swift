@@ -126,7 +126,7 @@ private func story(_ id: Int, badge: String = "") -> String {
 }
 
 private let profile = #"<div class="bar profile">"# + avatar + #"<h1><span>remo</span></h1><time title="10 Dec 2026"></time>"#
-    + #"<span class="profile-stats"><strong>1</strong><strong>2</strong><strong>42+</strong></span><div aria-label="Profile posts">"#
+    + #"<span class="profile-stats"><strong>1</strong><strong>2</strong><strong>42+</strong></span><div role="navigation" aria-label="Profile posts">"#
     + story(1, badge: #"<span class="mod-badge">MOD</span>"#) + story(2) + "</div>"
 private let communities = #"<form class="community-search"></form><ol class="directory"><li><a href="/s/ai">ai</a><small>3 posts</small></li></ol>"#
     + "<p>Opening a community takes <strong>5 votes within 7 days</strong>.</p>"
@@ -227,7 +227,7 @@ struct PageTests {
         let page = try MZParser.profile(Array(profile.utf8))
         #expect(page.profile.spentIsMinimum)
         #expect(!page.profile.isOwn)
-        let own = profile.replacingOccurrences(of: "<div aria-label=", with: #"<a href="/account">Edit profile</a><div aria-label="#)
+        let own = profile.replacingOccurrences(of: "<div role=", with: #"<a href="/account">Edit profile</a><div role="#)
         #expect(try MZParser.profile(Array(own.utf8)).profile.isOwn)
         #expect(page.feed.stories.map(\.author.isModerator) == [true, false])
         #expect(page.feed.stories.allSatisfy { $0.author.avatar != nil })
@@ -466,10 +466,10 @@ struct AccountTests {
 
     @Test func held() throws {
         let page = accountPage()
-        let account = page.replacing(#"<h2 id="story-links">"#, with: #"<p>Another 250 streetcred is held for <a href="/communities">community proposals</a>.</p><h2 id="story-links">"#)
+        let account = page.replacing(#"<h2 id="story-links">"#, with: #"<p data-holds>Another <span>250</span> streetcred is held for <a href="/communities">community proposals</a>.</p><h2 id="story-links">"#)
         #expect(try MZParser.account(Array(account.utf8)).held == 250)
         #expect(try MZParser.account(Array(page.utf8)).held == 0)
-        let history = page.replacing("<p>Earned today", with: #"<p>Available <strong>42 <img class="coin"></strong> · 250 held</p><p>Earned today"#)
+        let history = page.replacing("<p>Earned today", with: #"<p>Available <strong>42 <img class="coin"></strong><span data-holds> · <span>250</span> held</span></p><p>Earned today"#)
         #expect(try MZParser.ledger(Array(history.utf8)).held == 250)
         #expect(try MZParser.ledger(Array(page.utf8)).held == 0)
     }
@@ -479,5 +479,30 @@ struct AccountTests {
         #expect(page.drawing == nil)
         #expect(page.profile == nil)
         #expect(page.ledger.entries.count == 3)
+    }
+}
+
+struct ItalianTests {
+    private func italian(_ html: String) -> [UInt8] {
+        let words = ["19 Dec 2026": "19 dic 2026", "18 Dec 2026": "18 dic 2026", "10 Dec 2026": "10 dic 2026", "More →": "Altro →", "this comment was deleted": "questo commento è stato eliminato",
+                     "this comment was hidden by a moderator": "un moderatore ha nascosto questo commento", "Recent streetcred": "Movimenti recenti", "Earned today": "Guadagnati oggi",
+                     "Daily limit reached": "Limite giornaliero raggiunto", "Opening a community takes": "Per aprire una community servono", "Profile posts": "Attività dell’utente"]
+        return Array(words.reduce(html) { $0.replacing($1.key, with: $1.value) }.utf8)
+    }
+
+    @Test func samePages() throws {
+        #expect(try MZParser.thread(italian(thread)) == MZParser.thread(Array(thread.utf8)))
+        #expect(try MZParser.profile(italian(profile)) == MZParser.profile(Array(profile.utf8)))
+        #expect(try MZParser.communities(italian(communities)) == MZParser.communities(Array(communities.utf8)))
+        #expect(try MZParser.account(italian(accountPage())) == MZParser.account(Array(accountPage().utf8)))
+        let feed = #"<main id="main">"# + story(1) + #"<div class="pager"><a href="/?page=1">← Previous</a><a href="/?page=3">More →</a></div>"#
+        #expect(try MZParser.feed(italian(feed)) == MZParser.feed(Array(feed.utf8)))
+        #expect(try MZParser.feed(italian(feed)).next == "/?page=3")
+    }
+
+    @Test(arguments: zip(["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"], ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]))
+    func months(italian: String, english: String) throws {
+        let html = { (month: String) in Array((#"<main id="main">"# + story(1).replacing("Dec", with: month)).utf8) }
+        #expect(try MZParser.feed(html(italian)) == MZParser.feed(html(english)))
     }
 }

@@ -17,6 +17,11 @@ struct Scanner {
         Self.search(base, from, to ?? end, needle.utf8Start, needle.utf8CodeUnitCount)
     }
 
+    /// The site is in English or Italian, as its founders choose.
+    func find(_ english: StaticString, or italian: StaticString, from: Int, to: Int? = nil) -> Int? {
+        find(english, from: from, to: to) ?? find(italian, from: from, to: to)
+    }
+
     /// `SIMD.min()` compiles to a scalar loop, 50 times slower than `simd_reduce_min`.
     static func search(_ base: UnsafePointer<UInt8>, _ from: Int, _ end: Int, _ needle: UnsafePointer<UInt8>, _ n: Int) -> Int? {
         var i = from
@@ -71,6 +76,8 @@ struct Scanner {
         pos = i + needle.utf8CodeUnitCount
         return true
     }
+
+    mutating func skip(_ english: StaticString, or italian: StaticString) -> Bool { skip(english) || skip(italian) }
 
     mutating func require(_ needle: StaticString) throws(ParseError) {
         if !skip(needle) { throw .missing("\(needle)", offset: pos) }
@@ -143,21 +150,21 @@ struct Scanner {
         var s = slice(r.lowerBound, r.upperBound)
         guard let day = try? s.integer(), s.pos + 9 <= s.end else { return nil }
         s.pos += 1
-        let key = UInt32(base[s.pos]) << 16 | UInt32(base[s.pos + 1]) << 8 | UInt32(base[s.pos + 2])
+        let key = UInt32(base[s.pos]) << 16 | UInt32(base[s.pos + 1]) << 8 | UInt32(base[s.pos + 2]) | 0x202020
         let month: Int
         switch key {
-        case 0x4a616e: month = 1
-        case 0x466562: month = 2
-        case 0x4d6172: month = 3
-        case 0x417072: month = 4
-        case 0x4d6179: month = 5
-        case 0x4a756e: month = 6
-        case 0x4a756c: month = 7
-        case 0x417567: month = 8
-        case 0x536570: month = 9
-        case 0x4f6374: month = 10
-        case 0x4e6f76: month = 11
-        case 0x446563: month = 12
+        case 0x6a616e, 0x67656e: month = 1
+        case 0x666562: month = 2
+        case 0x6d6172: month = 3
+        case 0x617072: month = 4
+        case 0x6d6179, 0x6d6167: month = 5
+        case 0x6a756e, 0x676975: month = 6
+        case 0x6a756c, 0x6c7567: month = 7
+        case 0x617567, 0x61676f: month = 8
+        case 0x736570, 0x736574: month = 9
+        case 0x6f6374, 0x6f7474: month = 10
+        case 0x6e6f76: month = 11
+        case 0x646563, 0x646963: month = 12
         default: return nil
         }
         s.pos += 4
