@@ -255,7 +255,7 @@ public final class ZeroKitMacCanvasView: NSView, CALayerDelegate {
     public var menuItems: (String) -> [NSMenuItem] = { _ in [] }
 
     public override func menu(for event: NSEvent) -> NSMenu? {
-        guard let region = region(event), case let items = menuItems(region.id), !items.isEmpty else { return nil }
+        guard let region = lastScene?.hitTest(pointPt: convert(event.locationInWindow, from: nil), includeNonInteractive: true), case let items = menuItems(region.id), !items.isEmpty else { return nil }
         let menu = NSMenu()
         items.forEach(menu.addItem)
         return menu

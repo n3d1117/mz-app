@@ -133,6 +133,7 @@ nonisolated enum PixelArt {
     /// The room's own icons, each on the grid the site draws it on.
     private static let chatIcons: [String: (units: CGFloat, path: String)] = [
         "save": (20, "M1 1h15v1h1v1h1v1h1v15H1zM5 1v7h10V1zm6 1h2v5h-2zM4 11v7h12v-7zm2 2h8v1H6zm0 2h8v1H6z"),
+        "picture": (20, "M0 2h20v16H0zM2 4v12h16V4zM4 6h3v3H4zM3 14h1v-1h1v-1h1v-1h2v1h1v-1h1v-1h1V9h1V8h2v1h1v1h1v1h1v4H3z"),
         "speaker": (20, "M1 7h4V6h1V5h1V4h1V3h2v14H8v-1H7v-1H6v-1H5v-1H1zM12 6h2v2h1v4h-1v2h-2v-2h1V8h-1zM15 3h2v2h1v2h1v6h-1v2h-1v2h-2v-2h1v-2h1V7h-1V5h-1z"),
         "silenced": (20, "M3 5h3v1h1v1h1v4H7v1H6v1H3v-1H2v-1H1V7h1V6h1zM2 14h5v1h2v1h1v3H0v-4h2z"
             + "M10 1h9v1h1v9h-1v1h-5l-3 3v-3H9V2h1zM11 3h2v1h1v1h1V4h1V3h2v2h-1v1h-1v1h1v1h1v2h-2V9h-1V8h-1v1h-1v1h-2V8h1V7h1V6h-1V5h-1z"),

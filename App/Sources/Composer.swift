@@ -180,7 +180,15 @@ final class TextArea: UITextView, UITextViewDelegate, FormField {
         return false
     }
 
+    /// Takes pasted pictures, where the page wants them.
+    var pasted: (([@Sendable () async -> Data?]) -> Void)?
+
+    override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
+        action == #selector(paste(_:)) && pasted != nil && isEditable && UIPasteboard.general.hasImages || super.canPerformAction(action, withSender: sender)
+    }
+
     override func paste(_ sender: Any?) {
+        if let pasted, UIPasteboard.general.hasImages, case let photos = PhotoPicker.photos(in: UIPasteboard.general.itemProviders), !photos.isEmpty { return pasted(photos) }
         isBreaking = true
         super.paste(sender)
         isBreaking = false

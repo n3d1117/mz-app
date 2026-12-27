@@ -121,6 +121,7 @@ nonisolated struct ChatRow {
     private(set) var fold: CGRect?
     /// Where a folded message is cut.
     private(set) var cut: CGFloat?
+    private(set) var photo: CGRect?
     private(set) var isAddressed = false
     private(set) var height: CGFloat = 0
     private(set) var time = ""
@@ -136,7 +137,7 @@ nonisolated struct ChatRow {
     var tint: Int { ChatText.color(row.name) }
     var avatarCenter: CGPoint { CGPoint(x: left - 6 - zoom.icon(10), y: 2 + line / 2 + 0.9) }
     var label: String {
-        isMark ? row.text : row.isNews ? "From Home, \(row.text), \(time)" : row.isRemoved ? "Message removed, \(time)" : ([row.name + ":", row.text, time] + chips.map { "\($0.kind.title) \($0.count)" + ($0.isMine ? ", including yours" : "") }).joined(separator: " ")
+        isMark ? t("New messages") : row.isNews ? t("From Home, \(row.text), \(time)") : row.isRemoved ? t("Message removed") + ", \(time)" : ([row.name + ":", row.summary, time] + chips.map { "\($0.kind.title) \($0.count)" + ($0.isMine ? ", " + t("including yours") : "") }).joined(separator: " ")
     }
 
     @concurrent static func make(_ keys: [Key]) async -> [ChatRow] { keys.map(ChatRow.init) }
@@ -153,7 +154,7 @@ nonisolated struct ChatRow {
         left = pad + zoom.icon(20) + 6
         time = Self.clock(key.row.time, zone: key.style.zone)
         height = 2
-        defer { plain = String(plain.split(whereSeparator: \.isWhitespace).joined(separator: " ").prefix(160)) }
+        defer { plain = String(ChatPhoto.text(plain, key.row.photo).split(whereSeparator: \.isWhitespace).joined(separator: " ").prefix(160)) }
         if isMark {
             height = 21 + zoom.bar(14)
         } else if key.row.isNews {
@@ -163,6 +164,7 @@ nonisolated struct ChatRow {
             height += 2
         } else {
             message(right: key.style.width - pad - 33)
+            if let photo = key.row.photo { show(photo, right: key.style.width - pad - 33) }
         }
     }
 
@@ -309,6 +311,14 @@ nonisolated struct ChatRow {
         let home = t("FROM HOME").reduce(CGFloat(0)) { $0 + Fonts.width(String($1), .monoBold, zoom(12)) + 0.42 } + 6
         flow([.atom(.home, home), .text(row.text, .medium, .accent, link: (url, 0)), .atom(.external, 7 + Fonts.width("↗\u{FE0E}", .mono, zoom(16))), timeAtom], x: left, right: right, size: 14)
         height += 2
+    }
+
+    /// Below the message and its fold.
+    private mutating func show(_ photo: ChatPhoto, right: CGFloat) {
+        let scale = min(1, zoom.icon(176) / CGFloat(photo.width), zoom.icon(116) / CGFloat(photo.height), (right - left) / CGFloat(photo.width))
+        let rect = CGRect(x: left + 1, y: height + 4, width: max(28, (CGFloat(photo.width) * scale).rounded()), height: max(28, (CGFloat(photo.height) * scale).rounded()))
+        self.photo = rect
+        height = rect.maxY + 7
     }
 
     private mutating func message(right: CGFloat) {

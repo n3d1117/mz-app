@@ -227,7 +227,7 @@ final class AvatarEditor {
         struct Problem: Error { let message: String }
 
         let size: CGSize
-        fileprivate let image: CGImage
+        fileprivate let bitmap: Bitmap
         /// Smaller copies, so that every frame of a drag reads about as many pixels at any zoom.
         fileprivate let samples: [CGImage]
 
@@ -239,34 +239,14 @@ final class AvatarEditor {
             let long = max(width, height), short = min(width, height)
             let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true,
                                             kCGImageSourceThumbnailMaxPixelSize: min(long, (long * 1536 + short - 1) / short)]
-            guard let source = CGImageSourceCreateWithData(data as CFData, nil), let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).flatMap({ flat($0) })
-            else { throw Problem(message: "Could not read that photo. Try a different PNG or JPEG.") }
-            return Photo(size: CGSize(width: image.width, height: image.height), image: image, samples: [256, 512, 1024].compactMap { flat(image, short: $0) })
-        }
-
-        /// Decoded, over white like the site's canvas.
-        private nonisolated static func flat(_ image: CGImage, short: Int = .max) -> CGImage? {
-            let scale = min(1, CGFloat(short) / CGFloat(min(image.width, image.height)))
-            let rect = CGRect(x: 0, y: 0, width: max(1, (CGFloat(image.width) * scale).rounded()), height: max(1, (CGFloat(image.height) * scale).rounded()))
-            guard let c = CGContext(data: nil, width: Int(rect.width), height: Int(rect.height), bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                                    bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else { return nil }
-            c.setFillColor(gray: 1, alpha: 1)
-            c.fill(rect)
-            c.interpolationQuality = .high
-            c.draw(image, in: rect)
-            return c.makeImage()
-        }
-
-        func texture(_ device: any MTLDevice) -> (any MTLTexture)? {
-            let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: image.width, height: image.height, mipmapped: false)
-            guard let bytes = image.dataProvider?.data, let texture = device.makeTexture(descriptor: descriptor) else { return nil }
-            texture.replace(region: MTLRegionMake2D(0, 0, image.width, image.height), mipmapLevel: 0, withBytes: CFDataGetBytePtr(bytes), bytesPerRow: image.bytesPerRow)
-            return texture
+            guard let source = CGImageSourceCreateWithData(data as CFData, nil), let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).flatMap({ Bitmap.flat($0) })
+            else { throw Problem(message: t("Could not read that photo. Try a different PNG or JPEG.")) }
+            return Photo(size: CGSize(width: image.width, height: image.height), bitmap: Bitmap(image), samples: [256, 512, 1024].compactMap { Bitmap.flat(image, short: $0) })
         }
 
         /// The framed square at the size the pixelizer reads.
         fileprivate func samples(_ frame: CGRect) -> [UInt8] {
-            let side = Pixelizer.side, sample = samples.first { CGFloat($0.width) / size.width * frame.width >= 250 } ?? samples.last ?? image
+            let side = Pixelizer.side, sample = samples.first { CGFloat($0.width) / size.width * frame.width >= 250 } ?? samples.last ?? bitmap.image
             return [UInt8](unsafeUninitializedCapacity: side * side * 4) { buffer, count in
                 count = side * side * 4
                 let c = CGContext(data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -291,7 +271,7 @@ final class AvatarEditor {
         finishStroke()
         switch photo {
         case .success(let photo):
-            guard let texture = photo.texture(device) else { return }
+            guard let texture = photo.bitmap.texture(device) else { return }
             let before = crop?.before ?? art
             crop = Crop(photo: photo, texture: texture, before: before, center: CGPoint(x: photo.size.width / 2, y: photo.size.height / 2))
             tone = Pixelizer.Tone()

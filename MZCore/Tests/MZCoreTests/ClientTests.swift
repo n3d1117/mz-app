@@ -121,10 +121,13 @@ struct ClientTests {
 
     @Test func chatting() async throws {
         let body = #"{"Now":5,"Active":1,"Cursor":"2-0","First":"1-0","Revision":"r","More":false,"Lines":null,"Avatars":{}}"#
-        let page = try await posting(200, [:], body).chat(.send(text: "a+b & c", refs: "ned.0=1-0", nonce: "n"), cursor: "1-0", revision: "", csrf: "c")
+        let page = try await posting(200, [:], body).chat(.send(ChatMessage(text: "a+b & c", refs: "ned.0=1-0", nonce: "n", isPaid: true)), cursor: "1-0", revision: "", csrf: "c")
         #expect(page.cursor == "2-0" && page.lines.isEmpty && page.news == nil && page.balance == nil)
         var sent = PostPage.sent.withLock { $0 }
         #expect(sent.url.hasSuffix("/chat/sync") && sent.body == "csrf=c&revision=&cursor=1-0&op=send&text=a%2Bb%20%26%20c&refs=ned.0%3D1-0&cost=3&nonce=n")
+        _ = try await posting(200, [:], body).chat(.send(ChatMessage(text: "", nonce: "n", image: Data("jpeg".utf8))), cursor: "1-0", revision: "", csrf: "c")
+        let form = PostPage.sent.withLock { $0.body }
+        #expect(form.contains("name=\"nonce\"\r\n\r\nn\r\n") && form.contains("name=\"image\"; filename=\"chat.jpg\"\r\nContent-Type: image/jpeg\r\n\r\njpeg\r\n--") && !form.contains("name=\"cost\""))
         await #expect(throws: ChatError(status: 403, notice: "Banned.", wait: 60)) { _ = try await posting(403, ["Retry-After": "60"], "Banned.\n").chat(.react("1-0", nil), cursor: "", revision: "", csrf: "c") }
         sent = PostPage.sent.withLock { $0 }
         #expect(sent.body.hasSuffix("op=react&id=1-0&kind="))

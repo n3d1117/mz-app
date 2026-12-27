@@ -129,9 +129,9 @@ final class ChatRoom {
                 }
                 let isUnsure = if case .join = action { !(error is ChatError) } else { false }
                 if next == nil || isUnsure { log.pause() }
-                // The notice of a paid message stays until it is sent again.
-                let isPaid = if case .send(_, _, _?) = action { true } else { false }
-                if next == nil || !(error is ChatError) && !isPaid { isOffline = true }
+                // The notice of a message that must not go out twice stays until it is sent again.
+                let isKept = if case .send(let message) = action { message.nonce != nil } else { false }
+                if next == nil || !(error is ChatError) && !isKept { isOffline = true }
                 finished(action, Self.notice(error, action))
             }
             isBusy = false
@@ -152,13 +152,15 @@ final class ChatRoom {
         left()
     }
 
-    static let interrupted = "Connection interrupted. Reconnecting…"
-    static let unconfirmed = "No confirmation received. Retry this unchanged draft here within an hour to avoid a second charge."
+    static var interrupted: String { t("Connection interrupted. Reconnecting…") }
+    static func unconfirmed(_ message: ChatMessage) -> String {
+        message.isPaid ? t("No confirmation received. Retry this unchanged draft here within an hour to avoid a second charge.") : t("No confirmation received. Retry this same image here to avoid sending it twice.")
+    }
 
     private static func notice(_ error: any Error, _ action: ChatAction) -> String {
-        if let error = error as? ChatError { return error.isExpired ? "Your chat pass expired. Join again to participate." : error.notice }
-        if case .join = action { return "No confirmation received. Checking your chat pass…" }
-        if case .send(_, _, _?) = action { return unconfirmed }
+        if let error = error as? ChatError { return error.isExpired ? t("Your chat pass expired. Join again to participate.") : error.notice }
+        if case .join = action { return t("No confirmation received. Checking your chat pass…") }
+        if case .send(let message) = action, message.nonce != nil { return unconfirmed(message) }
         return interrupted
     }
 

@@ -3,7 +3,7 @@ import MZCore
 import AppKit
 
 @main
-final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSWindowDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, NSWindowDelegate, NSDraggingDestination {
     private static let shared = AppDelegate()
     private var window: NSWindow?
     private var navigation: Navigation? { (window?.contentViewController as? Shell)?.navigation }
@@ -49,6 +49,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         window.center()
         window.setFrameAutosaveName("Main")
         window.delegate = self
+        window.registerForDraggedTypes([.fileURL, .png, .tiff])
         self.window = window
         window.makeFirstResponder((navigation?.topViewController as? CanvasViewController)?.scrollView.content)
         window.makeKeyAndOrderFront(nil)
@@ -64,6 +65,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     /// A selection turns gray in a window that isn't in front.
     private func redraw() { (navigation?.topViewController as? CanvasViewController)?.canvas.requestRender() }
+
+    // MARK: Drops
+
+    private var chat: ChatViewController? { (page as? ChatViewController).flatMap { $0.takesPhotos ? $0 : nil } }
+    func draggingEntered(_ sender: any NSDraggingInfo) -> NSDragOperation { chat != nil && !PhotoPicker.photos(on: sender.draggingPasteboard).isEmpty ? .copy : [] }
+    func performDragOperation(_ sender: any NSDraggingInfo) -> Bool {
+        guard let chat else { return false }
+        chat.attach(PhotoPicker.photos(on: sender.draggingPasteboard))
+        return true
+    }
 
     // MARK: Menu
 

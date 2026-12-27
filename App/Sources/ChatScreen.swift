@@ -1,3 +1,4 @@
+import Metal
 import MZCore
 #if os(macOS)
 import AppKit
@@ -19,6 +20,7 @@ final class ChatScreen: CanvasPage {
     var needsHistory: () -> Void = {}
 
     let bar: ChatBar
+    let photos: ChatPhotos
     var zoom: Zoom
     private let scrollView: UIScrollView
     private(set) var rows: [ChatRow] = []
@@ -57,8 +59,9 @@ final class ChatScreen: CanvasPage {
     private(set) var isPinned = true
     private var isGliding = false
 
-    init(zoom: Zoom, scrollView: UIScrollView) {
+    init(zoom: Zoom, scrollView: UIScrollView, device: any MTLDevice) {
         (self.zoom, self.scrollView) = (zoom, scrollView)
+        photos = ChatPhotos(device)
         bar = ChatBar()
     }
 
@@ -447,7 +450,8 @@ final class ChatScreen: CanvasPage {
         for line in row.tail { write(line, pen) }
         for link in row.links { text.hit("link.\(id)|\(link.id)", link.rect.offsetBy(dx: 0, dy: y).insetBy(dx: -3, dy: 0), role: .link, label: link.label, z: 2, radius: 4) }
         guard !row.row.name.isEmpty else { return }
-        if isJoined { text.hit("nick." + id, row.nick.offsetBy(dx: 0, dy: y).insetBy(dx: -3, dy: -2), label: "Reply to \(row.row.name)", z: 1, radius: 4, tint: chat.names[row.tint]) }
+        if let photo = row.photo?.offsetBy(dx: 0, dy: y) { draw(photo, of: row, pen, chat) }
+        if isJoined { text.hit("nick." + id, row.nick.offsetBy(dx: 0, dy: y).insetBy(dx: -3, dy: -2), label: t("Reply to \(row.row.name)"), z: 1, radius: 4, tint: chat.names[row.tint]) }
         for (n, mention) in row.mentions.enumerated() where mention.isLinked {
             text.hit("mention.\(id)|\(n)", mention.rect.offsetBy(dx: 0, dy: y).insetBy(dx: -2, dy: -2), label: t("Go to the message by \(mention.name)"), z: 2, radius: 4)
         }
@@ -458,7 +462,18 @@ final class ChatScreen: CanvasPage {
             pen.text(chip.count, x: rect.minX + 9 + zoom.icon(16), middle: rect.midY, .monoMedium, zoom(12), chip.isMine ? chat.active : chat.hint)
             pen.hit("chip.\(id)|\(chip.kind.rawValue)", rect.insetBy(dx: -1, dy: -5), role: isJoined ? .button : .staticText, label: "\(chip.kind.title), \(chip.count)", z: 2, isInteractive: isJoined, radius: 4, isSelected: chip.isMine)
         }
-        if let fold = row.fold { pen.hit("fold." + id, fold.offsetBy(dx: 0, dy: y).insetBy(dx: -4, dy: -3), label: row.key.isOpen ? "Show less" : "Show more", z: 2, radius: 4) }
+        if let fold = row.fold { pen.hit("fold." + id, fold.offsetBy(dx: 0, dy: y).insetBy(dx: -4, dy: -3), label: row.key.isOpen ? t("Show less") : t("Show more"), z: 2, radius: 4) }
+    }
+
+    private func draw(_ frame: CGRect, of row: ChatRow, _ pen: Pen, _ chat: ChatTheme) {
+        guard let size = row.row.photo else { return }
+        let id = "photo." + row.id, scale = min(frame.width / CGFloat(size.width), frame.height / CGFloat(size.height), 1), width = CGFloat(size.width) * scale, height = CGFloat(size.height) * scale
+        pen.fill(frame.insetBy(dx: -1, dy: -1), pen.pressed == id ? chat.active : chat.border)
+        pen.fill(frame, chat.slate)
+        if let texture = photos.texture(row.id, limit: Int((max(width, height) * CGFloat(pen.ctx.scale)).rounded(.up))) {
+            pen.ctx.addIconSprite(CGRect(x: frame.midX - width / 2, y: frame.midY - height / 2, width: width, height: height), texture: texture, opacity: pen.alpha, clipPt: pen.clip, layer: pen.layer)
+        }
+        pen.hit(id, frame, label: t("Enlarge image from @\(row.row.name)"), z: 2, radius: 0)
     }
 
     /// The names of the pictures of who has spoken.
@@ -527,7 +542,7 @@ final class ChatScreen: CanvasPage {
                 pen.fill(CGRect(x: line.minX, y: line.minY, width: 3, height: tall), chat.names[row.tint])
             }
             _ = excerpt(row, pen, chat, line)
-            pen.hit("speaker." + row.id, line, label: "Reply to \(row.row.name): \(row.row.text)", z: 9, radius: 0, isSelected: n == 0)
+            pen.hit("speaker." + row.id, line, label: t("Reply to \(row.row.name): \(row.row.summary)"), z: 9, radius: 0, isSelected: n == 0)
         }
     }
 
@@ -610,23 +625,30 @@ final class ChatScreen: CanvasPage {
         switch kind {
         case "add": pick(name)
         case "link": if let url = url(id) { go(url) }
-        case "nick", "face", "chip", "fold", "mention": if let row = row(name) { choose(row, item.map { "\(kind)|\($0)" } ?? String(kind)) }
+        case "nick", "face", "chip", "fold", "mention", "photo": if let row = row(name) { choose(row, item.map { "\(kind)|\($0)" } ?? String(kind)) }
         case "row", "picker": break
         default: act(id)
         }
     }
 
+    static func photoItems(_ name: String) -> [Menu.Item] {
+        [.tap("copyphoto." + name, title: t("Copy Image"), symbol: "photo.on.rectangle"), .tap("savephoto." + name, title: t("Save Image"), symbol: "square.and.arrow.down"),
+         .tap("sharephoto." + name, title: t("Share…"), symbol: "square.and.arrow.up")]
+    }
+
     func menu(for id: String) -> Menu? {
         if let url = url(id) { return Menu(items: [.opener(id, url), .copyLink(url), .share(url)]) }
         let (kind, name, _) = Self.parts(id)
-        guard ["row", "nick", "face"].contains(kind), let row = row(name), !row.row.name.isEmpty else { return nil }
+        guard ["row", "nick", "face", "photo"].contains(kind), let row = row(name), !row.row.name.isEmpty else { return nil }
         let isMine = row.row.name == me
-        var items: [Menu.Item] = isJoined ? [.tap("nick." + name, title: "Reply", symbol: "arrowshape.turn.up.left"), .tap("add." + name, title: "React…", symbol: "face.smiling")] : []
-        items += [.copyText(row.row.text), .tap("face." + name, title: "View Profile", symbol: "person.crop.circle")]
-        if row.fold != nil, !row.key.isOpen { items.append(.tap("fold." + name, title: "Show More", symbol: "chevron.down")) }
-        if !isMine { items.append(.tap("silence." + name, title: "Silence for Yourself", symbol: "speaker.slash")) }
-        if isModerator { items.append(.tap("remove." + name, title: "Remove…", symbol: "trash")) }
-        if canBan(row) { items.append(.tap("ban." + name, title: "Propose Ban…", symbol: "hand.raised")) }
+        var items: [Menu.Item] = isJoined ? [.tap("nick." + name, title: t("Reply"), symbol: "arrowshape.turn.up.left"), .tap("add." + name, title: t("React…"), symbol: "face.smiling")] : []
+        if row.row.photo != nil { items += Self.photoItems(name) }
+        if !row.row.text.isEmpty { items.append(.copyText(row.row.text)) }
+        items.append(.tap("face." + name, title: t("View Profile"), symbol: "person.crop.circle"))
+        if row.fold != nil, !row.key.isOpen { items.append(.tap("fold." + name, title: t("Show More"), symbol: "chevron.down")) }
+        if !isMine { items.append(.tap("silence." + name, title: t("Silence for Yourself"), symbol: "speaker.slash")) }
+        if isModerator { items.append(.tap("remove." + name, title: t("Remove…"), symbol: "trash")) }
+        if canBan(row) { items.append(.tap("ban." + name, title: t("Propose Ban…"), symbol: "hand.raised")) }
         return Menu(items: items, regions: ["row." + name])
     }
 }

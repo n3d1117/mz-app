@@ -96,7 +96,17 @@ final class TextArea: PlainView, NSTextViewDelegate, FormField {
             return isLeaving
         }
 
+        var pasted: (([@Sendable () async -> Data?]) -> Void)?
+
+        override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
+            item.action == #selector(paste(_:)) && pasted != nil && isEditable && !PhotoPicker.photos(on: .general).isEmpty || super.validateUserInterfaceItem(item)
+        }
+
+        // Dropped pictures go to the window.
+        override var acceptableDragTypes: [NSPasteboard.PasteboardType] { pasted == nil ? super.acceptableDragTypes : [.string] }
+
         override func paste(_ sender: Any?) {
+            if let pasted, case let photos = PhotoPicker.photos(on: .general), !photos.isEmpty { return pasted(photos) }
             isBreaking = true
             pasteAsPlainText(sender)
             isBreaking = false
@@ -125,6 +135,14 @@ final class TextArea: PlainView, NSTextViewDelegate, FormField {
     var edited: () -> Void = {}
     var moved: () -> Void = {}
     var submitted: () -> Void = {}
+    /// Takes pasted pictures, where the page wants them.
+    var pasted: (([@Sendable () async -> Data?]) -> Void)? {
+        get { editor.pasted }
+        set {
+            editor.pasted = newValue
+            editor.updateDragTypeRegistration()
+        }
+    }
     private let native = Native()
     private let editor = Editor(usingTextLayoutManager: false)
     private var zoom: Zoom?

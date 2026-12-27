@@ -63,13 +63,18 @@ public struct MZClient: Sendable {
         return request
     }
 
+    private func fetch(_ request: URLRequest, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, URLResponse) {
+        let answer = try await session.data(for: request, delegate: delegate)
+        return answer
+    }
+
     /// The path of a search for a title word, `site:domain` or `author:name`.
     public static func search(_ query: String) -> String {
         "/search?q=" + (query.addingPercentEncoding(withAllowedCharacters: CharacterSet(charactersIn: "a"..."z").union(CharacterSet(charactersIn: "A"..."Z")).union(CharacterSet(charactersIn: "0123456789-_.~"))) ?? "")
     }
 
     public func load(_ path: String, or other: Int? = nil) async throws -> Data {
-        let (data, response) = try await session.data(for: try request(path))
+        let (data, response) = try await fetch(try request(path))
         if let status = (response as? HTTPURLResponse)?.statusCode, status != 200, status != other { throw ClientError.status(status) }
         return data
     }
@@ -81,16 +86,21 @@ public struct MZClient: Sendable {
     }
 
     private func send(_ path: String, _ form: [(String, String)], headers: [String: String] = [:], session token: String? = nil, timeout: TimeInterval? = nil, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, HTTPURLResponse) {
-        var request = try request(path), body = URLComponents()
-        if let timeout { request.timeoutInterval = timeout }
+        var body = URLComponents()
         body.queryItems = form.map { URLQueryItem(name: $0.0, value: $0.1) }
+        return try await send(path, Data((body.percentEncodedQuery ?? "").replacing("+", with: "%2B").utf8), type: "application/x-www-form-urlencoded", headers: headers, session: token, timeout: timeout, delegate: delegate)
+    }
+
+    private func send(_ path: String, _ body: Data, type: String, headers: [String: String] = [:], session token: String? = nil, timeout: TimeInterval? = nil, delegate: (any URLSessionTaskDelegate)? = nil) async throws -> (Data, HTTPURLResponse) {
+        var request = try request(path)
+        if let timeout { request.timeoutInterval = timeout }
         for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
         request.httpMethod = "POST"
-        request.httpBody = Data((body.percentEncodedQuery ?? "").replacing("+", with: "%2B").utf8)
-        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.httpBody = body
+        request.setValue(type, forHTTPHeaderField: "Content-Type")
         request.setValue(base.absoluteString, forHTTPHeaderField: "Origin")
         if let token { request.setValue("\(Self.sessionCookie)=\(token)", forHTTPHeaderField: "Cookie") }
-        let (data, response) = try await session.data(for: request, delegate: delegate)
+        let (data, response) = try await fetch(request, delegate: delegate)
         guard let response = response as? HTTPURLResponse else { throw ClientError.status(0) }
         return (data, response)
     }
@@ -137,7 +147,7 @@ public struct MZClient: Sendable {
     }
 
     public func editForm(_ id: Int) async throws -> EditForm {
-        let (data, response) = try await session.data(for: try request("/edit?id=\(id)"))
+        let (data, response) = try await fetch(try request("/edit?id=\(id)"))
         try Self.check(data, response)
         return try MZParser.editForm(data)
     }
@@ -148,7 +158,7 @@ public struct MZClient: Sendable {
     public func anonymizeVersion(_ id: Int) async throws -> Int { try await version("/anonymize", id) }
 
     private func version(_ path: String, _ id: Int) async throws -> Int {
-        let (data, response) = try await session.data(for: try request("\(path)?id=\(id)"))
+        let (data, response) = try await fetch(try request("\(path)?id=\(id)"))
         try Self.check(data, response)
         return try MZParser.version(data)
     }
@@ -241,15 +251,34 @@ public struct MZClient: Sendable {
     // MARK: Chat
 
     public func chat(_ action: ChatAction, cursor: String, revision: String, csrf: String) async throws -> ChatPage {
-        try JSONDecoder().decode(ChatPage.self, from: await sync([("csrf", csrf), ("revision", revision), ("cursor", cursor)] + action.form))
+        let image: Data? = if case .send(let message) = action { message.image } else { nil }
+        return try JSONDecoder().decode(ChatPage.self, from: await sync([("csrf", csrf), ("revision", revision), ("cursor", cursor)] + action.form, image: image))
     }
 
     public func chatProfile(_ name: String, csrf: String) async throws -> ChatProfile {
         try JSONDecoder().decode(ChatProfile.self, from: await sync([("csrf", csrf), ("op", "profile"), ("target", name)]))
     }
 
-    private func sync(_ form: [(String, String)]) async throws -> Data {
-        let (data, response) = try await send("/chat/sync", form, timeout: 10)
+    /// The picture of a message, small unless it is `full`.
+    public func chatImage(_ id: String, full: Bool = false) async throws -> Data { try await load("/chat/image/\(id)" + (full ? "?full=1" : "")) }
+
+    private static func multipart(_ form: [(String, String)], image: Data, boundary: String) -> Data {
+        var body = Data()
+        for (name, value) in form { body.append(contentsOf: "--\(boundary)\r\nContent-Disposition: form-data; name=\"\(name)\"\r\n\r\n\(value)\r\n".utf8) }
+        body.append(contentsOf: "--\(boundary)\r\nContent-Disposition: form-data; name=\"image\"; filename=\"chat.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n".utf8)
+        body.append(image)
+        body.append(contentsOf: "\r\n--\(boundary)--\r\n".utf8)
+        return body
+    }
+
+    private func sync(_ form: [(String, String)], image: Data? = nil) async throws -> Data {
+        let data: Data, response: HTTPURLResponse
+        if let image {
+            let boundary = "mz-" + UUID().uuidString
+            (data, response) = try await send("/chat/sync", Self.multipart(form, image: image, boundary: boundary), type: "multipart/form-data; boundary=" + boundary, timeout: 10)
+        } else {
+            (data, response) = try await send("/chat/sync", form, timeout: 10)
+        }
         guard response.statusCode == 200 else {
             let notice = data.count < 1000 ? String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) : ""
             throw ChatError(status: response.statusCode, notice: notice.isEmpty || notice.count >= 240 ? t("Chat unavailable. Reload to reconnect.") : notice,
@@ -260,7 +289,7 @@ public struct MZClient: Sendable {
 
     /// Whether anyone is talking on Home, which the site's header asks along with the mines.
     public func isChatActive() async throws -> Bool {
-        let (_, response) = try await session.data(for: try request("/miniere/queues"))
+        let (_, response) = try await fetch(try request("/miniere/queues"))
         return (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "X-Chat-Active") == "1"
     }
 

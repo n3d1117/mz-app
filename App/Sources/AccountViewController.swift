@@ -2,10 +2,8 @@ import MZCore
 #if os(macOS)
 import AppKit
 #else
-import PhotosUI
 import UIKit
 #endif
-import UniformTypeIdentifiers
 
 final class AccountViewController: CanvasViewController {
     private struct Draft {
@@ -248,39 +246,12 @@ final class AccountViewController: CanvasViewController {
         screen.editor?.open(photo, for: ticket)
     }
 
-    #if os(macOS)
     private func pickPhoto() {
-        guard let window = view.window else { return }
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.image]
-        panel.beginSheetModal(for: window) { [weak self] answer in
-            guard answer == .OK, let url = panel.url, let self, let ticket = screen.editor?.reading() else { return }
-            Task { await self.read(await Self.contents(url), for: ticket) }
+        PhotoPicker.show(over: self) { [weak self] load in
+            guard let ticket = self?.screen.editor?.reading() else { return }
+            Task { await self?.read(await load(), for: ticket) }
         }
     }
-
-    @concurrent private static func contents(_ url: URL) async -> Data? { try? Data(contentsOf: url) }
-    #else
-    private func pickPhoto() {
-        var configuration = PHPickerConfiguration()
-        configuration.filter = .images
-        // Turns HEIC into JPEG, as Safari does for the site.
-        configuration.preferredAssetRepresentationMode = .compatible
-        let picker = PHPickerViewController(configuration: configuration)
-        picker.delegate = self
-        present(picker, animated: true)
-    }
-
-    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-        picker.dismiss(animated: true)
-        guard let provider = results.first?.itemProvider, let editor = screen.editor else { return }
-        let types = provider.registeredTypeIdentifiers.compactMap { UTType($0) }, type = types.first { $0.conforms(to: .jpeg) || $0.conforms(to: .png) } ?? .image
-        let ticket = editor.reading()
-        _ = provider.loadDataRepresentation(for: type) { [weak self] data, _ in
-            Task { @MainActor in await self?.read(data, for: ticket) }
-        }
-    }
-    #endif
 
     private func saveAvatar() {
         guard let editor = screen.editor, !editor.isSaving, let page = screen.page, let art = editor.finished() else { return }
@@ -491,8 +462,6 @@ final class AccountViewController: CanvasViewController {
 }
 
 #if os(iOS)
-extension AccountViewController: PHPickerViewControllerDelegate {}
-
 extension CanvasViewController {
     /// Hands a file to the share sheet. It goes away with it.
     func export(_ file: URL) {

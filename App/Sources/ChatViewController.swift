@@ -7,7 +7,7 @@ import UIKit
 import ZeroKitCore
 
 final class ChatViewController: CanvasViewController {
-    private lazy var screen = ChatScreen(zoom: fit, scrollView: scrollView)
+    private lazy var screen = ChatScreen(zoom: fit, scrollView: scrollView, device: canvas.renderContext.atlas.device)
     private var bar: ChatBar { screen.bar }
     private let room = ChatRoom()
     private let chime = Chime()
@@ -23,6 +23,8 @@ final class ChatViewController: CanvasViewController {
     private var pending: (row: String, source: String)?
     private weak var dialog: Dialog?
     private weak var panel: ChatPanel?
+    private weak var viewer: PhotoViewer?
+    private var attaching = 0
     /// The message about to be removed, and whose it is in a profile.
     private var removing: (dialog: Dialog, id: String)?
     private var viewing: String?
@@ -73,6 +75,11 @@ final class ChatViewController: CanvasViewController {
             canvas.requestRender()
         }
         bar.field.submitted = { [weak self] in self?.submit() }
+        bar.field.pasted = { [weak self] in self?.attach($0) }
+        screen.photos.changed = { [weak self] in self?.canvas.requestRender() }
+        #if os(iOS)
+        view.addInteraction(UIDropInteraction(delegate: self))
+        #endif
         room.changed = { [weak self] in self?.received($0, $1) }
         room.finished = { [weak self] in self?.finished($0, $1) }
         room.closed = { [weak self] in self?.closed($0) }
@@ -180,6 +187,7 @@ final class ChatViewController: CanvasViewController {
         guard epoch == Session.shared.epoch else {
             dialog?.dismiss()
             panel?.close()
+            viewer?.close()
             bar.clear()
             rest()
             navigationController?.leave(self)
@@ -256,13 +264,14 @@ final class ChatViewController: CanvasViewController {
             self.removing = nil
         }
         if let viewing, room.log[viewing].map({ $0.isRemoved || room.log.muted.contains($0.name) }) ?? true { closeProfile() }
+        if let viewer, room.log[viewer.row.id].map({ $0.isRemoved || room.log.muted.contains($0.name) }) ?? true { viewer.close() }
         screen.hasOlder = !room.log.older.isEmpty
         screen.hasMessages = !room.log.rows.isEmpty
         if let active = room.log.active { screen.status = t("\(active) active") }
         show(room.log.vote)
         if !screen.canSave, saving == nil { screen.canSave = true }
-        if case .send(let text, _, _) = action {
-            bar.sent(text)
+        if case .send(let message) = action {
+            bar.sent(message)
             isFollowing = true
         }
         askTerms()
@@ -354,10 +363,9 @@ final class ChatViewController: CanvasViewController {
         default: break
         }
         admit()
-        if case .send(let text, _, _) = action, problem == ChatRoom.unconfirmed { bar.unconfirmed = text }
-        // Paying twice is worth a warning for as long as the draft stands.
-        let isWarned = bar.unconfirmed != nil && bar.unconfirmed == bar.draft.text
-        let shown = isWarned && (problem == nil || problem == ChatRoom.interrupted) ? ChatRoom.unconfirmed : problem
+        if case .send(let message) = action, message.nonce != nil, problem == ChatRoom.unconfirmed(message) { bar.unconfirmed = message }
+        // Paying or posting twice is worth a warning for as long as the draft stands.
+        let shown = bar.isWarned && (problem == nil || problem == ChatRoom.interrupted) ? bar.unconfirmed.map(ChatRoom.unconfirmed) : problem
         if shown != bar.error {
             bar.error = shown
             if let shown { UIAccessibility.post(notification: .announcement, argument: shown) }
@@ -370,6 +378,8 @@ final class ChatViewController: CanvasViewController {
     private func closed(_ error: ChatError) {
         dialog?.dismiss()
         panel?.close()
+        viewer?.close()
+        screen.photos.clear()
         hideToast()
         (made, opened, fresh, pending, hasShown, met, viewing, removing) = ([:], [], [], nil, false, nil, nil, nil)
         screen.clear()
@@ -417,6 +427,7 @@ final class ChatViewController: CanvasViewController {
 
     private func toast(_ text: String, undo: String? = nil) {
         screen.toast = (text, undo)
+        viewer?.tell(text)
         canvas.requestRender()
         UIAccessibility.post(notification: .announcement, argument: text)
         toasting?.cancel()
@@ -439,7 +450,7 @@ final class ChatViewController: CanvasViewController {
             answer(first.id)
             return
         }
-        guard bar.access == .joined, !bar.isSending, !bar.field.isBlank else { return }
+        guard bar.access == .joined, !bar.isSending, !bar.isPreparing, !bar.field.isBlank || bar.attachment != nil else { return }
         bar.field.unmarkText()
         guard bar.isPaid else { return send() }
         isPaying = true
@@ -456,6 +467,91 @@ final class ChatViewController: CanvasViewController {
                 if wasEditing { bar.field.focus() }
             },
         ], isChat: true)
+    }
+
+    // MARK: Pictures
+
+    var takesPhotos: Bool { bar.canAttach }
+
+    private func pickPhoto() {
+        guard bar.canAttach else { return }
+        PhotoPicker.show(over: self) { [weak self] load in self?.attach([load]) }
+    }
+
+    func attach(_ photos: [@Sendable () async -> Data?]) {
+        guard bar.canAttach, let load = photos.first else { return }
+        guard photos.count == 1 else { return refuse(t("Attach one image at a time.")) }
+        bar.prepare()
+        attaching += 1
+        let turn = attaching
+        canvas.requestRender()
+        Task { [weak self] in
+            let photo: Result<ChatAttachment, ChatAttachment.Problem>
+            do throws(ChatAttachment.Problem) { photo = .success(try await ChatAttachment.make(await load())) } catch { photo = .failure(error) }
+            guard let self, turn == attaching, bar.isPreparing else { return }
+            switch photo {
+            case .success(let photo):
+                if let texture = photo.bitmap.texture(canvas.renderContext.atlas.device) { bar.attach(photo, texture) } else { refuse(ChatAttachment.unreadable.message) }
+            case .failure(let problem): refuse(problem.message)
+            }
+            canvas.requestRender()
+        }
+    }
+
+    private func refuse(_ problem: String) {
+        if bar.isPreparing { bar.detach() }
+        bar.error = problem
+        viewer?.tell(problem)
+        Haptics.fail(view)
+        UIAccessibility.post(notification: .announcement, argument: problem)
+        canvas.requestRender()
+    }
+
+    /// Copies, saves or shares the full picture of a message.
+    private func take(_ id: String, _ how: String) {
+        Task { [weak self] in
+            guard let data = try? await MZClient().chatImage(id, full: true), let type = Bitmap.type(data) else {
+                self?.refuse(t("This image is unavailable."))
+                return
+            }
+            guard let self, view.window != nil else { return }
+            if how == "copyphoto" {
+                PhotoPicker.copy(data, type)
+                Haptics.tap(view)
+                return toast(t("Copied"))
+            }
+            let file = URL.temporaryDirectory.appending(path: "macchinazero-\(id).\(type.preferredFilenameExtension ?? "jpg")")
+            #if os(iOS)
+            if how == "savephoto" {
+                do {
+                    guard try await PhotoPicker.save(data) else { return refuse(t("Allow photo access in Settings to save images.")) }
+                    Haptics.confirm(view)
+                    toast(t("Image saved"))
+                } catch { refuse(t("Could not save the image. Try again.")) }
+                return
+            }
+            #endif
+            guard (try? data.write(to: file, options: .guarded)) != nil else { return refuse(t("This image is unavailable.")) }
+            how == "savephoto" ? export(file) : share(file, from: "photo." + id)
+        }
+    }
+
+    private func enlarge(_ row: ChatRow) {
+        guard let frame = row.photo else { return }
+        let thumb = screen.photos.texture(row.id, limit: Int(max(frame.width, frame.height) * traitCollection.displayScale))
+        #if os(iOS)
+        // Menus need a view controller above them.
+        let host = view.window?.rootViewController?.view ?? view.topmost
+        #else
+        let host = view.topmost
+        #endif
+        let viewer = PhotoViewer(row.row, thumb: thumb, in: host)
+        viewer?.failed = { [weak self] in self?.refuse(t("This image is unavailable.")) }
+        viewer?.actions = ChatScreen.photoItems(row.id).map { item in
+            let (title, symbol) = title(item)
+            return (title, symbol, { [weak self] in self?.run(item, from: "photo." + row.id) })
+        }
+        self.viewer = viewer
     }
 
     /// A price is on the table, for a message or for a pass.
@@ -534,6 +630,7 @@ final class ChatViewController: CanvasViewController {
         switch parts[0] {
         case "nick": answer(row.id)
         case "face": openProfile(row.row)
+        case "photo": enlarge(row)
         case "chip": if let kind = ReactionKind(rawValue: item) { react(row.id, kind) }
         case "fold":
             opened.formSymmetricDifference([row.id])
@@ -600,12 +697,15 @@ final class ChatViewController: CanvasViewController {
         case "chat.formats": bar.showsHelp = false
         case "chat.entry": bar.field.focus()
         case "chat.send": submit()
+        case "chat.attach": pickPhoto()
+        case "chat.detach": bar.detach()
         case "source.go": if let lit = screen.lit { jump(lit.id, from: lit.mention?.row ?? "") }
         case "vote.source": if let source = screen.vote?.source { jump(source, from: "") }
         case "vote.yes":
             guard let vote = screen.vote, !vote.passed, vote.ends > room.now else { return }
             confirmBan(vote.target, .supportBan(vote.id), t("This affects Home chat only. Your vote counts immediately."))
         case _ where kind == "silence": silence(name)
+        case _ where ["copyphoto", "savephoto", "sharephoto"].contains(kind): take(name, String(kind))
         case _ where kind == "remove": confirmRemoval(name)
         case _ where kind == "ban": ban(name)
         case _ where kind == "pick": if let row = screen.picking, let kind = ReactionKind(rawValue: name) { react(row, kind) }
@@ -619,9 +719,9 @@ final class ChatViewController: CanvasViewController {
 
     private func confirmRemoval(_ id: String) {
         guard let row = room.log[id], !row.name.isEmpty else { return }
-        let dialog = Dialog.show(in: view.topmost, title: "Remove this message from Home chat?", quote: "@\(row.name) · \(row.text)", paragraphs: [
-            [Markdown.Span(text: "Everyone will see “Message removed” in place of the message, its author and its reactions. You can’t undo this.")],
-        ], actions: [Dialog.Action(title: "Cancel") { [weak self] in self?.removing = nil }, Dialog.Action(title: "Remove message", isDanger: true) { [weak self] in
+        let dialog = Dialog.show(in: view.topmost, title: t("Remove this message from Home chat?"), quote: "@\(row.name) · \(row.summary)", paragraphs: [
+            [Markdown.Span(text: t("Everyone will see “Message removed” in place of the message, its author and its reactions. You can’t undo this."))],
+        ], actions: [Dialog.Action(title: t("Cancel")) { [weak self] in self?.removing = nil }, Dialog.Action(title: t("Remove message"), isDanger: true) { [weak self] in
             self?.removing = nil
             _ = self?.room.send(.remove(id))
         }], isChat: true)
@@ -670,3 +770,11 @@ final class ChatViewController: CanvasViewController {
         }
     }
 }
+
+#if os(iOS)
+extension ChatViewController: UIDropInteractionDelegate {
+    func dropInteraction(_ interaction: UIDropInteraction, canHandle session: any UIDropSession) -> Bool { takesPhotos && !PhotoPicker.photos(in: session.items.map(\.itemProvider)).isEmpty }
+    func dropInteraction(_ interaction: UIDropInteraction, sessionDidUpdate session: any UIDropSession) -> UIDropProposal { UIDropProposal(operation: .copy) }
+    func dropInteraction(_ interaction: UIDropInteraction, performDrop session: any UIDropSession) { attach(PhotoPicker.photos(in: session.items.map(\.itemProvider))) }
+}
+#endif

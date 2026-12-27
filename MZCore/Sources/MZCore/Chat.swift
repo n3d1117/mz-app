@@ -11,8 +11,9 @@ public struct ChatPage: Sendable, Decodable {
         public var mine: ReactionKind?
         /// The messages that mentions point at, by `name.ordinal`.
         public var refs: [String: String]
+        public var photo: ChatPhoto?
 
-        private enum CodingKeys: String, CodingKey { case id = "ID", name = "Name", text = "Text", isChange = "Change", counts = "Counts", mine = "Mine", refs = "Refs", isRemoved = "Removed" }
+        private enum CodingKeys: String, CodingKey { case id = "ID", name = "Name", text = "Text", isChange = "Change", counts = "Counts", mine = "Mine", refs = "Refs", isRemoved = "Removed", width = "Width", height = "Height" }
 
         public init(from decoder: any Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -26,6 +27,7 @@ public struct ChatPage: Sendable, Decodable {
             refs = Dictionary((try c.decodeIfPresent(String.self, forKey: .refs) ?? "").split(separator: ",").compactMap { ref in
                 ref.firstIndex(of: "=").map { (String(ref[..<$0]), String(ref[ref.index(after: $0)...])) }
             }, uniquingKeysWith: { first, _ in first })
+            if let width = try c.decodeIfPresent(Int.self, forKey: .width), let height = try c.decodeIfPresent(Int.self, forKey: .height), width > 0, height > 0 { photo = ChatPhoto(width: width, height: height) }
         }
     }
 
@@ -95,6 +97,27 @@ public struct ChatTerms: Sendable, Hashable {
     public init() {}
 }
 
+/// The size of a picture that came with a message.
+public struct ChatPhoto: Sendable, Hashable {
+    public var width, height: Int
+    public init(width: Int, height: Int) { (self.width, self.height) = (width, height) }
+    public static var marker: String { t("[image]") }
+
+    /// A message in one piece, for excerpts and transcripts.
+    public static func text(_ text: String, _ photo: ChatPhoto?) -> String { photo == nil ? text : text.isEmpty ? marker : text + " " + marker }
+}
+
+public struct ChatMessage: Sendable, Hashable {
+    public var text, refs: String
+    /// Lets the site tell a message sent again from a new one.
+    public var nonce: String?
+    public var isPaid: Bool
+    public var image: Data?
+    public init(text: String, refs: String = "", nonce: String? = nil, isPaid: Bool = false, image: Data? = nil) {
+        (self.text, self.refs, self.nonce, self.isPaid, self.image) = (text, refs, nonce, isPaid, image)
+    }
+}
+
 public struct ChatProfile: Sendable, Hashable, Decodable {
     public var joined, bio: String
     private enum CodingKeys: String, CodingKey { case joined = "Joined", bio = "Bio" }
@@ -102,7 +125,7 @@ public struct ChatProfile: Sendable, Hashable, Decodable {
 
 public enum ChatAction: Sendable, Hashable {
     case read, older
-    case send(text: String, refs: String, nonce: String?)
+    case send(ChatMessage)
     case react(String, ReactionKind?)
     case remove(String)
     case requestBan(String)
@@ -114,7 +137,7 @@ public enum ChatAction: Sendable, Hashable {
         switch self {
         case .read: [("op", "read")]
         case .older: [("op", "older")]
-        case .send(let text, let refs, let nonce): [("op", "send"), ("text", text), ("refs", refs)] + (nonce.map { [("cost", "3"), ("nonce", $0)] } ?? [])
+        case .send(let message): [("op", "send"), ("text", message.text), ("refs", message.refs)] + (message.isPaid ? [("cost", "3")] : []) + (message.nonce.map { [("nonce", $0)] } ?? [])
         case .react(let id, let kind): [("op", "react"), ("id", id), ("kind", kind?.rawValue ?? "")]
         case .remove(let id): [("op", "remove"), ("id", id)]
         case .requestBan(let id): [("op", "request-ban"), ("id", id)]
@@ -203,7 +226,9 @@ public struct ChatLog: Sendable {
         public var counts: [Int] = []
         public var mine: ReactionKind?
         public var refs: [String: String] = [:]
-        public static let mark = Row(id: "mark", time: 0, sequence: 0, name: "", text: "New messages")
+        public var photo: ChatPhoto?
+        public static let mark = Row(id: "mark", time: 0, sequence: 0, name: "", text: "")
+        public var summary: String { ChatPhoto.text(text, photo) }
         public var isNews: Bool { id.hasPrefix("/") }
         public var isRemoved: Bool { name.isEmpty && !isNews }
     }
@@ -361,7 +386,7 @@ public struct ChatLog: Sendable {
                 rows[known].mine = line.mine
                 change.updated.insert(line.id)
             } else if !line.isChange {
-                insert(Row(id: line.id, time: time, sequence: sequence, name: line.name, text: line.text, counts: line.counts, mine: line.mine, refs: line.refs))
+                insert(Row(id: line.id, time: time, sequence: sequence, name: line.name, text: line.text, counts: line.counts, mine: line.mine, refs: line.refs, photo: line.photo))
                 change.added.insert(line.id)
                 if action != .older, isLive, time > page.now - 6000 { change.fresh.insert(line.id) }
             }
@@ -469,8 +494,10 @@ public struct ChatDraft: Sendable {
     private var bindings: [Binding] = []
     /// How many characters a message has before it costs streetcred.
     public var included = ChatTerms().included
-    /// Lets a paid message whose answer got lost be sent again without paying twice.
-    private var receipt: (text: String, nonce: String)?
+    /// The picture to send along, as the JPEG the site takes.
+    public var image: Data?
+    /// Lets a message whose answer got lost be sent again without paying or appearing twice.
+    private var receipt: (text: String, image: Data?, nonce: String)?
 
     public init() {}
 
@@ -527,7 +554,7 @@ public struct ChatDraft: Sendable {
 
     public mutating func forget(_ ids: Set<String>) { bindings.removeAll { ids.contains($0.id) } }
     /// Text that was sent and later written again is a new message, with a price of its own.
-    public mutating func confirm(_ sent: String) { if receipt?.text == sent { receipt = nil } }
+    public mutating func confirm(_ sent: ChatMessage) { if receipt?.text == sent.text, receipt?.image == sent.image { receipt = nil } }
     public mutating func clear() { (text, bindings, receipt) = ("", [], nil) }
 
     /// The picked mentions, as the server names them.
@@ -543,9 +570,10 @@ public struct ChatDraft: Sendable {
     }
 
     public mutating func action() -> ChatAction {
-        guard ChatText.isLong(text, included: included) else { return .send(text: text, refs: refs, nonce: nil) }
-        if receipt?.text != text { receipt = (text, UUID().uuidString.replacing("-", with: "").lowercased()) }
-        return .send(text: text, refs: refs, nonce: receipt?.nonce)
+        let isPaid = ChatText.isLong(text, included: included)
+        guard isPaid || image != nil else { return .send(ChatMessage(text: text, refs: refs)) }
+        if receipt?.text != text || receipt?.image != image { receipt = (text, image, UUID().uuidString.replacing("-", with: "").lowercased()) }
+        return .send(ChatMessage(text: text, refs: refs, nonce: receipt?.nonce, isPaid: isPaid, image: image))
     }
 }
 
@@ -567,7 +595,7 @@ public struct ChatTranscript: Sendable {
         // Later pages also tell what has changed or gone since.
         let gone = Set(page.lines.lazy.filter(\.name.isEmpty).map(\.id))
         if !gone.isEmpty { lines.removeAll { $0.id.map(gone.contains) ?? false } }
-        for line in page.lines where !line.name.isEmpty && !line.isChange { lines.append((line.id, line.name, ChatLog.position(line.id).time, "<\(line.name)> ", line.text)) }
+        for line in page.lines where !line.name.isEmpty && !line.isChange { lines.append((line.id, line.name, ChatLog.position(line.id).time, "<\(line.name)> ", ChatPhoto.text(line.text, line.photo))) }
     }
 
     public func text(in zone: TimeZone = .current) -> String {

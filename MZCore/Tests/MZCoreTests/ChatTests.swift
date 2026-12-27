@@ -115,7 +115,7 @@ struct ChatTests {
         #expect(log.apply(try page([line(id(3), "", "", change: true, removed: true)]), for: .read, at: now).isRearranged && log.mark == nil)
         _ = log.apply(try page([line(id(2), "c")], cursor: id(2)), for: .read, at: now)
         #expect(log.mark == id(2))
-        _ = log.apply(try page([line(id(1), "ned")], cursor: id(1)), for: .send(text: "hi", refs: "", nonce: nil), at: now)
+        _ = log.apply(try page([line(id(1), "ned")], cursor: id(1)), for: .send(ChatMessage(text: "hi")), at: now)
         #expect(log.mark == nil)
     }
 
@@ -204,16 +204,34 @@ struct ChatTests {
     @Test func aLostPaidMessageKeepsItsNonce() {
         var draft = ChatDraft()
         draft.edit("a\nb\nc\nd")
-        guard case .send(_, _, let first?) = draft.action(), case .send(_, _, let second?) = draft.action() else { Issue.record("no nonce"); return }
+        guard let first = nonce(&draft), let second = nonce(&draft) else { Issue.record("no nonce"); return }
         #expect(first == second && first.count == 32 && first.allSatisfy { $0.isHexDigit && !$0.isUppercase })
         draft.edit("a\nb\nc\ne")
-        guard case .send(_, _, let third?) = draft.action() else { Issue.record("no nonce"); return }
+        guard let third = nonce(&draft) else { Issue.record("no nonce"); return }
         #expect(third != first)
-        draft.confirm("a\nb\nc\ne")
-        guard case .send(_, _, let fourth?) = draft.action() else { Issue.record("no nonce"); return }
+        draft.confirm(ChatMessage(text: "a\nb\nc\ne"))
+        guard let fourth = nonce(&draft) else { Issue.record("no nonce"); return }
         #expect(fourth != third)
         draft.edit("short")
-        #expect(draft.action() == .send(text: "short", refs: "", nonce: nil))
+        #expect(draft.action() == .send(ChatMessage(text: "short")))
+        draft.image = Data([1])
+        guard case .send(let photo) = draft.action() else { Issue.record("no message"); return }
+        #expect(photo.nonce != nil && photo.nonce != fourth && !photo.isPaid && draft.action() == .send(photo))
+        draft.image = Data([2])
+        #expect(nonce(&draft) != photo.nonce)
+    }
+
+    private func nonce(_ draft: inout ChatDraft) -> String? { if case .send(let message) = draft.action() { message.nonce } else { nil } }
+
+    @Test func photos() throws {
+        var bare = line(id(1), "ned", "look"), alone = line(id(0), "ned")
+        (bare["Width"], bare["Height"], alone["Width"], alone["Height"], alone["Text"]) = (640, 480, 10, 1024, nil)
+        let answer = try page([bare, alone])
+        var log = ChatLog(), transcript = ChatTranscript()
+        _ = log.apply(answer, for: .read, at: now)
+        #expect(log.rows.map(\.photo) == [ChatPhoto(width: 640, height: 480), ChatPhoto(width: 10, height: 1024)] && log.rows.map(\.summary) == ["look [image]", "[image]"])
+        transcript.add(try page([bare, alone], oldest: id(2)), news: false)
+        #expect(transcript.text(in: .gmt) == "[00:26:39] <ned> look [image]\n[00:26:40] <ned> [image]\n")
     }
 
     @Test func transcript() throws {

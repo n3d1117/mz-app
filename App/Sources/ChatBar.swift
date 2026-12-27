@@ -1,3 +1,4 @@
+import Metal
 import MZCore
 #if os(macOS)
 import AppKit
@@ -24,15 +25,17 @@ final class ChatBar {
                 closeNames()
                 showsHelp = false
             }
-            hasExpired = access == .reading && !draft.text.isEmpty
+            hasExpired = access == .reading && hasDraft
             measured = nil
         }
     }
     /// The draft outlived the pass.
     private var hasExpired = false
     var isJoining = false
-    /// A paid message that may have gone through.
-    var unconfirmed: String?
+    /// A message that may have gone through, and must not go out twice.
+    var unconfirmed: ChatMessage?
+    private(set) var attachment: (jpeg: Data, size: CGSize, texture: any MTLTexture)?
+    private(set) var isPreparing = false
     /// What is left of the pass, and when it ends.
     var pass = (left: "", end: "")
     var terms = ChatTerms() {
@@ -43,7 +46,9 @@ final class ChatBar {
             measured = nil
         }
     }
-    private var showsBox: Bool { access == .joined || access == .reading && !draft.text.isEmpty }
+    private var showsBox: Bool { access == .joined || access == .reading && hasDraft }
+    private var hasDraft: Bool { !draft.text.isEmpty || attachment != nil }
+    private var showsTray: Bool { attachment != nil || isPreparing }
     private(set) var speakers: [ChatLog.Row] = []
     /// Where the name being completed starts, while there is one.
     private(set) var completing: Int?
@@ -54,7 +59,8 @@ final class ChatBar {
     struct Frames {
         var error: (ink: Ink, height: CGFloat)?
         var note = CGRect.zero, join = CGRect.zero
-        var entry = CGRect.zero, avatar = CGPoint.zero, field = CGRect.zero, send = CGRect.zero
+        var tray = CGRect.zero, picture = CGRect.zero, detach = CGRect.zero
+        var entry = CGRect.zero, avatar = CGPoint.zero, field = CGRect.zero, attach = CGRect.zero, send = CGRect.zero
         var hint: (ink: Ink, y: CGFloat)?
         var foot: CGFloat = 0
         /// Up to the padding at the bottom, which gives way to the home indicator.
@@ -153,14 +159,37 @@ final class ChatBar {
     }
 
     /// Empties the box once its text has been sent, unless it has changed since.
-    func sent(_ text: String) {
-        draft.confirm(text)
-        if unconfirmed == text { unconfirmed = nil }
-        guard draft.text == text else { return }
-        clear()
+    func sent(_ message: ChatMessage) {
+        draft.confirm(message)
+        unconfirmed = nil
+        if draft.image == message.image { detach() }
+        guard draft.text == message.text else { return }
+        clear(keepsPhoto: true)
     }
 
-    func clear() {
+    /// Whether what is written is what may have gone through already.
+    var isWarned: Bool { unconfirmed.map { $0.text == draft.text && $0.image == draft.image } ?? false }
+
+    var canAttach: Bool { access == .joined && !isSending && !isPreparing }
+
+    func prepare() {
+        detach()
+        (isPreparing, error) = (true, nil)
+    }
+
+    func attach(_ photo: ChatAttachment, _ texture: any MTLTexture) {
+        detach()
+        attachment = (photo.jpeg, photo.bitmap.size, texture)
+        draft.image = photo.jpeg
+    }
+
+    func detach() {
+        (attachment, isPreparing, draft.image) = (nil, false, nil)
+        measured = nil
+    }
+
+    func clear(keepsPhoto: Bool = false) {
+        if !keepsPhoto { detach() }
         draft.clear()
         unconfirmed = nil
         field.content = ""
@@ -199,8 +228,16 @@ final class ChatBar {
         }
         let isReading = access == .reading
         if isReading { y += 8 }
+        if showsTray {
+            let photo = attachment?.size ?? .zero, wide = zoom.width > 770, scale = photo == .zero ? 0 : min(1, (wide ? 84 : 70) / photo.width, (wide ? 54 : 42) / photo.height), tall = max(38, wide ? 54 : 42, zoom.bar(13) * 1.5 + zoom.bar(12) * 1.6)
+            let picture = CGSize(width: max(1, (photo.width * scale).rounded()), height: max(1, (photo.height * scale).rounded()))
+            frames.tray = CGRect(x: 11, y: y, width: width - 22, height: tall)
+            if photo != .zero { frames.picture = CGRect(x: 12, y: y + (tall - picture.height) / 2, width: picture.width, height: picture.height) }
+            frames.detach = CGRect(x: width - 11 - 38, y: y + (tall - 38) / 2, width: 38, height: 38)
+            y += tall + 7
+        }
         let coin = zoom.icon(16), side = zoom.icon(25), size = CGSize(width: isPaid ? 24 + Fonts.width("3", .monoBold, zoom(14)) + 3 + coin : 24 + zoom.icon(14), height: max(36, zoom(20) + 12))
-        let left = 20 + side + 7, right = isReading ? width - 18 : width - 11 - 7 - size.width - 7
+        let left = 20 + side + 7, attach: CGFloat = 38, right = isReading ? width - 18 : width - 11 - 7 - size.width - 4 - attach - 4
         let hint = isPaid && !isReading ? notes?.hint : nil, foot = isReading ? 0 : zoom.bar(16.5)
         let line = (zoom(16) * field.leading).rounded(.up), rest = y + 12 + (hint.map { 5 + $0.height } ?? 0) + 8 + foot
         let text = min(field.fitted(right - left), max(line, min((zoom(16) * field.leading * 6).rounded(.up), room - rest)))
@@ -214,7 +251,8 @@ final class ChatBar {
             measured = (width, zoom, room, frames)
             return frames
         }
-        frames.send = CGRect(x: right + 7, y: middle - size.height / 2, width: size.width, height: size.height)
+        frames.attach = CGRect(x: right + 4, y: middle - attach / 2, width: attach, height: attach)
+        frames.send = CGRect(x: right + 8 + attach, y: middle - size.height / 2, width: size.width, height: size.height)
         y = frames.entry.maxY
         if let hint {
             frames.hint = (hint.ink, y + 5)
@@ -246,6 +284,7 @@ final class ChatBar {
         }
         if access == .reading { drawAccess(pen, chat, frames, top: top, zoom: zoom) }
         guard showsBox else { return }
+        if showsTray { drawTray(pen, chat, frames, top: top, zoom: zoom) }
         let entry = frames.entry.offsetBy(dx: 0, dy: top), isFocused = field.hasFocus
         pen.fill(entry, isFocused ? chat.active : chat.border)
         pen.fill(entry.insetBy(dx: isFocused ? 2 : 1, dy: isFocused ? 2 : 1), chat.paper)
@@ -255,7 +294,9 @@ final class ChatBar {
             pen.text(Fonts.fit(t("Message #home…"), .regular, zoom(16), in: frames.field.width), x: frames.field.minX, middle: top + frames.field.midY, .regular, zoom(16), chat.stamp)
         }
         guard access == .joined else { return }
-        let send = frames.send.offsetBy(dx: 0, dy: top), canSend = !isSending
+        let send = frames.send.offsetBy(dx: 0, dy: top), canSend = !isSending && !isPreparing, attach = frames.attach.offsetBy(dx: 0, dy: top)
+        pen.ctx.drawSymbol("chat.picture", centerXPt: Float(attach.midX), centerYPt: Float(attach.midY), pointSize: 22, color: chat.hint, opacity: canAttach ? 1 : 0.5, clipPt: pen.clip, layer: pen.layer)
+        pen.hit("chat.attach", attach.insetBy(dx: 0, dy: -3), label: t("Attach an image"), value: canAttach ? nil : "dimmed", z: 2, isInteractive: canAttach, radius: 0)
         var button = pen
         button.alpha *= canSend ? 1 : 0.6
         if canSend { pen.fill(send.offsetBy(dx: 2, dy: 2), Color(0xad7231)) }
@@ -276,7 +317,24 @@ final class ChatBar {
         pen.hit("chat.help", CGRect(x: 5, y: top + frames.foot - 15, width: Fonts.width(help, .semibold, size) + 12, height: 30), label: help, value: showsHelp ? "expanded" : "collapsed", z: 2, radius: 4)
         let left = Fonts.width(pass.left, .monoMedium, size)
         pen.text(pass.left, x: width - 11 - left, middle: top + frames.foot, .monoMedium, size, chat.active)
-        pen.hit("chat.pass", CGRect(x: width - 11 - left, y: top + frames.foot - 10, width: left, height: 20), role: .staticText, label: "\(pass.left), chat pass ends at \(pass.end)", isInteractive: false)
+        pen.hit("chat.pass", CGRect(x: width - 11 - left, y: top + frames.foot - 10, width: left, height: 20), role: .staticText, label: t("\(pass.left), chat pass ends at \(pass.end)"), isInteractive: false)
+    }
+
+    private func drawTray(_ pen: Pen, _ chat: ChatTheme, _ frames: Frames, top: CGFloat, zoom: Zoom) {
+        let tray = frames.tray.offsetBy(dx: 0, dy: top), size = zoom.bar(13), small = zoom.bar(12), title = isPreparing ? t("Preparing…") : t("Image attached")
+        guard let attachment else {
+            pen.text(title, x: tray.minX, middle: tray.midY, .monoBold, size, chat.text)
+            return pen.hit("chat.attachment", tray, role: .staticText, label: title, isInteractive: false)
+        }
+        let picture = frames.picture.offsetBy(dx: 0, dy: top), detach = frames.detach.offsetBy(dx: 0, dy: top), x = picture.maxX + 13, room = "\(Int(attachment.size.width)) × \(Int(attachment.size.height))"
+        pen.fill(picture.insetBy(dx: -1, dy: -1), chat.border)
+        pen.ctx.addIconSprite(picture, texture: attachment.texture, clipPt: pen.clip, layer: pen.layer)
+        pen.text(title, x: x, middle: tray.midY - small * 0.8, .monoBold, size, chat.text)
+        pen.text(room, x: x, middle: tray.midY + size * 0.75, .mono, small, chat.hint)
+        pen.hit("chat.attachment", CGRect(x: tray.minX, y: tray.minY, width: tray.width - 38, height: tray.height), role: .staticText, label: title + ", " + room, isInteractive: false)
+        guard !isSending else { return }
+        pen.text("×", x: detach.midX - Fonts.width("×", .mono, 22) / 2, middle: detach.midY, .mono, 22, chat.hint)
+        pen.hit("chat.detach", detach, label: t("Remove attachment"), z: 2, radius: 0)
     }
 
     private func drawAccess(_ pen: Pen, _ chat: ChatTheme, _ frames: Frames, top: CGFloat, zoom: Zoom) {
